@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Prestazioni – Prestazioni sociali a cittadini extracomunitari</title>
-  <meta name="description" content="Dati per prestazione: ANF, Assegno unico, Assegno di inclusione, invalidità civile, assegno sociale, NASpI e ammortizzatori sociali.">
+  <title>Prestazioni – Spesa pubblica italiana per cittadini extracomunitari</title>
+  <meta name="description" content="Prestazioni INPS ai cittadini extracomunitari: panoramica annuale e schede.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700&display=swap" rel="stylesheet">
@@ -21,9 +21,12 @@
       <nav class="site-nav" aria-label="Sezioni del sito">
         <ul>
           <li><a href="index.html">Home</a></li>
+          <li><a href="procapite.html">Pro capite</a></li>
           <li><a href="prestazioni.html" aria-current="page">Prestazioni</a></li>
+          <li><a href="servizi.html">Servizi pubblici</a></li>
+          <li><a href="entrate.html">Entrate</a></li>
+          <li><a href="simulatore.html">Simulatore</a></li>
           <li><a href="sentenze.html">Sentenze</a></li>
-          <li><a href="accoglienza.html">Accoglienza</a></li>
           <li><a href="metodologia.html">Metodologia</a></li>
         </ul>
       </nav>
@@ -32,9 +35,59 @@
 
   <main>
     <div class="wrap">
-      <h1>Prestazioni</h1>
+      <h1>Prestazioni INPS</h1>
       <p class="page-intro">Una scheda per ciascuna prestazione presente in <code>data/spesa_inps.csv</code>. Il grafico di ogni scheda riporta la spesa annua per le righe con paese = “extra-UE”; la tabella elenca tutte le righe che corrispondono ai filtri.</p>
 
+      <section class="section reveal" aria-labelledby="h-anno">
+        <h2 id="h-anno">Prestazioni INPS per anno, di cui previdenziale / assistenziale</h2>
+        <p class="section-sub">Righe con paese = “extra-UE”. Importi in euro, spesa annua complessiva.</p>
+        <div id="anno-body">
+          <div class="legend-btns" id="lg-anno"></div>
+          <div class="chart-box"><canvas id="chart-anno" role="img" aria-label="Grafico a barre: spesa per anno, di cui previdenziale e assistenziale"></canvas></div>
+          <p class="chart-note">Ogni barra somma solo le prestazioni presenti nel CSV per quell’anno (elencate nella tabella dati). Molti importi sono stime elaborate (etichetta “stima” nelle tabelle; metodo nella colonna note e in <a href="metodologia.html#stime">Metodologia</a>).</p>
+          <details class="data-table"><summary>Tabella dati</summary><div id="table-anno"></div></details>
+          <div class="sources" id="src-anno"></div>
+        </div>
+      </section>
+
+      <div class="filters" role="group" aria-label="Anno di riferimento">
+        <label>Anno della panoramica (spesa per prestazione, indicatori, paesi)
+          <select id="sel-anno"></select>
+        </label>
+      </div>
+
+<section class="section reveal" aria-labelledby="h-prest">
+        <h2 id="h-prest">Spesa per prestazione</h2>
+        <p class="section-sub">Righe con paese = “extra-UE” nell’anno selezionato. Colore = natura della prestazione.</p>
+        <div id="prest-body">
+          <div class="chart-box" id="box-prest"><canvas id="chart-prest" role="img" aria-label="Grafico a barre orizzontali: spesa per prestazione"></canvas></div>
+          <details class="data-table"><summary>Tabella dati</summary><div id="table-prest"></div></details>
+          <div class="sources" id="src-prest"></div>
+        </div>
+      </section>
+
+<section class="section reveal" aria-labelledby="h-ind">
+        <h2 id="h-ind">Indicatori sintetici</h2>
+        <p class="section-sub">Beneficiari extracomunitari, importo medio annuo calcolato (importo / beneficiari) e quota % sulla spesa totale della prestazione (tutti i beneficiari).</p>
+        <div id="ind-body" class="grid grid-3"></div>
+      </section>
+
+<section class="section reveal" aria-labelledby="h-paese">
+        <h2 id="h-paese">Ripartizione per paese</h2>
+        <p class="section-sub">Solo righe riferite a singoli paesi. Questi valori non vengono sommati ai totali extra-UE.</p>
+        <div class="filters">
+          <label>Prestazione
+            <select id="sel-prest-paese"></select>
+          </label>
+        </div>
+        <div id="paese-body">
+          <div class="chart-box" id="box-paese"><canvas id="chart-paese" role="img" aria-label="Grafico a barre orizzontali: spesa per paese"></canvas></div>
+          <details class="data-table"><summary>Tabella dati</summary><div id="table-paese"></div></details>
+          <div class="sources" id="src-paese"></div>
+        </div>
+      </section>
+
+      <h2 style="margin-top:28px">Schede per prestazione</h2>
       <div class="section reveal">
         <div class="filters" role="group" aria-label="Filtri">
           <label>Prestazione <select id="f-prestazione"></select></label>
@@ -65,7 +118,7 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      Dati caricati dai file CSV della cartella <code>data/</code>. Le righe di esempio o senza fonte non sono pubblicate. Vedi <a href="metodologia.html">Metodologia</a>.
+      Dati caricati dai file CSV della cartella <code>data/</code>; le righe di esempio o senza fonte non sono pubblicate. Valori stimati indicati con l’etichetta “stima”. Fonti e metodi: <a href="metodologia.html">Metodologia</a>.
     </div>
   </footer>
 
@@ -73,6 +126,7 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
   <script src="js/data.js"></script>
   <script src="js/common.js"></script>
+  <script src="js/panoramica.js"></script>
   <script src="js/prestazioni.js"></script>
 </body>
 </html>

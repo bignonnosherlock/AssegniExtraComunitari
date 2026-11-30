@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Servizi pubblici – Spesa pubblica italiana per cittadini extracomunitari</title>
+  <meta name="description" content="Sanità, istruzione e accoglienza: spesa stimata per i cittadini extracomunitari.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#009246">
+  <script>try { if (sessionStorage.getItem('introVista')) document.documentElement.classList.add('no-intro'); } catch (e) {}</script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-charts>
+  <div id="intro" aria-hidden="true" title="Clic per entrare"><span></span><span></span><span></span><div class="intro-title">Spesa pubblica italiana<br>e cittadini extracomunitari</div></div>
+  <header class="site-header">
+    <div class="tricolore-bar"></div>
+    <div class="wrap">
+      <p class="site-title"><span class="mini-flag" aria-hidden="true"><i></i><i></i><i></i></span><a href="index.html">Spesa pubblica italiana per cittadini extracomunitari</a></p>
+      <nav class="site-nav" aria-label="Sezioni del sito">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="procapite.html">Pro capite</a></li>
+          <li><a href="prestazioni.html">Prestazioni</a></li>
+          <li><a href="servizi.html" aria-current="page">Servizi pubblici</a></li>
+          <li><a href="entrate.html">Entrate</a></li>
+          <li><a href="simulatore.html">Simulatore</a></li>
+          <li><a href="sentenze.html">Sentenze</a></li>
+          <li><a href="metodologia.html">Metodologia</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <h1>Servizi pubblici</h1>
+      <p class="page-intro">Servizi forniti direttamente dallo Stato, non pagati come assegni: sanità, scuola, accoglienza. Spesa stimata per i cittadini extracomunitari.</p>
+      <section class="section rosso reveal" id="sanita" aria-labelledby="h-sanita">
+        <h2 id="h-sanita">Sanità</h2>
+        <p class="section-sub">Spesa sanitaria pubblica corrente (Ragioneria generale dello Stato) attribuita in proporzione ai residenti extracomunitari (Istat).</p>
+        <div id="body-sanita">
+          <div class="kpis" id="kpi-sanita"></div>
+          <div class="chart-box" style="margin-top:14px"><canvas id="chart-sanita" role="img" aria-label="Grafico: Sanità"></canvas></div>
+          <details class="data-table"><summary>Tabella, metodo e fonti</summary><div id="table-sanita"></div></details>
+        </div>
+      </section>
+      <section class="section  reveal" id="istruzione" aria-labelledby="h-istruzione">
+        <h2 id="h-istruzione">Istruzione (scuola)</h2>
+        <p class="section-sub">Spesa pubblica per scuola dell’infanzia, primaria e secondaria (Istat) attribuita in proporzione ai residenti extracomunitari.</p>
+        <div id="body-istruzione">
+          <div class="kpis" id="kpi-istruzione"></div>
+          <div class="chart-box" style="margin-top:14px"><canvas id="chart-istruzione" role="img" aria-label="Grafico: Istruzione (scuola)"></canvas></div>
+          <details class="data-table"><summary>Tabella, metodo e fonti</summary><div id="table-istruzione"></div></details>
+        </div>
+      </section>
+      <section class="section rosso reveal" id="accoglienza" aria-labelledby="h-accoglienza">
+        <h2 id="h-accoglienza">Accoglienza e prima assistenza</h2>
+        <p class="section-sub">Spesa MEF-RGS fino al 2018; dal 2019 stima da presenze nel sistema di accoglienza e costi medi giornalieri.</p>
+        <div id="body-accoglienza">
+          <div class="kpis" id="kpi-accoglienza"></div>
+          <div class="chart-box" style="margin-top:14px"><canvas id="chart-accoglienza" role="img" aria-label="Grafico: Accoglienza e prima assistenza"></canvas></div>
+          <details class="data-table"><summary>Tabella, metodo e fonti</summary><div id="table-accoglienza"></div></details>
+        </div>
+      </section>
+
+<section class="section reveal" aria-labelledby="h-acc">
+        <h2 id="h-acc">Accoglienza: presenze, sbarchi e spesa per voce</h2>
+        <div class="filters" role="group" aria-label="Filtri">
+          <label>Voce (unità di misura) <select id="f-voce"></select></label>
+          <label>Sistema <select id="f-sistema"></select></label>
+        </div>
+        <div id="acc-body">
+          <div class="chart-box"><canvas id="chart-acc" role="img" aria-label="Grafico a barre: valori per anno e sistema di accoglienza"></canvas></div>
+          <p class="chart-note" id="note-acc"></p>
+          <div id="table-acc" style="margin-top:12px"></div>
+          <div class="sources" id="src-acc"></div>
+        </div>
+        <p class="load-status" id="load-status"></p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      Dati caricati dai file CSV della cartella <code>data/</code>; le righe di esempio o senza fonte non sono pubblicate. Valori stimati indicati con l’etichetta “stima”. Fonti e metodi: <a href="metodologia.html">Metodologia</a>.
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/model.js"></script>
+  <script src="js/servizi.js"></script>
+  <script src="js/accoglienza.js"></script>
+</body>
+</html>

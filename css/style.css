@@ -19,7 +19,7 @@
   --page: #f6f7f5;
   --surface: #ffffff;
   --text: #16211b;
-  --text-2: #55605a;
+  --text-2: #3d4842;
   --border: #dfe4e0;
   --grid: #e9ece9;
   --axis: #b9c1bc;
@@ -296,3 +296,56 @@ td .more { color: var(--verde-scuro); font-weight: 700; font-size: .8rem; }
 .site-footer code { color: #fff; }
 
 @media (forced-colors: active) { .swatch { forced-color-adjust: none; border: 1px solid CanvasText; } }
+
+/* ---------- Legenda a bottoni ---------- */
+.legend-btns { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; }
+.lg-btn {
+  font: inherit; font-size: .84rem; font-weight: 600; cursor: pointer; color: var(--text);
+  display: inline-flex; align-items: center; gap: 2px; padding: 5px 11px; border-radius: 999px;
+  border: 1.5px solid var(--border); background: #fff; transition: opacity .2s, border-color .2s;
+}
+.lg-btn:hover { border-color: var(--verde); }
+.lg-btn.off { opacity: .45; text-decoration: line-through; }
+.lg-btn.lg-all { border-color: var(--verde); color: var(--verde-scuro); }
+
+/* ---------- Schede pro capite ---------- */
+.pc-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+@media (min-width: 720px) { .pc-grid { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1040px) { .pc-grid { grid-template-columns: 1fr 1fr 1fr; } }
+.pc-card { border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; background: #fff; box-shadow: var(--shadow); border-top: 5px solid var(--axis); }
+.pc-card.piu { border-top-color: var(--rosso); }
+.pc-card.meno { border-top-color: var(--verde); }
+.pc-card h3 { margin: 0 0 4px; font-size: 1.05rem; }
+.pc-card .pc-tag { font-size: .78rem; color: var(--text-2); }
+.pc-sentence { font-size: 1.02rem; margin: 8px 0 10px; color: var(--text); }
+.pc-sentence strong { font-size: 1.35rem; }
+.pc-card.piu .pc-sentence strong { color: var(--rosso-scuro); }
+.pc-card.meno .pc-sentence strong { color: var(--verde-scuro); }
+.pc-bar { display: grid; grid-template-columns: 130px 1fr auto; align-items: center; gap: 8px; margin: 6px 0; font-size: .88rem; }
+.pc-bar .lbl { color: var(--text); font-weight: 600; }
+.pc-bar .track { display: block; background: #eef1ee; border-radius: 6px; height: 16px; overflow: hidden; }
+.pc-bar .fill { display: block; height: 100%; border-radius: 6px; transition: width 1s ease; }
+.pc-bar .fill.x { background: var(--rosso); }
+.pc-bar .fill.r { background: var(--verde); }
+.pc-bar .val { font-weight: 700; font-variant-numeric: tabular-nums; min-width: 70px; text-align: right; }
+.pc-note { font-size: .8rem; color: var(--text-2); margin-top: 8px; }
+.seg { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.seg button { font: inherit; font-weight: 700; font-size: .88rem; cursor: pointer; padding: 7px 14px; border-radius: 999px; border: 1.5px solid var(--verde); background: #fff; color: var(--verde-scuro); }
+.seg button[aria-pressed="true"] { background: var(--verde); color: #fff; }
+
+/* ---------- Blocchi link (Home) ---------- */
+.cards-link { display: grid; grid-template-columns: 1fr; gap: 12px; }
+@media (min-width: 720px) { .cards-link { grid-template-columns: repeat(3, 1fr); } }
+.card-link { display: block; text-decoration: none; color: var(--text); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; background: #fff; box-shadow: var(--shadow); border-left: 5px solid var(--rosso); transition: transform .2s; }
+.card-link:hover { transform: translateY(-3px); color: var(--text); }
+.card-link .big { display: block; font-size: 1.6rem; font-weight: 700; color: var(--rosso-scuro); font-variant-numeric: tabular-nums; }
+.card-link .sub { display: block; font-size: .85rem; color: var(--text-2); }
+.card-link .go { display: inline-block; margin-top: 6px; font-weight: 700; color: var(--verde-scuro); font-size: .88rem; }
+
+/* ---------- Simulatore ---------- */
+.sim-form { display: grid; grid-template-columns: 1fr; gap: 12px; }
+@media (min-width: 720px) { .sim-form { grid-template-columns: repeat(3, 1fr); } }
+.sim-form label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; font-size: .9rem; }
+.sim-form input[type="number"] { font: inherit; padding: 9px 10px; border: 1.5px solid var(--axis); border-radius: 10px; min-height: 42px; }
+.sim-form input[type="number"]:focus { outline: none; border-color: var(--verde); box-shadow: 0 0 0 3px rgba(0, 146, 70, .18); }
+.sim-out { margin-top: 16px; }

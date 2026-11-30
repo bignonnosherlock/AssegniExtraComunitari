@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simulatore – Spesa pubblica italiana per cittadini extracomunitari</title>
+  <meta name="description" content="Quanto delle tue tasse va a spesa per cittadini extracomunitari: simulatore.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#009246">
+  <script>try { if (sessionStorage.getItem('introVista')) document.documentElement.classList.add('no-intro'); } catch (e) {}</script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-charts>
+  <div id="intro" aria-hidden="true" title="Clic per entrare"><span></span><span></span><span></span><div class="intro-title">Spesa pubblica italiana<br>e cittadini extracomunitari</div></div>
+  <header class="site-header">
+    <div class="tricolore-bar"></div>
+    <div class="wrap">
+      <p class="site-title"><span class="mini-flag" aria-hidden="true"><i></i><i></i><i></i></span><a href="index.html">Spesa pubblica italiana per cittadini extracomunitari</a></p>
+      <nav class="site-nav" aria-label="Sezioni del sito">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="procapite.html">Pro capite</a></li>
+          <li><a href="prestazioni.html">Prestazioni</a></li>
+          <li><a href="servizi.html">Servizi pubblici</a></li>
+          <li><a href="entrate.html">Entrate</a></li>
+          <li><a href="simulatore.html" aria-current="page">Simulatore</a></li>
+          <li><a href="sentenze.html">Sentenze</a></li>
+          <li><a href="metodologia.html">Metodologia</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <h1>Simulatore: le tue tasse e la spesa per i cittadini extracomunitari</h1>
+      <p class="page-intro">Inserisci età, reddito mensile e anni di lavoro. Il simulatore stima IRPEF e contributi pagati e ne calcola la parte che, in proporzione, è andata a spesa per cittadini extracomunitari.</p>
+      <section class="section rosso reveal" aria-labelledby="h-sim">
+        <h2 id="h-sim">I tuoi dati</h2>
+        <form id="sim-form" class="sim-form">
+          <label>Età <input type="number" id="in-eta" min="15" max="100" value="40"></label>
+          <label>Reddito mensile (€) <input type="number" id="in-reddito" min="0" step="50" value="1800"></label>
+          <label>Il reddito indicato è <select id="in-tipo"><option value="netto">netto in busta paga</option><option value="lordo">lordo</option></select></label>
+          <label>Mensilità all’anno <input type="number" id="in-mens" min="12" max="14" value="13"></label>
+          <label>Anni di lavoro <input type="number" id="in-anni" min="1" max="60" value="15"></label>
+          <label>&nbsp;<button type="submit" class="btn">Calcola</button></label>
+        </form>
+        <div id="sim-out" class="sim-out"></div>
+        <details class="data-table"><summary>Dettaglio per anno</summary><div id="sim-table"></div></details>
+      </section>
+      <section class="section prose reveal" aria-labelledby="h-simm">
+        <h2 id="h-simm">Come è calcolato</h2>
+        <ul>
+          <li>Lavoratore dipendente. IRPEF con aliquote, detrazioni e taglio del cuneo fiscale 2025, applicate a tutti gli anni; reddito uguale ogni anno; addizionali regionali e comunali stimate al 2,3%.</li>
+          <li>Contributi: 33% della retribuzione lorda (9,19% a carico del lavoratore, 23,81% del datore di lavoro).</li>
+          <li>Quota IRPEF: spesa stimata per cittadini extracomunitari diviso spesa pubblica totale (Istat) nello stesso anno.</li>
+          <li>Quota contributi: spesa INPS stimata per cittadini extracomunitari diviso spesa INPS per prestazioni nello stesso anno. I contributi finanziano l’INPS, non sanità o scuola.</li>
+          <li>Anni senza dati completi: si usa la quota dell’anno disponibile più vicino (indicato in tabella).</li>
+          <li>Le imposte non hanno una destinazione specifica: il risultato è una ripartizione proporzionale, non un pagamento diretto.</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      Dati caricati dai file CSV della cartella <code>data/</code>; le righe di esempio o senza fonte non sono pubblicate. Valori stimati indicati con l’etichetta “stima”. Fonti e metodi: <a href="metodologia.html">Metodologia</a>.
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/model.js"></script>
+  <script src="js/simulatore.js"></script>
+</body>
+</html>

@@ -228,6 +228,29 @@ window.App = window.App || {};
     return charts[id];
   }
 
+  /* Legenda HTML a bottoni (attiva/disattiva una serie; "Mostra tutto" ripristina). */
+  function legend(ch, container) {
+    if (!ch || !container) return;
+    ch.options.plugins.legend.display = false;
+    ch.update('none');
+    function draw() {
+      var items = ch.data.datasets.map(function (ds, i) {
+        var on = ch.isDatasetVisible(i);
+        return '<button type="button" class="lg-btn' + (on ? '' : ' off') + '" data-i="' + i + '" aria-pressed="' + on + '">' +
+          '<span class="swatch" style="background:' + esc(ds.backgroundColor) + '"></span>' + esc(ds.label) + '</button>';
+      });
+      var anyOff = ch.data.datasets.some(function (d, i) { return !ch.isDatasetVisible(i); });
+      container.innerHTML = items.join('') + (anyOff ? '<button type="button" class="lg-btn lg-all" data-all="1">Mostra tutto</button>' : '');
+    }
+    container.onclick = function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.all) ch.data.datasets.forEach(function (d, i) { ch.setDatasetVisibility(i, true); });
+      else { var i = +b.dataset.i; ch.setDatasetVisibility(i, !ch.isDatasetVisible(i)); }
+      ch.update(); draw();
+    };
+    draw();
+  }
+
   /* Plugin per una linea verticale di annotazione su un asse a categorie.
      options.plugins.markerLine = { index: <indice categoria>, label: 'testo' } */
   var markerLinePlugin = {
@@ -314,6 +337,10 @@ window.App = window.App || {};
   function init() {
     intro();
     reveal();
+    // il font arriva dopo il primo disegno: ridisegna i grafici per riallineare testi e aree cliccabili
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () {
+      Object.keys(charts).forEach(function (k) { if (charts[k]) charts[k].resize(); });
+    });
     if (window.Chart) {
       Chart.register(markerLinePlugin);
       applyChartDefaults();
@@ -332,7 +359,7 @@ window.App = window.App || {};
     table: table, uniq: uniq, fillSelect: fillSelect,
     cssVar: cssVar, series: series, naturaColor: naturaColor,
     barDataset: barDataset, euroAxis: euroAxis, catAxis: catAxis,
-    chart: chart, onThemeChange: onThemeChange, init: init, countUp: countUp, reveal: reveal
+    chart: chart, legend: legend, charts: charts, onThemeChange: onThemeChange, init: init, countUp: countUp, reveal: reveal
   };
 
   document.addEventListener('DOMContentLoaded', init);

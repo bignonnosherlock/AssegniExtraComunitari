@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Spesa pubblica italiana per cittadini extracomunitari</title>
-  <meta name="description" content="Spesa pubblica italiana per le principali prestazioni sociali erogate a cittadini extracomunitari: dati aggregati da fonti pubbliche.">
+  <meta name="description" content="Quanto spende lo Stato italiano per i cittadini extracomunitari: prestazioni, servizi, pro capite, entrate.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700&display=swap" rel="stylesheet">
@@ -21,9 +21,12 @@
       <nav class="site-nav" aria-label="Sezioni del sito">
         <ul>
           <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="procapite.html">Pro capite</a></li>
           <li><a href="prestazioni.html">Prestazioni</a></li>
+          <li><a href="servizi.html">Servizi pubblici</a></li>
+          <li><a href="entrate.html">Entrate</a></li>
+          <li><a href="simulatore.html">Simulatore</a></li>
           <li><a href="sentenze.html">Sentenze</a></li>
-          <li><a href="accoglienza.html">Accoglienza</a></li>
           <li><a href="metodologia.html">Metodologia</a></li>
         </ul>
       </nav>
@@ -32,7 +35,7 @@
 
   <main>
     <div class="wrap">
-      <section class="hero" aria-labelledby="h-hero">
+<section class="hero" aria-labelledby="h-hero">
         <div class="hero-grid">
           <div>
             <h1 id="h-hero">Quanto spende lo Stato italiano per i cittadini extracomunitari</h1>
@@ -41,6 +44,7 @@
             <div class="kpis" id="kpis">
               <div class="kpi big"><span class="kpi-label" id="kpi-tot-label">Spesa pubblica stimata per cittadini extracomunitari</span><span class="kpi-value" id="kpi-tot">–</span><span class="kpi-sub" id="kpi-tot-sub"></span></div>
               <div class="kpi"><span class="kpi-label">Al giorno</span><span class="kpi-value" id="kpi-day">–</span><span class="kpi-sub">spesa stimata / 365</span></div>
+              <div class="kpi"><span class="kpi-label">Spesa lorda per ogni residente italiano</span><span class="kpi-value" id="kpi-ita">–</span><span class="kpi-sub" id="kpi-ita-sub"></span></div>
               <div class="kpi"><span class="kpi-label">Per residente extracomunitario</span><span class="kpi-value" id="kpi-pc">–</span><span class="kpi-sub" id="kpi-pc-sub"></span></div>
               <div class="kpi entrate"><span class="kpi-label">Contributi e IRPEF stimati versati da cittadini extracomunitari</span><span class="kpi-value" id="kpi-ent">–</span><span class="kpi-sub" id="kpi-ent-sub"></span></div>
               <div class="kpi saldo"><span class="kpi-label">Entrate meno spesa</span><span class="kpi-value" id="kpi-saldo">–</span><span class="kpi-sub" id="kpi-saldo-sub"></span></div>
@@ -62,83 +66,35 @@
         </div>
       </section>
 
-      <section class="section rosso reveal" aria-labelledby="h-conf">
+<section class="section rosso reveal" aria-labelledby="h-conf">
         <h2 id="h-conf">Spesa ed entrate per anno</h2>
         <p class="section-sub">Barre a sinistra: spesa stimata per cittadini extracomunitari, per voce. Barre a destra: contributi previdenziali e IRPEF stimati versati da cittadini extracomunitari. Stessa scala, asse da zero.</p>
+        <div class="legend-btns" id="lg-conf"></div>
         <div class="chart-box tall"><canvas id="chart-conf" role="img" aria-label="Grafico a barre: spesa e entrate per anno"></canvas></div>
         <p class="chart-note" id="note-conf"></p>
         <details class="data-table"><summary>Tabella dati</summary><div id="table-conf"></div></details>
         <div class="sources" id="src-conf"></div>
       </section>
 
-      <section class="section reveal" aria-labelledby="h-pc">
-        <h2 id="h-pc">Pro capite: cittadini extracomunitari e resto della popolazione</h2>
-        <p class="section-sub">Euro per residente nell’anno selezionato in alto. Resto della popolazione = residenti totali meno residenti extracomunitari (Istat); spesa del resto = spesa totale della voce meno la quota stimata per gli extracomunitari.</p>
-        <div id="table-pc"></div>
-        <p class="chart-note" id="note-pc"></p>
+      <section class="section rosso reveal" aria-labelledby="h-top">
+        <h2 id="h-top">Pro capite: dove la spesa per un extracomunitario è più alta</h2>
+        <p class="section-sub">Le tre voci con la maggiore differenza a parità di popolazione, nell’anno selezionato in alto.</p>
+        <div class="cards-link" id="pc-top"></div>
+        <p class="chart-note"><a class="btn" href="procapite.html">Tutti i confronti pro capite</a></p>
       </section>
 
-      <section class="section reveal" aria-labelledby="h-anno">
-        <h2 id="h-anno">Prestazioni INPS per anno, di cui previdenziale / assistenziale</h2>
-        <p class="section-sub">Righe con paese = “extra-UE”. Importi in euro, spesa annua complessiva.</p>
-        <div id="anno-body">
-          <div class="chart-box"><canvas id="chart-anno" role="img" aria-label="Grafico a barre: spesa per anno, di cui previdenziale e assistenziale"></canvas></div>
-          <p class="chart-note">Ogni barra somma solo le prestazioni presenti nel CSV per quell’anno (elencate nella tabella dati). Molti importi sono stime elaborate (etichetta “stima” nelle tabelle; metodo nella colonna note e in <a href="metodologia.html#stime">Metodologia</a>).</p>
-          <details class="data-table"><summary>Tabella dati</summary><div id="table-anno"></div></details>
-          <div class="sources" id="src-anno"></div>
-        </div>
+      <section class="section reveal" aria-labelledby="h-srv">
+        <h2 id="h-srv">Servizi pubblici: sanità, istruzione, accoglienza</h2>
+        <p class="section-sub">Spesa stimata per i cittadini extracomunitari nell’anno selezionato in alto.</p>
+        <div class="cards-link" id="srv-cards"></div>
       </section>
 
-      <div class="filters" role="group" aria-label="Anno di riferimento">
-        <label>Anno di riferimento (prestazioni, indicatori, paesi)
-          <select id="sel-anno"></select>
-        </label>
-      </div>
-
-      <section class="section reveal" aria-labelledby="h-prest">
-        <h2 id="h-prest">Spesa per prestazione</h2>
-        <p class="section-sub">Righe con paese = “extra-UE” nell’anno selezionato. Colore = natura della prestazione.</p>
-        <div id="prest-body">
-          <div class="chart-box" id="box-prest"><canvas id="chart-prest" role="img" aria-label="Grafico a barre orizzontali: spesa per prestazione"></canvas></div>
-          <details class="data-table"><summary>Tabella dati</summary><div id="table-prest"></div></details>
-          <div class="sources" id="src-prest"></div>
-        </div>
-      </section>
-
-      <section class="section reveal" aria-labelledby="h-ind">
-        <h2 id="h-ind">Indicatori sintetici</h2>
-        <p class="section-sub">Beneficiari extracomunitari, importo medio annuo calcolato (importo / beneficiari) e quota % sulla spesa totale della prestazione (tutti i beneficiari).</p>
-        <div id="ind-body" class="grid grid-3"></div>
-      </section>
-
-      <section class="section reveal" aria-labelledby="h-paese">
-        <h2 id="h-paese">Ripartizione per paese</h2>
-        <p class="section-sub">Solo righe riferite a singoli paesi. Questi valori non vengono sommati ai totali extra-UE.</p>
-        <div class="filters">
-          <label>Prestazione
-            <select id="sel-prest-paese"></select>
-          </label>
-        </div>
-        <div id="paese-body">
-          <div class="chart-box" id="box-paese"><canvas id="chart-paese" role="img" aria-label="Grafico a barre orizzontali: spesa per paese"></canvas></div>
-          <details class="data-table"><summary>Tabella dati</summary><div id="table-paese"></div></details>
-          <div class="sources" id="src-paese"></div>
-        </div>
-      </section>
-
-      <section class="section azzurro reveal" aria-labelledby="h-entrate">
-        <h2 id="h-entrate">Entrate: tutte le stime disponibili</h2>
-        <p class="section-sub">Stime di questo sito (solo extracomunitari), di INPS, Fondazione Leone Moressa e IDOS (nati all’estero o immigrati, inclusi cittadini UE), affiancate per voce.</p>
-        <div class="filters">
-          <label>Anno
-            <select id="sel-anno-entrate"></select>
-          </label>
-        </div>
-        <div id="entrate-body">
-          <div class="chart-box"><canvas id="chart-entrate" role="img" aria-label="Grafico a barre raggruppate: stime delle entrate per voce e autore"></canvas></div>
-          <p class="chart-note" id="note-entrate"></p>
-          <div id="table-entrate"></div>
-          <div class="sources" id="src-entrate"></div>
+      <section class="section reveal" aria-labelledby="h-altro">
+        <h2 id="h-altro">Approfondimenti</h2>
+        <div class="cards-link">
+          <a class="card-link" href="prestazioni.html"><span class="sub">Prestazioni INPS</span><span class="big">NASpI, AUU, ADI…</span><span class="sub">schede per prestazione, beneficiari, paesi</span><span class="go">Apri →</span></a>
+          <a class="card-link" href="simulatore.html"><span class="sub">Simulatore</span><span class="big">Le tue tasse</span><span class="sub">quanta parte di IRPEF e contributi va a spesa per extracomunitari</span><span class="go">Calcola →</span></a>
+          <a class="card-link" href="sentenze.html"><span class="sub">Sentenze</span><span class="big">76 pronunce</span><span class="sub">CGUE, Corte costituzionale, Cassazione, tribunali</span><span class="go">Apri →</span></a>
         </div>
       </section>
 
@@ -148,7 +104,7 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      Dati caricati dai file CSV della cartella <code>data/</code>. Le righe di esempio o senza fonte non sono pubblicate. Vedi <a href="metodologia.html">Metodologia</a>.
+      Dati caricati dai file CSV della cartella <code>data/</code>; le righe di esempio o senza fonte non sono pubblicate. Valori stimati indicati con l’etichetta “stima”. Fonti e metodi: <a href="metodologia.html">Metodologia</a>.
     </div>
   </footer>
 
@@ -156,6 +112,7 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
   <script src="js/data.js"></script>
   <script src="js/common.js"></script>
+  <script src="js/model.js"></script>
   <script src="js/home.js"></script>
 </body>
 </html>

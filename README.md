@@ -14,17 +14,27 @@ Grafica: tema tricolore (verde, bianco, rosso; azzurro per le entrate). Alla pri
 
 ```
 .
-├── index.html            Home: numeri principali, spesa vs entrate, pro capite, prestazioni, paesi, stime entrate
-├── prestazioni.html      Schede filtrabili per prestazione
+├── index.html            Home: numeri principali, spesa vs entrate, pro capite in evidenza, servizi pubblici
+├── procapite.html        Confronti pro capite (3 viste) e stima per ipotesi sui naturalizzati
+├── prestazioni.html      Panoramica annuale e schede filtrabili per prestazione INPS
+├── servizi.html          Servizi pubblici: sanità, istruzione, accoglienza (presenze, sbarchi, spesa)
+├── entrate.html          Contributi e IRPEF stimati; altre stime pubblicate
+├── simulatore.html       Simulatore: quota di IRPEF e contributi personali riferita alla spesa per extracomunitari
 ├── sentenze.html         Tabella filtrabile delle sentenze + pronunce di riferimento
-├── accoglienza.html      Accoglienza / protezione internazionale (spesa di sistema)
-├── metodologia.html      Fonti, definizioni, criteri, limiti, quadro normativo
+├── metodologia.html      Fonti, definizioni, stime, limiti, quadro normativo
+├── accoglienza.html      Reindirizza a servizi.html#accoglienza
 ├── css/
 │   └── style.css         Stile unico, mobile-first, tema chiaro/scuro automatico
 ├── js/
 │   ├── data.js           Caricamento e validazione dei CSV, esclusione righe, avvisi in console
 │   ├── common.js         Formattazione, link alle fonti, tabelle, stile dei grafici
+│   ├── model.js          Calcoli condivisi (spesa, entrate, popolazioni, pro capite)
 │   ├── home.js
+│   ├── procapite.js
+│   ├── panoramica.js     Panoramica annuale della pagina Prestazioni
+│   ├── servizi.js
+│   ├── entrate.js
+│   ├── simulatore.js
 │   ├── prestazioni.js
 │   ├── sentenze.js
 │   ├── accoglienza.js
@@ -166,7 +176,7 @@ La pagina Accoglienza mostra una voce alla volta (voce + unità di misura), con 
 | Colonna | Contenuto |
 |---|---|
 | anno | anno |
-| indicatore | `popolazione residente totale`, `residenti extra-UE`, `extra-UE con permesso di soggiorno`, `entrate contributive INPS totali`, `gettito IRPEF totale` |
+| indicatore | `popolazione residente totale`, `residenti extra-UE`, `residenti con cittadinanza italiana`, `popolazione 15-64 anni totale`, `residenti extra-UE 15-64 anni (stima)`, `italiani per acquisizione di origine extra-UE (stima)`, `italiani per acquisizione (totale)`, `acquisizioni di cittadinanza italiana`, `extra-UE con permesso di soggiorno`, `entrate contributive INPS totali`, `gettito IRPEF totale`, `spesa pubblica totale (amministrazioni pubbliche)`, `spesa INPS per prestazioni istituzionali` |
 | valore | numero (persone o euro) |
 | fonte, link_fonte, note, esempio | come negli altri file |
 

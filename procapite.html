@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pro capite – Spesa pubblica italiana per cittadini extracomunitari</title>
+  <meta name="description" content="Spesa e entrate per residente: cittadini extracomunitari e resto della popolazione.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#009246">
+  <script>try { if (sessionStorage.getItem('introVista')) document.documentElement.classList.add('no-intro'); } catch (e) {}</script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-charts>
+  <div id="intro" aria-hidden="true" title="Clic per entrare"><span></span><span></span><span></span><div class="intro-title">Spesa pubblica italiana<br>e cittadini extracomunitari</div></div>
+  <header class="site-header">
+    <div class="tricolore-bar"></div>
+    <div class="wrap">
+      <p class="site-title"><span class="mini-flag" aria-hidden="true"><i></i><i></i><i></i></span><a href="index.html">Spesa pubblica italiana per cittadini extracomunitari</a></p>
+      <nav class="site-nav" aria-label="Sezioni del sito">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="procapite.html" aria-current="page">Pro capite</a></li>
+          <li><a href="prestazioni.html">Prestazioni</a></li>
+          <li><a href="servizi.html">Servizi pubblici</a></li>
+          <li><a href="entrate.html">Entrate</a></li>
+          <li><a href="simulatore.html">Simulatore</a></li>
+          <li><a href="sentenze.html">Sentenze</a></li>
+          <li><a href="metodologia.html">Metodologia</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <h1>Pro capite: quanto si spende per ogni residente</h1>
+      <p class="page-intro">Confrontare i totali non basta: gli extracomunitari residenti sono circa 4 milioni su 59. Qui ogni voce è divisa per il numero di persone, così da confrontare quanto si spende per un residente extracomunitario e per un altro residente.</p>
+      <section class="section reveal" aria-label="Opzioni">
+        <div class="filters">
+          <label>Anno <select id="sel-anno"></select></label>
+        </div>
+        <div class="seg" id="seg-vista" role="group" aria-label="Vista">
+          <button type="button" data-v="tutti" aria-pressed="true">Tutti i residenti</button>
+          <button type="button" data-v="senza_pensioni" aria-pressed="false">Senza pensioni da lavoro</button>
+          <button type="button" data-v="lavoro" aria-pressed="false">Solo 15-64 anni (voci legate al lavoro)</button>
+        </div>
+        <p class="chart-note" id="pc-head"></p>
+        <p class="chart-note">“Senza pensioni da lavoro”: esclude le pensioni pagate con i contributi versati. “Solo 15-64 anni”: confronta persone in età da lavoro, per NASpI, Cassa integrazione e ANF. Rosso = spesa pro capite più alta (o entrata più bassa) per i residenti extracomunitari.</p>
+      </section>
+      <section class="section rosso reveal" aria-labelledby="h-pcs">
+        <h2 id="h-pcs">Spesa per voce</h2>
+        <p class="section-sub">Ordinate dalla voce con la differenza maggiore.</p>
+        <div class="pc-grid" id="pc-spesa"></div>
+        <h3 style="margin-top:20px">Totale</h3>
+        <div class="pc-grid" id="pc-totale"></div>
+      </section>
+      <section class="section azzurro reveal" aria-labelledby="h-pce">
+        <h2 id="h-pce">Entrate per residente</h2>
+        <div class="pc-grid" id="pc-entrate"></div>
+      </section>
+      <section class="section reveal" aria-labelledby="h-nat">
+        <h2 id="h-nat">Italiani per acquisizione di origine extra-UE</h2>
+        <p class="section-sub">Cittadini italiani che in precedenza avevano una cittadinanza extra-UE. Le statistiche INPS li contano come italiani, quindi la loro spesa non è compresa negli altri dati del sito. Stima per ipotesi dichiarata: stessa spesa e stesse entrate pro capite dei residenti extracomunitari.</p>
+        <div id="nat-body"></div>
+      </section>
+      <p class="load-status" id="load-status"></p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      Dati caricati dai file CSV della cartella <code>data/</code>; le righe di esempio o senza fonte non sono pubblicate. Valori stimati indicati con l’etichetta “stima”. Fonti e metodi: <a href="metodologia.html">Metodologia</a>.
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/model.js"></script>
+  <script src="js/procapite.js"></script>
+</body>
+</html>
