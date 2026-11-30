@@ -77,8 +77,14 @@ window.App = window.App || {};
 
   function emptyMsg(res) {
     if (res.error) return 'Impossibile caricare ' + res.file + ' (' + res.error + ').';
-    if (!res.total) return 'Il file ' + res.file + ' non contiene righe.';
-    return 'Nessun dato pubblicabile in ' + res.file + ': tutte le righe sono di esempio, senza fonte o non valide (dettaglio in console).';
+    if (!res.total) return 'Il file ' + res.file + ' non contiene righe di dati.';
+    var esempio = res.excluded.filter(function (e) { return /esempio=true/.test(e.motivo); }).length;
+    var howTo = ' Per pubblicare un dato: inserire una riga con valori reali, compilare la fonte e impostare esempio=false (istruzioni nel README).';
+    if (esempio === res.excluded.length) {
+      return 'Nessun dato ancora inserito: ' + res.file + ' contiene solo ' + esempio + ' righe di esempio (esempio=true), che non vengono pubblicate.' + howTo;
+    }
+    return 'Nessun dato pubblicabile in ' + res.file + ': ' + res.excluded.length + ' righe escluse (' + esempio +
+      ' di esempio, ' + (res.excluded.length - esempio) + ' senza fonte o con valori non validi; motivi riga per riga nella console del browser).' + howTo;
   }
 
   function loadStatus(container, results) {
