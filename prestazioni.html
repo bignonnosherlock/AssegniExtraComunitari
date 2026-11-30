@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prestazioni – Prestazioni sociali a cittadini extracomunitari</title>
+  <meta name="description" content="Dati per prestazione: ANF, Assegno unico, Assegno di inclusione, invalidità civile, assegno sociale, NASpI e ammortizzatori sociali.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-charts>
+  <header class="site-header">
+    <div class="wrap">
+      <p class="site-title"><a href="index.html">Prestazioni sociali a cittadini extracomunitari – dati di spesa pubblica</a></p>
+      <nav class="site-nav" aria-label="Sezioni del sito">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="prestazioni.html" aria-current="page">Prestazioni</a></li>
+          <li><a href="sentenze.html">Sentenze</a></li>
+          <li><a href="accoglienza.html">Accoglienza</a></li>
+          <li><a href="metodologia.html">Metodologia</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <h1>Prestazioni</h1>
+      <p class="page-intro">Una scheda per ciascuna prestazione presente in <code>data/spesa_inps.csv</code>. Il grafico di ogni scheda riporta la spesa annua per le righe con paese = “extra-UE”; la tabella elenca tutte le righe che corrispondono ai filtri.</p>
+
+      <div class="section">
+        <div class="filters" role="group" aria-label="Filtri">
+          <label>Prestazione <select id="f-prestazione"></select></label>
+          <label>Natura <select id="f-natura"></select></label>
+          <label>Anno (tabelle) <select id="f-anno"></select></label>
+          <label>Paese (tabelle)
+            <select id="f-paese">
+              <option value="">Tutte le righe</option>
+              <option value="extra-UE">Solo totale extra-UE</option>
+              <option value="paesi">Solo singoli paesi</option>
+            </select>
+          </label>
+          <label>Familiari all’estero (tabelle)
+            <select id="f-fam">
+              <option value="">Tutte le righe</option>
+              <option value="si">si</option>
+              <option value="no">no</option>
+              <option value="nd">nd (non distinto)</option>
+            </select>
+          </label>
+        </div>
+        <p class="load-status" id="load-status"></p>
+      </div>
+
+      <div id="cards"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      Dati caricati dai file CSV della cartella <code>data/</code>. Le righe di esempio o senza fonte non sono pubblicate. Vedi <a href="metodologia.html">Metodologia</a>.
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/prestazioni.js"></script>
+</body>
+</html>

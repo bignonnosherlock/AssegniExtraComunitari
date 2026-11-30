@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Accoglienza – Prestazioni sociali a cittadini extracomunitari</title>
+  <meta name="description" content="Dati aggregati sul sistema di accoglienza e protezione internazionale: spesa di sistema e presenze.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-charts>
+  <header class="site-header">
+    <div class="wrap">
+      <p class="site-title"><a href="index.html">Prestazioni sociali a cittadini extracomunitari – dati di spesa pubblica</a></p>
+      <nav class="site-nav" aria-label="Sezioni del sito">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="prestazioni.html">Prestazioni</a></li>
+          <li><a href="sentenze.html">Sentenze</a></li>
+          <li><a href="accoglienza.html" aria-current="page">Accoglienza</a></li>
+          <li><a href="metodologia.html">Metodologia</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <h1>Accoglienza e protezione internazionale</h1>
+      <p class="callout">Spesa di sistema, non prestazione individuale. Questi dati non sono sommati alla spesa per prestazioni delle altre pagine.</p>
+
+      <section class="section" aria-labelledby="h-acc">
+        <h2 id="h-acc">Serie per voce</h2>
+        <div class="filters" role="group" aria-label="Filtri">
+          <label>Voce (unità di misura) <select id="f-voce"></select></label>
+          <label>Sistema <select id="f-sistema"></select></label>
+        </div>
+        <div id="acc-body">
+          <div class="chart-box"><canvas id="chart-acc" role="img" aria-label="Grafico a barre: valori per anno e sistema di accoglienza"></canvas></div>
+          <p class="chart-note" id="note-acc"></p>
+          <div id="table-acc" style="margin-top:12px"></div>
+          <div class="sources" id="src-acc"></div>
+        </div>
+        <p class="load-status" id="load-status"></p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      Dati caricati da <code>data/accoglienza.csv</code>. Le righe di esempio o senza fonte non sono pubblicate. Vedi <a href="metodologia.html">Metodologia</a>.
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/accoglienza.js"></script>
+</body>
+</html>

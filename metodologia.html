@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Metodologia – Prestazioni sociali a cittadini extracomunitari</title>
+  <meta name="description" content="Fonti, definizioni, criteri di pubblicazione, limiti e quadro normativo essenziale.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <p class="site-title"><a href="index.html">Prestazioni sociali a cittadini extracomunitari – dati di spesa pubblica</a></p>
+      <nav class="site-nav" aria-label="Sezioni del sito">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="prestazioni.html">Prestazioni</a></li>
+          <li><a href="sentenze.html">Sentenze</a></li>
+          <li><a href="accoglienza.html">Accoglienza</a></li>
+          <li><a href="metodologia.html" aria-current="page">Metodologia</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <h1>Metodologia</h1>
+
+      <section class="section prose" aria-labelledby="h-fonti">
+        <h2 id="h-fonti">Fonti dei dati</h2>
+        <ul>
+          <li>INPS: osservatori statistici, rendiconti e bilanci, circolari e messaggi.</li>
+          <li>Ministero del Lavoro e delle Politiche sociali.</li>
+          <li>Bilanci pubblici e documenti di finanza pubblica.</li>
+          <li>Osservatori e rapporti ufficiali.</li>
+          <li>Sentenze pubblicate (banche dati pubbliche delle corti).</li>
+          <li>Ministero dell’Interno e altre fonti ufficiali per i dati di accoglienza.</li>
+        </ul>
+        <p>Fonti citate nei file CSV attualmente pubblicati:</p>
+        <div id="fonti-csv"></div>
+      </section>
+
+      <section class="section prose" aria-labelledby="h-def">
+        <h2 id="h-def">Definizioni e regole di calcolo</h2>
+        <ul>
+          <li><strong>importo_euro</strong>: spesa annua complessiva per il gruppo indicato nella riga, in euro.</li>
+          <li><strong>Importo medio annuo calcolato</strong> = importo_euro / n_beneficiari. È un valore derivato; può differire dagli importi medi mensili pubblicati da INPS.</li>
+          <li><strong>Quota %</strong> = importo_euro / spesa_totale_prestazione, dove spesa_totale_prestazione è la spesa per tutti i beneficiari della prestazione nello stesso anno.</li>
+          <li><strong>Totali e quote %</strong> usano solo le righe con paese = “extra-UE”. La <strong>ripartizione per paese</strong> usa solo le righe dei singoli paesi. I due insiemi non vengono mai sommati.</li>
+          <li><strong>familiari_estero</strong>: per ogni anno, prestazione e paese si usa la riga “nd” (non distinto) se presente; altrimenti la somma delle righe “si” e “no”. Le righe “si” sono mostrate anche come “di cui con familiari residenti all’estero”.</li>
+          <li><strong>Natura</strong>: ogni prestazione è classificata come previdenziale o assistenziale. Ogni somma tra le due è riportata con l’indicazione “di cui previdenziale / assistenziale”.</li>
+          <li>Righe con la stessa chiave (anno, prestazione, paese, familiari_estero): nei calcoli è usata la prima; tutte sono elencate nelle tabelle della pagina Prestazioni.</li>
+        </ul>
+      </section>
+
+      <section class="section prose" aria-labelledby="h-pub">
+        <h2 id="h-pub">Criteri di pubblicazione delle righe</h2>
+        <p>Non sono pubblicate le righe con <code>esempio=true</code>, con fonte vuota o uguale a “DA COMPILARE”, o con valori non ammessi. Le righe escluse sono elencate nella console del browser.</p>
+        <div id="esclusioni"></div>
+      </section>
+
+      <section class="section prose" aria-labelledby="h-lim">
+        <h2 id="h-lim">Limiti</h2>
+        <ul>
+          <li>Le sentenze non coprono i pagamenti effettuati senza contenzioso.</li>
+          <li>Molti dati sono aggregati e non distinguono sempre i familiari residenti all’estero.</li>
+          <li>I dati di accoglienza per rifugiati e titolari di protezione internazionale sono spesso di sistema e non individuali.</li>
+          <li>I totali annui comprendono solo le prestazioni presenti nei CSV per ciascun anno.</li>
+          <li>Le righe per singolo paese possono non coprire tutti i paesi.</li>
+          <li>Le stime sulle entrate derivano da metodologie diverse e non sono sommabili tra loro.</li>
+        </ul>
+      </section>
+
+      <section class="section" aria-labelledby="h-norm">
+        <h2 id="h-norm">Quadro normativo essenziale</h2>
+        <p class="section-sub">Da <code>data/normativa.csv</code>. Ogni riferimento rimanda al testo ufficiale (Normattiva, Corte di giustizia UE, Corte costituzionale) o, dove indicato, a una fonte istituzionale.</p>
+        <h3>Norme</h3>
+        <div id="norm-norme"></div>
+        <h3 style="margin-top:16px">Corte di giustizia dell’Unione europea</h3>
+        <div id="norm-cgue"></div>
+        <h3 style="margin-top:16px">Corte costituzionale</h3>
+        <div id="norm-cost"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      Dati caricati dai file CSV della cartella <code>data/</code>.
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/metodologia.js"></script>
+</body>
+</html>

@@ -1,0 +1,261 @@
+/* ==========================================================
+   common.js – funzioni condivise: formattazione, fonti,
+   tabelle, filtri, stile dei grafici.
+   ========================================================== */
+window.App = window.App || {};
+
+(function (App) {
+  'use strict';
+
+  var fmtEuroNum = new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
+  var fmtIntNum = new Intl.NumberFormat('it-IT', { maximumFractionDigits: 0 });
+  var fmtPctNum = new Intl.NumberFormat('it-IT', { style: 'percent', minimumFractionDigits: 1, maximumFractionDigits: 2 });
+  var NA = 'n.d.';
+
+  function euro(v) { return v == null ? NA : fmtEuroNum.format(v); }
+  function int(v) { return v == null ? NA : fmtIntNum.format(v); }
+  function pct(v) { return v == null || !isFinite(v) ? NA : fmtPctNum.format(v); }
+
+  function compactEuro(v) {
+    if (v == null) return NA;
+    var a = Math.abs(v);
+    var f = function (x, d) { return x.toLocaleString('it-IT', { maximumFractionDigits: d }); };
+    if (a >= 1e9) return f(v / 1e9, 2) + ' mld €';
+    if (a >= 1e6) return f(v / 1e6, 2) + ' mln €';
+    if (a >= 1e3) return f(v / 1e3, 1) + ' mila €';
+    return f(v, 2) + ' €';
+  }
+
+  // Importo medio annuo calcolato = importo_euro / n_beneficiari
+  function mediaAnnua(importo, beneficiari) {
+    if (importo == null || beneficiari == null || beneficiari <= 0) return null;
+    return importo / beneficiari;
+  }
+  // Quota % = importo_euro / spesa_totale_prestazione
+  function quota(importo, totale) {
+    if (importo == null || totale == null || totale <= 0) return null;
+    return importo / totale;
+  }
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  function safeUrl(u) {
+    var s = String(u || '').trim();
+    return /^https?:\/\//i.test(s) ? s : '';
+  }
+
+  // Link alla fonte di una riga (testo da "fonte", URL da "link_fonte").
+  function sourceHtml(row, labelField) {
+    var label = row[labelField || 'fonte'] || row.ente_fonte || 'Fonte';
+    var url = safeUrl(row.link_fonte);
+    if (url) return '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(label) + '</a>';
+    return esc(label);
+  }
+
+  // Elenco delle fonti (uniche) usate in un grafico o in una sezione.
+  function renderSources(container, rows, labelField) {
+    var seen = {};
+    var items = [];
+    rows.forEach(function (r) {
+      var key = (r[labelField || 'fonte'] || '') + '|' + (r.link_fonte || '');
+      if (seen[key]) return;
+      seen[key] = true;
+      items.push('<li>' + sourceHtml(r, labelField) + '</li>');
+    });
+    container.innerHTML = items.length
+      ? '<strong>Fonti dei dati mostrati:</strong><ul>' + items.join('') + '</ul>'
+      : '';
+  }
+
+  function empty(container, msg) {
+    container.innerHTML = '<div class="empty">' + esc(msg || 'Nessun dato pubblicabile disponibile.') + '</div>';
+  }
+
+  function emptyMsg(res) {
+    if (res.error) return 'Impossibile caricare ' + res.file + ' (' + res.error + ').';
+    if (!res.total) return 'Il file ' + res.file + ' non contiene righe.';
+    return 'Nessun dato pubblicabile in ' + res.file + ': tutte le righe sono di esempio, senza fonte o non valide (dettaglio in console).';
+  }
+
+  function loadStatus(container, results) {
+    if (!container) return;
+    container.textContent = results.map(function (r) {
+      return r.file + ': ' + r.rows.length + ' righe pubblicate su ' + r.total;
+    }).join(' · ');
+  }
+
+  /* ---------- Tabelle ----------
+     columns: [{ key, label, num:true, html:fn(row), text:fn(row) }] */
+  function table(container, columns, rows, opts) {
+    opts = opts || {};
+    if (!rows.length) { empty(container, opts.emptyText || 'Nessuna riga corrisponde ai filtri selezionati.'); return; }
+    var h = '<div class="table-scroll"><table>';
+    if (opts.caption) h += '<caption>' + esc(opts.caption) + '</caption>';
+    h += '<thead><tr>' + columns.map(function (c) {
+      return '<th scope="col"' + (c.num ? ' class="num"' : '') + '>' + esc(c.label) + '</th>';
+    }).join('') + '</tr></thead><tbody>';
+    rows.forEach(function (r) {
+      var cls = opts.rowClass ? opts.rowClass(r) : '';
+      h += '<tr' + (cls ? ' class="' + cls + '"' : '') + '>' + columns.map(function (c) {
+        var v;
+        if (c.html) v = c.html(r);
+        else if (c.text) v = esc(c.text(r));
+        else v = esc(r[c.key]);
+        var tdCls = c.num ? 'num' : (c.nowrap ? 'nowrap' : '');
+        return '<td' + (tdCls ? ' class="' + tdCls + '"' : '') + '>' + (v === '' ? '' : v) + '</td>';
+      }).join('') + '</tr>';
+    });
+    h += '</tbody></table></div>';
+    container.innerHTML = h;
+  }
+
+  /* ---------- Filtri ---------- */
+  function uniq(values) {
+    var out = [];
+    values.forEach(function (v) { if (v !== '' && v != null && out.indexOf(v) === -1) out.push(v); });
+    return out;
+  }
+
+  function fillSelect(select, values, allLabel, labelFn) {
+    var current = select.value;
+    var h = allLabel ? '<option value="">' + esc(allLabel) + '</option>' : '';
+    values.forEach(function (v) {
+      h += '<option value="' + esc(v) + '">' + esc(labelFn ? labelFn(v) : v) + '</option>';
+    });
+    select.innerHTML = h;
+    if (current && values.map(String).indexOf(current) !== -1) select.value = current;
+  }
+
+  /* ---------- Stile grafici ---------- */
+  function cssVar(name) {
+    return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  }
+  function series(i) { return cssVar('--series-' + ((i % 8) + 1)); }
+  function naturaColor(natura) { return natura === 'previdenziale' ? series(0) : series(1); }
+
+  function applyChartDefaults() {
+    if (!window.Chart) return;
+    Chart.defaults.font.family = cssVar('--font') || 'system-ui, sans-serif';
+    Chart.defaults.font.size = 12;
+    Chart.defaults.color = cssVar('--text-2');
+    Chart.defaults.borderColor = cssVar('--grid');
+    Chart.defaults.maintainAspectRatio = false;
+    Chart.defaults.animation = false;
+    Chart.defaults.plugins.legend.labels.boxWidth = 12;
+    Chart.defaults.plugins.legend.labels.boxHeight = 12;
+    Chart.defaults.plugins.legend.labels.color = cssVar('--text');
+    Chart.defaults.plugins.tooltip.backgroundColor = cssVar('--surface');
+    Chart.defaults.plugins.tooltip.titleColor = cssVar('--text');
+    Chart.defaults.plugins.tooltip.bodyColor = cssVar('--text');
+    Chart.defaults.plugins.tooltip.footerColor = cssVar('--text-2');
+    Chart.defaults.plugins.tooltip.borderColor = cssVar('--axis');
+    Chart.defaults.plugins.tooltip.borderWidth = 1;
+    Chart.defaults.plugins.tooltip.padding = 10;
+  }
+
+  function barDataset(label, data, color, extra) {
+    var ds = {
+      label: label,
+      data: data,
+      backgroundColor: color,
+      hoverBackgroundColor: color,
+      borderRadius: 4,
+      borderSkipped: 'start',
+      maxBarThickness: 48,
+      categoryPercentage: 0.8,
+      barPercentage: 0.9
+    };
+    Object.keys(extra || {}).forEach(function (k) { ds[k] = extra[k]; });
+    return ds;
+  }
+
+  function euroAxis(axis) {
+    return {
+      beginAtZero: true,
+      grid: { color: cssVar('--grid') },
+      border: { color: cssVar('--axis') },
+      ticks: { callback: function (v) { return compactEuro(v); } },
+      title: axis && axis.title ? { display: true, text: axis.title } : undefined
+    };
+  }
+  function catAxis() {
+    return { grid: { display: false }, border: { color: cssVar('--axis') } };
+  }
+
+  // Gestione istanze: distrugge il grafico precedente sullo stesso canvas.
+  var charts = {};
+  function chart(id, config) {
+    if (charts[id]) charts[id].destroy();
+    var canvas = document.getElementById(id);
+    if (!canvas || !window.Chart) return null;
+    charts[id] = new Chart(canvas, config);
+    return charts[id];
+  }
+
+  /* Plugin per una linea verticale di annotazione su un asse a categorie.
+     options.plugins.markerLine = { index: <indice categoria>, label: 'testo' } */
+  var markerLinePlugin = {
+    id: 'markerLine',
+    afterDatasetsDraw: function (c, args, opts) {
+      if (!opts || opts.index == null || opts.index < 0) return;
+      var x = c.scales.x;
+      if (!x) return;
+      var px = opts.index === 0 ? x.left : (x.getPixelForTick(opts.index - 1) + x.getPixelForTick(opts.index)) / 2;
+      var ctx = c.ctx;
+      ctx.save();
+      ctx.strokeStyle = cssVar('--text-2');
+      ctx.setLineDash([4, 4]);
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(px, c.chartArea.top);
+      ctx.lineTo(px, c.chartArea.bottom);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      if (opts.label) {
+        ctx.fillStyle = cssVar('--text');
+        ctx.font = '12px ' + (cssVar('--font') || 'sans-serif');
+        var tw = ctx.measureText(opts.label).width;
+        var tx = px + 6;
+        if (tx + tw > c.chartArea.right) tx = Math.max(c.chartArea.left, px - 6 - tw);
+        ctx.fillText(opts.label, tx, c.chartArea.top + 12);
+      }
+      ctx.restore();
+    }
+  };
+
+  function onThemeChange(cb) {
+    if (!window.matchMedia) return;
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    var handler = function () { applyChartDefaults(); cb(); };
+    if (mq.addEventListener) mq.addEventListener('change', handler);
+    else if (mq.addListener) mq.addListener(handler);
+  }
+
+  function init() {
+    if (window.Chart) {
+      Chart.register(markerLinePlugin);
+      applyChartDefaults();
+    } else if (document.querySelector('[data-charts]')) {
+      console.error('[grafici] Chart.js non caricato: verificare la connessione al CDN.');
+    }
+    var y = document.getElementById('year');
+    if (y) y.textContent = new Date().getFullYear();
+  }
+
+  App.ui = {
+    euro: euro, int: int, pct: pct, compactEuro: compactEuro,
+    mediaAnnua: mediaAnnua, quota: quota,
+    esc: esc, safeUrl: safeUrl, sourceHtml: sourceHtml, renderSources: renderSources,
+    empty: empty, emptyMsg: emptyMsg, loadStatus: loadStatus,
+    table: table, uniq: uniq, fillSelect: fillSelect,
+    cssVar: cssVar, series: series, naturaColor: naturaColor,
+    barDataset: barDataset, euroAxis: euroAxis, catAxis: catAxis,
+    chart: chart, onThemeChange: onThemeChange, init: init
+  };
+
+  document.addEventListener('DOMContentLoaded', init);
+})(window.App);

@@ -1,0 +1,5 @@
+anno,prestazione,natura,paese,familiari_estero,n_beneficiari,importo_euro,spesa_totale_prestazione,periodo_validita,fonte,link_fonte,note,esempio
+2023,AUU,assistenziale,extra-UE,nd,0,0,0,DA COMPILARE,DA COMPILARE,,,true
+2023,NASpI,previdenziale,extra-UE,nd,0,0,0,DA COMPILARE,DA COMPILARE,,,true
+2023,Assegno sociale,assistenziale,PAESE_A,nd,0,0,0,DA COMPILARE,DA COMPILARE,,,true
+2023,Assegno sociale,assistenziale,PAESE_B,nd,0,0,0,DA COMPILARE,DA COMPILARE,,,true

@@ -1,0 +1,4 @@
+tribunale,anno,grado,esito,prestazione_interessata,paese_familiari,n_familiari,importo_se_indicato,estremi,cambio_orientamento,link_fonte,note,esempio
+TRIBUNALE_ESEMPIO_A,2023,merito,accolto,ANF,PAESE_A,0,0,DA COMPILARE,false,,,true
+CORTE_ESEMPIO_B,2023,appello,respinto,ANF,,,,DA COMPILARE,false,,,true
+TRIBUNALE_ESEMPIO_C,2024,merito,parziale,Invalidità civile,,,,DA COMPILARE,false,,,true
