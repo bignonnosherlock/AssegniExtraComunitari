@@ -21,23 +21,22 @@
       <nav class="site-nav" aria-label="Sezioni del sito">
         <ul>
           <li><a href="index.html">Home</a></li>
-          <li class="nav-group current"><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="sub-1">Economia</button>
+          <li class="nav-group current"><span class="nav-split"><a href="economia.html">Economia</a><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="sub-1" aria-label="Sottosezioni di Economia"></button></span>
             <ul class="sub" id="sub-1">
-              <li><a href="economia.html">Panoramica</a></li>
               <li><a href="procapite.html">Pro capite</a></li>
               <li><a href="prestazioni.html" aria-current="page">Prestazioni</a></li>
               <li><a href="servizi.html">Servizi pubblici</a></li>
               <li><a href="entrate.html">Entrate</a></li>
-              <li><a href="simulatore.html">Simulatore</a></li>
             </ul>
           </li>
-          <li class="nav-group"><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="sub-2">Sicurezza e giustizia</button>
+          <li class="nav-group"><span class="nav-split"><a href="sicurezza.html">Sicurezza e giustizia</a><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="sub-2" aria-label="Sottosezioni di Sicurezza e giustizia"></button></span>
             <ul class="sub" id="sub-2">
-              <li><a href="sicurezza.html#denunce">Denunce</a></li>
-              <li><a href="sicurezza.html#detenuti">Detenuti</a></li>
-              <li><a href="sicurezza.html#vittime">Vittime</a></li>
+              <li><a href="denunce.html">Denunce</a></li>
+              <li><a href="detenuti.html">Detenuti</a></li>
+              <li><a href="vittime.html">Vittime</a></li>
             </ul>
           </li>
+          <li><a href="simulatore.html">Simulatore</a></li>
           <li><a href="sentenze.html">Sentenze</a></li>
           <li><a href="metodologia.html">Metodologia</a></li>
         </ul>
@@ -48,8 +47,8 @@
   <main>
     <div class="wrap">
       <h1>Prestazioni INPS</h1>
-      <p class="page-intro">Una scheda per ciascuna prestazione presente in <code>data/spesa_inps.csv</code>. Il grafico di ogni scheda riporta la spesa annua per le righe con paese = “extra-UE”; la tabella elenca tutte le righe che corrispondono ai filtri.</p>
-      <aside class="metodo-box" aria-label="Riquadro metodologico"><strong>Riquadro metodologico</strong><ul><li>Fonte principale: Ministero del Lavoro, Rapporti annuali sugli stranieri nel mercato del lavoro (dati INPS). Dove il rapporto indica solo i beneficiari, l’importo è stimato (etichetta “stima”, metodo nella colonna note).</li><li>Il totale per anno somma solo le prestazioni presenti nel CSV: non è la spesa INPS complessiva per gli extracomunitari.</li><li>Ogni somma è mostrata come “di cui previdenziale / assistenziale”.</li></ul></aside>
+      <ul class="lead-list"><li>Una scheda per ciascuna prestazione presente in <code>data/spesa_inps.csv</code>.</li><li>Il grafico di ogni scheda riporta la spesa annua per le righe con paese = “extra-UE”; la tabella elenca tutte le righe che corrispondono ai filtri.</li></ul>
+      <aside class="metodo-box" aria-label="Riquadro metodologico"><strong>Come è calcolato</strong><ul><li>Fonte principale: Ministero del Lavoro, rapporti annuali sugli stranieri nel mercato del lavoro (dati INPS). Dove il rapporto indica solo i beneficiari, l’importo è <strong>stimato</strong>.</li><li>Il totale per anno somma solo le prestazioni presenti nel CSV, mostrato come “di cui previdenziale / assistenziale”.</li></ul><details class="mini"><summary>Dettagli sul metodo</summary><ul><li>Cittadini UE: non disponibile, le fonti distinguono solo extracomunitari e altri.</li><li>Naturalizzati: contati come italiani nelle statistiche INPS; stima per ipotesi nella pagina Pro capite.</li></ul></details></aside>
 
       <section class="section reveal" aria-labelledby="h-anno">
         <h2 id="h-anno">Prestazioni INPS per anno, di cui previdenziale / assistenziale</h2>

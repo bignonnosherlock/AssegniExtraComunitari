@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Economia – Spesa pubblica e cittadini extracomunitari</title>
-  <meta name="description" content="Spesa pubblica ed entrate relative ai cittadini extracomunitari: pro capite, prestazioni, servizi pubblici, entrate, simulatore.">
+  <title>Economia – Spesa ed entrate</title>
+  <meta name="description" content="Spesa pubblica per i cittadini extracomunitari voce per voce, entrate versate e confronto a testa con gli italiani dalla nascita.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700&display=swap" rel="stylesheet">
@@ -12,7 +12,7 @@
   <script>try { if (sessionStorage.getItem('introVista')) document.documentElement.classList.add('no-intro'); } catch (e) {}</script>
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body data-charts>
   <div id="intro" aria-hidden="true" title="Clic per entrare"><span></span><span></span><span></span><div class="intro-title">Spesa pubblica italiana<br>e cittadini extracomunitari</div></div>
   <header class="site-header">
     <div class="tricolore-bar"></div>
@@ -21,23 +21,22 @@
       <nav class="site-nav" aria-label="Sezioni del sito">
         <ul>
           <li><a href="index.html">Home</a></li>
-          <li class="nav-group current"><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="sub-1">Economia</button>
+          <li class="nav-group current"><span class="nav-split"><a href="economia.html" aria-current="page">Economia</a><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="sub-1" aria-label="Sottosezioni di Economia"></button></span>
             <ul class="sub" id="sub-1">
-              <li><a href="economia.html" aria-current="page">Panoramica</a></li>
               <li><a href="procapite.html">Pro capite</a></li>
               <li><a href="prestazioni.html">Prestazioni</a></li>
               <li><a href="servizi.html">Servizi pubblici</a></li>
               <li><a href="entrate.html">Entrate</a></li>
-              <li><a href="simulatore.html">Simulatore</a></li>
             </ul>
           </li>
-          <li class="nav-group"><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="sub-2">Sicurezza e giustizia</button>
+          <li class="nav-group"><span class="nav-split"><a href="sicurezza.html">Sicurezza e giustizia</a><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="sub-2" aria-label="Sottosezioni di Sicurezza e giustizia"></button></span>
             <ul class="sub" id="sub-2">
-              <li><a href="sicurezza.html#denunce">Denunce</a></li>
-              <li><a href="sicurezza.html#detenuti">Detenuti</a></li>
-              <li><a href="sicurezza.html#vittime">Vittime</a></li>
+              <li><a href="denunce.html">Denunce</a></li>
+              <li><a href="detenuti.html">Detenuti</a></li>
+              <li><a href="vittime.html">Vittime</a></li>
             </ul>
           </li>
+          <li><a href="simulatore.html">Simulatore</a></li>
           <li><a href="sentenze.html">Sentenze</a></li>
           <li><a href="metodologia.html">Metodologia</a></li>
         </ul>
@@ -48,18 +47,21 @@
   <main>
     <div class="wrap">
       <h1>Economia</h1>
-      <p class="page-intro">Spesa pubblica per i cittadini extracomunitari ed entrate versate da loro: dati per anno, confronti pro capite, singole prestazioni e un simulatore personale.</p>
-      <aside class="metodo-box" aria-label="Riquadro metodologico"><strong>Riquadro metodologico</strong><ul><li>Ogni valore ha fonte, anno, perimetro e link; il tipo (dato contabile, dato statistico o stima) è indicato accanto alla fonte.</li><li>Le stime di questo sito ripartiscono spese generali (sanità, scuola) in proporzione ai residenti: per quelle voci la spesa pro capite è uguale per costruzione.</li><li>Confronti pro capite: extracomunitari contro italiani dalla nascita; naturalizzati esclusi da entrambi i lati.</li></ul></aside>
-      <section class="section reveal" aria-labelledby="h-eco">
-        <h2 id="h-eco">Pagine della sezione</h2>
-        <div class="cards-link" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
-          <a class="card-link" href="procapite.html"><span class="sub">Pro capite</span><span class="big">Per ogni residente</span><span class="sub">extracomunitari contro italiani dalla nascita, voce per voce; stima per ipotesi sui naturalizzati</span><span class="go">Apri →</span></a>
-          <a class="card-link" href="prestazioni.html"><span class="sub">Prestazioni</span><span class="big">INPS</span><span class="sub">NASpI, assegno unico, pensioni, ADI e altre: beneficiari, spesa, paesi</span><span class="go">Apri →</span></a>
-          <a class="card-link" href="servizi.html"><span class="sub">Servizi pubblici</span><span class="big">Sanità, scuola, accoglienza</span><span class="sub">spesa stimata e sistema di accoglienza</span><span class="go">Apri →</span></a>
-          <a class="card-link" href="entrate.html"><span class="sub">Entrate</span><span class="big">Contributi e IRPEF</span><span class="sub">stima di questo sito e altre stime pubblicate</span><span class="go">Apri →</span></a>
-          <a class="card-link" href="simulatore.html"><span class="sub">Simulatore</span><span class="big">Le tue tasse</span><span class="sub">quanta parte di IRPEF e contributi, in proporzione, va a spesa per extracomunitari</span><span class="go">Calcola →</span></a>
-        </div>
+      <ul class="lead-list"><li>Quanto spende lo Stato per i cittadini extracomunitari, voce per voce.</li><li>Quanto versano in contributi e IRPEF.</li><li>Come si confronta, a testa, con un italiano dalla nascita.</li></ul>
+      <aside class="metodo-box" aria-label="Riquadro metodologico"><strong>Come leggere questi numeri</strong><ul><li>Molte voci sono <strong>stime</strong> con metodo dichiarato; il tipo di dato è indicato accanto a ogni fonte.</li><li>Naturalizzati di origine extra-UE: stimati per ipotesi, mostrati a parte.</li></ul><details class="mini"><summary>Dettagli sul metodo</summary><ul><li>Sanità: spesa nazionale × quota di residenti extracomunitari × correzione per età e sesso (profilo di consumo RGS): uno straniero residente consuma in media circa due terzi di un residente medio, perché è più giovane. Scuola: spesa nazionale × quota di stranieri tra i ragazzi di 5-19 anni.</li></ul></details></aside>
+      <div class="filters"><label>Anno <select id="sel-anno"></select></label></div>
+      <div class="stats" id="eco-stats"></div>
+      <section class="section rosso reveal" aria-labelledby="h-dove">
+        <h2 id="h-dove">Dove va la spesa</h2>
+        <p class="section-sub">Ogni voce con il suo importo e, accanto, quanto vale a testa rispetto a un italiano dalla nascita.</p>
+        <div id="eco-voci"></div>
+        <div class="sources" id="eco-src"></div>
       </section>
+      <section class="section reveal" aria-labelledby="h-eco">
+        <h2 id="h-eco">Approfondisci</h2>
+        <div class="cards-link" id="eco-cards" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))"></div>
+      </section>
+      <p class="load-status" id="load-status"></p>
     </div>
   </main>
 
@@ -70,7 +72,10 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
   <script src="js/data.js"></script>
   <script src="js/common.js"></script>
+  <script src="js/model.js"></script>
+  <script src="js/economia.js"></script>
 </body>
 </html>

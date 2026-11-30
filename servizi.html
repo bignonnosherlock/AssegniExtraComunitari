@@ -21,23 +21,22 @@
       <nav class="site-nav" aria-label="Sezioni del sito">
         <ul>
           <li><a href="index.html">Home</a></li>
-          <li class="nav-group current"><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="sub-1">Economia</button>
+          <li class="nav-group current"><span class="nav-split"><a href="economia.html">Economia</a><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="sub-1" aria-label="Sottosezioni di Economia"></button></span>
             <ul class="sub" id="sub-1">
-              <li><a href="economia.html">Panoramica</a></li>
               <li><a href="procapite.html">Pro capite</a></li>
               <li><a href="prestazioni.html">Prestazioni</a></li>
               <li><a href="servizi.html" aria-current="page">Servizi pubblici</a></li>
               <li><a href="entrate.html">Entrate</a></li>
-              <li><a href="simulatore.html">Simulatore</a></li>
             </ul>
           </li>
-          <li class="nav-group"><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="sub-2">Sicurezza e giustizia</button>
+          <li class="nav-group"><span class="nav-split"><a href="sicurezza.html">Sicurezza e giustizia</a><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="sub-2" aria-label="Sottosezioni di Sicurezza e giustizia"></button></span>
             <ul class="sub" id="sub-2">
-              <li><a href="sicurezza.html#denunce">Denunce</a></li>
-              <li><a href="sicurezza.html#detenuti">Detenuti</a></li>
-              <li><a href="sicurezza.html#vittime">Vittime</a></li>
+              <li><a href="denunce.html">Denunce</a></li>
+              <li><a href="detenuti.html">Detenuti</a></li>
+              <li><a href="vittime.html">Vittime</a></li>
             </ul>
           </li>
+          <li><a href="simulatore.html">Simulatore</a></li>
           <li><a href="sentenze.html">Sentenze</a></li>
           <li><a href="metodologia.html">Metodologia</a></li>
         </ul>
@@ -48,22 +47,22 @@
   <main>
     <div class="wrap">
       <h1>Servizi pubblici</h1>
-      <p class="page-intro">Servizi forniti direttamente dallo Stato, non pagati come assegni: sanità, scuola, accoglienza. Spesa stimata per i cittadini extracomunitari.</p>
-      <aside class="metodo-box" aria-label="Riquadro metodologico"><strong>Riquadro metodologico</strong><ul><li>Sanità e istruzione: spesa pubblica totale (RGS, Istat COFOG) attribuita in proporzione ai residenti extracomunitari. È una <strong>stima</strong>: non esistono dati ufficiali di spesa per cittadinanza.</li><li>Accoglienza: dati MEF-RGS (2011-2018, stime ufficiali) e stima di questo sito da presenze nel sistema di accoglienza (Ministero dell’Interno) per gli anni successivi.</li></ul></aside>
+      <ul class="lead-list"><li>Servizi forniti direttamente dallo Stato, non pagati come assegni: sanità, scuola, accoglienza.</li><li>Spesa stimata per i cittadini extracomunitari.</li></ul>
+      <aside class="metodo-box" aria-label="Riquadro metodologico"><strong>Come è calcolato</strong><ul><li>Non esistono dati ufficiali di spesa sanitaria o scolastica per cittadinanza: sanità e scuola sono <strong>stime</strong> basate sull’età della popolazione.</li><li>Accoglienza: dati MEF-RGS fino al 2018, poi presenze × costo medio giornaliero.</li></ul><details class="mini"><summary>Dettagli sul metodo</summary><ul><li>Sanità: spesa nazionale × quota di residenti extracomunitari × correzione per età e sesso (profilo di consumo RGS): uno straniero residente consuma in media circa due terzi di un residente medio, perché è più giovane. Scuola: spesa nazionale × quota di stranieri tra i ragazzi di 5-19 anni.</li><li>Naturalizzati di origine extra-UE: ipotesi dichiarata, stessa spesa pro capite degli extracomunitari.</li><li>Riscontro scuola: il Ministero dell’Istruzione indica l’11,2% di alunni con cittadinanza non italiana nell’a.s. 2022/23.</li></ul></details></aside>
       <section class="section rosso reveal" id="sanita" aria-labelledby="h-sanita">
         <h2 id="h-sanita">Sanità</h2>
-        <p class="section-sub">Spesa sanitaria pubblica corrente (Ragioneria generale dello Stato) attribuita in proporzione ai residenti extracomunitari (Istat).</p>
+        <p class="section-sub">Spesa sanitaria pubblica (Ragioneria generale dello Stato) attribuita in base all’età e al sesso dei residenti: chi è più giovane consuma in media meno cure.</p>
         <div id="body-sanita">
-          <div class="kpis" id="kpi-sanita"></div>
+          <div id="kpi-sanita"></div>
           <div class="chart-box" style="margin-top:14px"><canvas id="chart-sanita" role="img" aria-label="Grafico: Sanità"></canvas></div>
           <details class="data-table"><summary>Tabella, metodo e fonti</summary><div id="table-sanita"></div></details>
         </div>
       </section>
       <section class="section  reveal" id="istruzione" aria-labelledby="h-istruzione">
         <h2 id="h-istruzione">Istruzione (scuola)</h2>
-        <p class="section-sub">Spesa pubblica per scuola dell’infanzia, primaria e secondaria (Istat) attribuita in proporzione ai residenti extracomunitari.</p>
+        <p class="section-sub">Spesa pubblica per scuola dell’infanzia, primaria e secondaria (Istat) attribuita in base ai ragazzi di 5-19 anni: tra gli stranieri la quota di giovani è più alta.</p>
         <div id="body-istruzione">
-          <div class="kpis" id="kpi-istruzione"></div>
+          <div id="kpi-istruzione"></div>
           <div class="chart-box" style="margin-top:14px"><canvas id="chart-istruzione" role="img" aria-label="Grafico: Istruzione (scuola)"></canvas></div>
           <details class="data-table"><summary>Tabella, metodo e fonti</summary><div id="table-istruzione"></div></details>
         </div>
@@ -72,7 +71,7 @@
         <h2 id="h-accoglienza">Accoglienza e prima assistenza</h2>
         <p class="section-sub">Spesa MEF-RGS fino al 2018; dal 2019 stima da presenze nel sistema di accoglienza e costi medi giornalieri.</p>
         <div id="body-accoglienza">
-          <div class="kpis" id="kpi-accoglienza"></div>
+          <div id="kpi-accoglienza"></div>
           <div class="chart-box" style="margin-top:14px"><canvas id="chart-accoglienza" role="img" aria-label="Grafico: Accoglienza e prima assistenza"></canvas></div>
           <details class="data-table"><summary>Tabella, metodo e fonti</summary><div id="table-accoglienza"></div></details>
         </div>

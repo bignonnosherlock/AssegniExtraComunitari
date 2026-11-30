@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vittime di omicidio per cittadinanza</title>
+  <meta name="description" content="Vittime di omicidio e femminicidi nel 2024 per cittadinanza di vittima e autore.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#009246">
+  <script>try { if (sessionStorage.getItem('introVista')) document.documentElement.classList.add('no-intro'); } catch (e) {}</script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-charts>
+  <div id="intro" aria-hidden="true" title="Clic per entrare"><span></span><span></span><span></span><div class="intro-title">Spesa pubblica italiana<br>e cittadini extracomunitari</div></div>
+  <header class="site-header">
+    <div class="tricolore-bar"></div>
+    <div class="wrap">
+      <p class="site-title"><span class="mini-flag" aria-hidden="true"><i></i><i></i><i></i></span><a href="index.html">Spesa pubblica italiana per cittadini extracomunitari</a></p>
+      <nav class="site-nav" aria-label="Sezioni del sito">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li class="nav-group"><span class="nav-split"><a href="economia.html">Economia</a><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="sub-1" aria-label="Sottosezioni di Economia"></button></span>
+            <ul class="sub" id="sub-1">
+              <li><a href="procapite.html">Pro capite</a></li>
+              <li><a href="prestazioni.html">Prestazioni</a></li>
+              <li><a href="servizi.html">Servizi pubblici</a></li>
+              <li><a href="entrate.html">Entrate</a></li>
+            </ul>
+          </li>
+          <li class="nav-group current"><span class="nav-split"><a href="sicurezza.html">Sicurezza e giustizia</a><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="sub-2" aria-label="Sottosezioni di Sicurezza e giustizia"></button></span>
+            <ul class="sub" id="sub-2">
+              <li><a href="denunce.html">Denunce</a></li>
+              <li><a href="detenuti.html">Detenuti</a></li>
+              <li><a href="vittime.html" aria-current="page">Vittime</a></li>
+            </ul>
+          </li>
+          <li><a href="simulatore.html">Simulatore</a></li>
+          <li><a href="sentenze.html">Sentenze</a></li>
+          <li><a href="metodologia.html">Metodologia</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <h1>Vittime</h1>
+      <ul class="lead-list"><li>Vittime di omicidio volontario nel 2024 (Istat).</li><li>Prima i numeri assoluti, poi i tassi.</li></ul>
+      <aside class="metodo-box" aria-label="Riquadro metodologico"><strong>Prima di leggere i numeri</strong><ul><li><strong>Denunce ≠ condanne ≠ reati commessi.</strong> <span class="mb-ignoto">La maggioranza dei delitti denunciati ha autore ignoto.</span></li><li><strong>Tassi grezzi</strong> per 100.000 residenti della stessa cittadinanza: non sono tassi di criminalità.</li></ul><details class="mini"><summary>Dettagli sul metodo</summary><ul><li>La popolazione straniera è più giovane e più maschile; senza stratificazione per età e sesso il tasso grezzo non è un tasso di criminalità. Dove possibile è mostrato anche il confronto tra soli uomini (Istat non pubblica classi di età dettagliate).</li><li>Segnalati e detenuti stranieri comprendono non residenti (irregolari, persone di passaggio); il denominatore conta solo i residenti.</li><li>Stranieri = cittadini UE ed extra-UE: Istat e DAP pubblicano i totali per “stranieri”.</li><li>Naturalizzati: non disponibile, le fonti classificano per cittadinanza attuale.</li><li>Tutti i valori sono dati statistici, salvo i femminicidi (stima Istat). Serie storiche reali, senza proiezioni.</li></ul></details></aside>
+      <div id="vit-body"></div>
+      <div class="sources" id="vit-src"></div>
+      <p class="load-status" id="load-status"></p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      Dati caricati dai file CSV della cartella <code>data/</code>; le righe di esempio o senza fonte non sono pubblicate. Valori stimati indicati con l’etichetta “stima”. Fonti e metodi: <a href="metodologia.html">Metodologia</a>.
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/sicurezza.js"></script>
+</body>
+</html>

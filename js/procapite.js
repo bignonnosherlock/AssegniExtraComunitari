@@ -15,28 +15,34 @@
   function cento(r) { return Math.round(r * 100).toLocaleString('it-IT'); }
 
   function card(r, tipo) {
-    // tipo: 'spesa' | 'entrata'
-    var cls = '', frase;
+    // tipo: 'spesa' | 'entrata'. Numero principale: euro per un extracomunitario ogni 100 € per un italiano dalla nascita.
+    var cls = '', big = '', frase;
     if (r.ratio == null) {
-      frase = r.rest === 0 ? 'Spesa riferita solo a migranti: per un italiano dalla nascita la spesa è zero.' : 'Confronto non disponibile.';
-    } else if (Math.abs(r.ratio - 1) < 0.01) {
-      frase = '<strong>Uguale</strong> per costruzione: stimata in proporzione ai residenti.';
+      big = r.rest === 0 ? 'solo migranti' : 'non disponibile';
+      frase = r.rest === 0 ? 'Spesa riferita solo a migranti: per un italiano dalla nascita è zero.' : 'Confronto non disponibile per questa voce.';
     } else if (tipo === 'entrata') {
-      cls = r.ratio < 1 ? 'piu' : 'meno';
-      frase = 'Ogni 100 € versati da un italiano dalla nascita, un extracomunitario ne versa <strong>' + cento(r.ratio) + ' €</strong>.';
+      cls = r.ratio < 0.99 ? 'piu' : 'meno';
+      big = cento(r.ratio) + '\u00a0€';
+      frase = 'versati da un extracomunitario ogni 100 € versati da un italiano dalla nascita';
     } else {
-      cls = r.ratio > 1 ? 'piu' : 'meno';
-      frase = 'Ogni 100 € spesi per un italiano dalla nascita, per un extracomunitario se ne spendono <strong>' + cento(r.ratio) + ' €</strong>.';
+      cls = r.ratio > 1.01 ? 'piu' : 'meno';
+      big = cento(r.ratio) + '\u00a0€';
+      frase = 'spesi per un extracomunitario ogni 100 € spesi per un italiano dalla nascita';
     }
     var max = Math.max(r.ex || 0, r.rest || 0) || 1;
     function bar(lbl, v, c) {
       return '<div class="pc-bar"><span class="lbl">' + lbl + '</span><span class="track"><span class="fill ' + c + '" style="width:' + (v == null ? 0 : Math.max(2, v / max * 100)) + '%"></span></span><span class="val">' + ui.euro(v) + '</span></div>';
     }
+    var ben = '';
+    if (r.ben && r.ben.ex != null) {
+      ben = '<p class="pc-ben">Beneficiari ogni 100.000 residenti: <strong>' + ui.int(r.ben.ex) + '</strong> extracomunitari' +
+        (r.ben.rest != null ? ', <strong>' + ui.int(r.ben.rest) + '</strong> italiani dalla nascita' : '') + '.</p>';
+    }
     var stima = (r.src || []).some(ui.isStima);
     return '<article class="pc-card ' + cls + '">' +
       '<h3>' + ui.esc(r.label) + '</h3><span class="pc-tag">' + (tipo === 'entrata' ? 'entrata' : (r.natura || 'servizio pubblico')) + (stima ? ' · ' + ui.STIMA_BADGE : '') + '</span>' +
-      '<p class="pc-sentence">' + frase + '</p>' +
-      bar('Extracomunitario', r.ex, 'x') + bar('Italiano dalla nascita', r.rest, 'r') +
+      '<span class="pc-big">' + big + '</span><p class="pc-sentence">' + frase + '</p>' +
+      bar('Extracomunitario', r.ex, 'x') + bar('Italiano dalla nascita', r.rest, 'r') + ben +
       (r.nota ? '<p class="pc-note">' + ui.esc(r.nota) + '</p>' : '') +
       '</article>';
   }
@@ -52,7 +58,15 @@
     $('pc-totale').innerHTML = card(tot, 'spesa');
     $('pc-entrate').innerHTML = pc.entrate.map(function (r) { return card(r, 'entrata'); }).join('') || '<div class="empty">Entrate non disponibili per l’anno.</div>';
     var eta = vista === 'lavoro' ? ' di 15-64 anni' : '';
-    $('pc-head').innerHTML = 'Anno ' + y + ' · ' + VISTE[vista] + ' · ' + ui.int(pc.px) + ' extracomunitari' + eta + ' · ' + ui.int(pc.pr) + ' italiani dalla nascita' + eta + ' (con i cittadini UE, non separabili) · ' + ui.int(pc.nx) + ' naturalizzati di origine extra-UE esclusi dal confronto.';
+    $('pc-head').innerHTML =
+      '<div class="stat"><span class="n">' + ui.int(pc.px) + '</span><span class="l">extracomunitari' + eta + '</span><span class="s">residenti al 1° gennaio ' + y + ' (Istat)</span></div>' +
+      '<div class="stat v"><span class="n">' + ui.int(pc.pr) + '</span><span class="l">italiani dalla nascita' + eta + '</span><span class="s">compresi i cittadini UE, non separabili nelle fonti</span></div>' +
+      '<div class="stat o"><span class="n">' + ui.int(Math.round(pc.nx)) + '</span><span class="l">naturalizzati di origine extra-UE' + eta + '</span><span class="s">esclusi dal confronto, stimati a parte in fondo alla pagina</span></div>';
+    $('vista-nota').textContent = {
+      tutti: 'Tutte le voci, divise per tutti i residenti del gruppo.',
+      senza_pensioni: 'Esclude le pensioni da lavoro, pagate con i contributi versati.',
+      lavoro: 'Solo NASpI, Cassa integrazione e ANF, divise per le persone di 15-64 anni.'
+    }[vista];
     renderNat(y);
     renderMedie(y);
   }

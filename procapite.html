@@ -21,23 +21,22 @@
       <nav class="site-nav" aria-label="Sezioni del sito">
         <ul>
           <li><a href="index.html">Home</a></li>
-          <li class="nav-group current"><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="sub-1">Economia</button>
+          <li class="nav-group current"><span class="nav-split"><a href="economia.html">Economia</a><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="sub-1" aria-label="Sottosezioni di Economia"></button></span>
             <ul class="sub" id="sub-1">
-              <li><a href="economia.html">Panoramica</a></li>
               <li><a href="procapite.html" aria-current="page">Pro capite</a></li>
               <li><a href="prestazioni.html">Prestazioni</a></li>
               <li><a href="servizi.html">Servizi pubblici</a></li>
               <li><a href="entrate.html">Entrate</a></li>
-              <li><a href="simulatore.html">Simulatore</a></li>
             </ul>
           </li>
-          <li class="nav-group"><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="sub-2">Sicurezza e giustizia</button>
+          <li class="nav-group"><span class="nav-split"><a href="sicurezza.html">Sicurezza e giustizia</a><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="sub-2" aria-label="Sottosezioni di Sicurezza e giustizia"></button></span>
             <ul class="sub" id="sub-2">
-              <li><a href="sicurezza.html#denunce">Denunce</a></li>
-              <li><a href="sicurezza.html#detenuti">Detenuti</a></li>
-              <li><a href="sicurezza.html#vittime">Vittime</a></li>
+              <li><a href="denunce.html">Denunce</a></li>
+              <li><a href="detenuti.html">Detenuti</a></li>
+              <li><a href="vittime.html">Vittime</a></li>
             </ul>
           </li>
+          <li><a href="simulatore.html">Simulatore</a></li>
           <li><a href="sentenze.html">Sentenze</a></li>
           <li><a href="metodologia.html">Metodologia</a></li>
         </ul>
@@ -47,17 +46,21 @@
 
   <main>
     <div class="wrap">
-      <h1>Pro capite: quanto si spende per ogni residente</h1>
-      <p class="page-intro">Confrontare i totali non basta: gli extracomunitari residenti sono circa 4 milioni su 59. Qui ogni voce è divisa per il numero di persone, così da confrontare quanto si spende per un residente extracomunitario e per un altro residente.</p>
-      <aside class="metodo-box" aria-label="Riquadro metodologico"><strong>Riquadro metodologico</strong><ul><li>Pro capite = spesa della voce ÷ persone dello stesso gruppo nello stesso anno (Istat, 1° gennaio). Numeratore e denominatore riguardano lo stesso gruppo.</li><li>Sanità e scuola sono stimate in proporzione ai residenti: il valore pro capite è uguale per costruzione e non misura un uso diverso del servizio.</li><li>Alcune prestazioni sono pagate anche a residenti all’estero (pensioni): il denominatore conta solo i residenti in Italia. Vista “15-64” per le voci legate al lavoro.</li></ul></aside>
-      <section class="callout verde" aria-label="Chi è chi" style="display:block">
-        <strong>Chi è chi in questa pagina</strong>
-        <ul style="margin:6px 0 0;padding-left:18px">
-          <li><strong>Extracomunitario</strong>: residente con cittadinanza di un paese non UE (Istat). È il gruppo per cui esistono i dati di spesa.</li>
-          <li><strong>Naturalizzato di origine extra-UE</strong> (italiano per acquisizione): cittadino italiano che prima aveva una cittadinanza extra-UE. Le statistiche INPS lo contano come italiano; nel confronto è escluso da entrambi i lati e la sua parte di spesa è stimata per ipotesi (stessa spesa pro capite degli extracomunitari).</li>
-          <li><strong>Italiano dalla nascita</strong>: cittadino italiano che non ha acquisito la cittadinanza (censimento Istat). I cittadini UE residenti (circa 2,3%) non sono separabili nei dati di spesa: restano con la spesa media, il che non modifica il valore pro capite.</li>
-        </ul>
-      </section>
+      <h1>Pro capite: quanto si spende per ogni persona</h1>
+      <ul class="lead-list"><li>Confrontare i totali non basta: gli extracomunitari residenti sono circa 4 milioni su 59.</li><li>Qui ogni voce è divisa per il numero di persone del gruppo.</li><li>Così si confronta quanto si spende per un extracomunitario e per un italiano dalla nascita.</li></ul>
+      <aside class="metodo-box" aria-label="Riquadro metodologico"><strong>Come è calcolato</strong><ul><li>Pro capite = spesa della voce ÷ persone dello stesso gruppo (Istat, 1° gennaio). Beneficiari: ogni 100.000 residenti dello stesso gruppo.</li><li>Sanità e scuola sono stime basate sull’età, non sull’uso effettivo.</li></ul><details class="mini"><summary>Dettagli sul metodo</summary><ul><li>Pensioni: pagate anche a residenti all’estero, mentre il denominatore conta solo i residenti in Italia.</li><li>Sanità: spesa nazionale × quota di residenti extracomunitari × correzione per età e sesso (profilo di consumo RGS): uno straniero residente consuma in media circa due terzi di un residente medio, perché è più giovane. Scuola: spesa nazionale × quota di stranieri tra i ragazzi di 5-19 anni.</li><li>Cittadini UE residenti (circa 2,3%): le fonti INPS e del Ministero del Lavoro distinguono solo “extracomunitari” e “altri”, quindi restano insieme agli italiani dalla nascita con la spesa media.</li></ul></details></aside>
+      <div class="chips" aria-label="Gruppi confrontati">
+        <span class="chip x"><i></i>Extracomunitario</span>
+        <span class="chip i"><i></i>Italiano dalla nascita</span>
+        <span class="chip n"><i></i>Naturalizzato di origine extra-UE (ipotesi)</span>
+        <details class="mini"><summary>Chi è chi</summary>
+          <ul>
+            <li><strong>Extracomunitario</strong>: residente con cittadinanza di un paese non UE (Istat). È il gruppo per cui esistono dati di spesa.</li>
+            <li><strong>Italiano dalla nascita</strong>: cittadino italiano che non ha acquisito la cittadinanza (censimento Istat). I cittadini UE residenti non sono separabili e restano in questo gruppo con la spesa media.</li>
+            <li><strong>Naturalizzato di origine extra-UE</strong>: italiano per acquisizione che prima era extracomunitario. INPS lo conta come italiano: è escluso da entrambi i lati e la sua spesa è stimata per ipotesi (stessa spesa pro capite degli extracomunitari).</li>
+          </ul>
+        </details>
+      </div>
       <section class="section reveal" aria-label="Opzioni">
         <div class="filters">
           <label>Anno <select id="sel-anno"></select></label>
@@ -65,32 +68,33 @@
         <div class="seg" id="seg-vista" role="group" aria-label="Vista">
           <button type="button" data-v="tutti" aria-pressed="true">Tutti i residenti</button>
           <button type="button" data-v="senza_pensioni" aria-pressed="false">Senza pensioni da lavoro</button>
-          <button type="button" data-v="lavoro" aria-pressed="false">Solo 15-64 anni (voci legate al lavoro)</button>
+          <button type="button" data-v="lavoro" aria-pressed="false">Solo 15-64 anni</button>
         </div>
-        <p class="chart-note" id="pc-head"></p>
-        <p class="chart-note">“Senza pensioni da lavoro”: esclude le pensioni pagate con i contributi versati. “Solo 15-64 anni”: confronta persone in età da lavoro, per NASpI, Cassa integrazione e ANF. Rosso = spesa pro capite più alta (o entrata più bassa) per gli extracomunitari rispetto agli italiani dalla nascita.</p>
-      </section>
-      <section class="section rosso reveal" aria-labelledby="h-medie">
-        <h2 id="h-medie">Spesa complessiva divisa per giorni e per residenti</h2>
-        <div class="kpis">
-          <div class="kpi"><span class="kpi-label" id="kpi-day-label">Al giorno</span><span class="kpi-value" id="kpi-day">–</span><span class="kpi-sub">spesa stimata per cittadini extracomunitari ÷ 365</span></div>
-          <div class="kpi"><span class="kpi-label">Per residente extracomunitario</span><span class="kpi-value" id="kpi-pc">–</span><span class="kpi-sub" id="kpi-pc-sub"></span></div>
-        </div>
+        <p class="chart-note" id="vista-nota"></p>
+        <div class="stats" id="pc-head"></div>
       </section>
       <section class="section rosso reveal" aria-labelledby="h-pcs">
         <h2 id="h-pcs">Spesa per voce</h2>
-        <p class="section-sub">Ordinate dalla voce con la differenza maggiore.</p>
+        <p class="section-sub">Il numero grande dice quanti euro si spendono per un extracomunitario ogni 100 € spesi per un italiano dalla nascita. Ordinate dalla differenza maggiore.</p>
         <div class="pc-grid" id="pc-spesa"></div>
         <h3 style="margin-top:20px">Totale</h3>
         <div class="pc-grid" id="pc-totale"></div>
       </section>
+      <section class="section rosso reveal" aria-labelledby="h-medie">
+        <h2 id="h-medie">La spesa complessiva, divisa</h2>
+        <div class="stats">
+          <div class="stat"><span class="n" id="kpi-day">–</span><span class="l" id="kpi-day-label">al giorno</span><span class="s">spesa stimata per cittadini extracomunitari ÷ 365</span></div>
+          <div class="stat"><span class="n" id="kpi-pc">–</span><span class="l">per residente extracomunitario</span><span class="s" id="kpi-pc-sub"></span></div>
+        </div>
+      </section>
       <section class="section azzurro reveal" aria-labelledby="h-pce">
-        <h2 id="h-pce">Entrate per residente</h2>
+        <h2 id="h-pce">Entrate per persona</h2>
+        <p class="section-sub">Il numero grande dice quanti euro versa un extracomunitario ogni 100 € versati da un italiano dalla nascita.</p>
         <div class="pc-grid" id="pc-entrate"></div>
       </section>
       <section class="section reveal" aria-labelledby="h-nat">
         <h2 id="h-nat">Italiani per acquisizione di origine extra-UE</h2>
-        <p class="section-sub">Cittadini italiani che in precedenza avevano una cittadinanza extra-UE. Le statistiche INPS li contano come italiani, quindi la loro spesa non è compresa negli altri dati del sito. Stima per ipotesi dichiarata: stessa spesa e stesse entrate pro capite dei residenti extracomunitari.</p>
+        <p class="section-sub">INPS li conta come italiani, quindi la loro spesa non compare negli altri dati. Stima per ipotesi dichiarata: stessa spesa e stesse entrate pro capite degli extracomunitari.</p>
         <div id="nat-body"></div>
       </section>
       <p class="load-status" id="load-status"></p>

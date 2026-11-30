@@ -134,7 +134,7 @@ window.App = window.App || {};
       });
     });
     var keep = columns.map(function (c, i) { return c.keep || cells.some(function (row) { return row[i] !== ''; }); });
-    var h = '<div class="table-scroll"><table>';
+    var h = '<div class="table-scroll"><table' + (opts.cls ? ' class="' + opts.cls + '"' : '') + '>';
     if (opts.caption) h += '<caption>' + esc(opts.caption) + '</caption>';
     h += '<thead><tr>' + columns.map(function (c, i) {
       return keep[i] ? '<th scope="col"' + (c.num ? ' class="num"' : '') + '>' + esc(c.label) + '</th>' : '';
@@ -143,7 +143,7 @@ window.App = window.App || {};
       var cls = opts.rowClass ? opts.rowClass(r) : '';
       h += '<tr' + (cls ? ' class="' + cls + '"' : '') + '>' + columns.map(function (c, i) {
         if (!keep[i]) return '';
-        var tdCls = c.num ? 'num' : (c.nowrap ? 'nowrap' : '');
+        var tdCls = [c.num ? 'num' : (c.nowrap ? 'nowrap' : ''), c.cls || ''].join(' ').trim();
         return '<td data-label="' + esc(c.label) + '"' + (tdCls ? ' class="' + tdCls + '"' : '') + '>' + cells[ri][i] + '</td>';
       }).join('') + '</tr>';
     });

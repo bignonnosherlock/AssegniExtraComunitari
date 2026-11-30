@@ -17,10 +17,22 @@
     if (!rows.length) { ui.empty($('body-' + v.id), 'Nessun dato.'); return; }
     var last = rows[rows.length - 1];
     var o = m.years[last.anno];
-    $('kpi-' + v.id).innerHTML =
-      '<div class="kpi"><span class="kpi-label">Spesa stimata ' + last.anno + '</span><span class="kpi-value">' + mld(last.importo_euro) + '</span><span class="kpi-sub">' + (ui.isStima(last) ? ui.STIMA_BADGE : '') + '</span></div>' +
-      '<div class="kpi"><span class="kpi-label">Al giorno</span><span class="kpi-value">' + (last.importo_euro / 365 / 1e6).toLocaleString('it-IT', { maximumFractionDigits: 1 }) + ' mln €</span></div>' +
-      '<div class="kpi"><span class="kpi-label">Per residente extracomunitario</span><span class="kpi-value">' + (o && o.popX ? ui.euro(last.importo_euro / o.popX) : 'n.d.') + '</span></div>';
+    var pc = App.model.perCapita(m, last.anno, 'tutti');
+    var r = pc && pc.rows ? pc.rows.find(function (x) { return x.label === v.voce; }) : null;
+    var acc = v.id === 'accoglienza';
+    var h = '<div class="stats">' +
+      '<div class="stat"><span class="n">' + mld(last.importo_euro) + '</span><span class="l">per cittadini extracomunitari, ' + last.anno + '</span><span class="s">' + (ui.isStima(last) ? ui.STIMA_BADGE + ' ' : '') + (last.importo_euro / 365 / 1e6).toLocaleString('it-IT', { maximumFractionDigits: 1 }) + ' mln € al giorno</span></div>';
+    if (acc) {
+      h += '<div class="stat o"><span class="n">non applicabile</span><span class="l">naturalizzati</span><span class="s">l’accoglienza riguarda richiedenti asilo e rifugiati, non cittadini italiani</span></div>';
+    } else if (r) {
+      h += '<div class="stat o"><span class="n">' + mld(r.natSp) + '</span><span class="l">naturalizzati di origine extra-UE (ipotesi)</span><span class="s">' + ui.int(pc.nx) + ' persone × ' + ui.euro(r.ex) + ' a testa</span></div>';
+    }
+    if (r && r.ratio != null) {
+      h += '<div class="stat"><span class="n">' + ui.euro(r.ex) + '</span><span class="l">a testa per un extracomunitario</span><span class="s">contro ' + ui.euro(r.rest) + ' per un italiano dalla nascita: ' + Math.round(r.ratio * 100).toLocaleString('it-IT') + ' € ogni 100 €</span></div>';
+    } else if (o && o.popX) {
+      h += '<div class="stat"><span class="n">' + ui.euro(last.importo_euro / o.popX) + '</span><span class="l">per residente extracomunitario</span><span class="s">' + (acc ? 'spesa riferita solo a migranti: per un italiano dalla nascita è zero' : '') + '</span></div>';
+    }
+    $('kpi-' + v.id).innerHTML = h + '</div>';
     var ch = ui.chart('chart-' + v.id, {
       type: 'bar',
       data: { labels: rows.map(function (r) { return String(r.anno); }), datasets: [ui.barDataset(v.voce, rows.map(function (r) { return r.importo_euro; }), ui.cssVar(v.color))] },

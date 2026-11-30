@@ -99,24 +99,33 @@ window.App = window.App || {};
     }
     var pr = pt - px - nx;
     var rows = [];
-    function add(label, gruppo, natura, ex, tot, srcRows, nota, soloMigranti) {
+    function add(label, gruppo, natura, ex, tot, srcRows, nota, soloMigranti, ben) {
       var exPc = ex == null ? null : ex / px;
       var natSp = exPc == null ? 0 : exPc * nx;
       var rPc = soloMigranti ? 0 : ((tot == null || ex == null) ? null : Math.max(0, tot - ex - natSp) / pr);
       rows.push({ label: label, gruppo: gruppo, natura: natura, exTot: ex, ex: exPc, rest: rPc, natSp: natSp,
-        ratio: (exPc != null && rPc) ? exPc / rPc : null, src: srcRows || [], nota: nota || '' });
+        ratio: (exPc != null && rPc) ? exPc / rPc : null, src: srcRows || [], nota: nota || '',
+        ben: benefici(ben) });
+    }
+    // Beneficiari ogni 100.000 residenti dello stesso gruppo (stessa ipotesi sui naturalizzati)
+    function benefici(b) {
+      if (!b || b.n == null) return null;
+      var ex = b.n / px * 1e5;
+      var rest = b.tot == null ? null : Math.max(0, b.tot - b.n - b.n / px * nx) / pr * 1e5;
+      return { n: b.n, tot: b.tot, ex: ex, rest: rest, ratio: rest ? ex / rest : null };
     }
     m.agg.records.filter(function (r) { return r.anno === y && r.paese === 'extra-UE' && r.importo_euro != null; })
       .forEach(function (r) {
         if (vista === 'senza_pensioni' && /^Pensioni IVS/.test(r.prestazione)) return;
         if (vista === 'lavoro' && !LAVORO.test(r.prestazione)) return;
-        add(r.prestazione, 'prestazione', r.natura, r.importo_euro, r.spesa_totale_prestazione, r.sources);
+        add(r.prestazione, 'prestazione', r.natura, r.importo_euro, r.spesa_totale_prestazione, r.sources, '', false,
+          { n: r.n_beneficiari, tot: r.n_beneficiari_totale });
       });
     if (vista !== 'lavoro') {
       m.srv.rows.filter(function (r) { return r.anno === y; }).forEach(function (r) {
         var acc = /Accoglienza/.test(r.voce);
         add(r.voce, 'servizio', '', r.importo_euro, acc ? r.importo_euro : r.spesa_totale_voce, [r],
-          acc ? 'spesa riferita solo a migranti' : 'stimata in proporzione ai residenti: stesso valore per costruzione', acc);
+          acc ? 'spesa riferita solo a migranti' : 'stima basata sull’età (profilo di spesa RGS o popolazione in età scolare), non sull’uso effettivo', acc);
       });
     }
     var ct = m.ref.get('entrate contributive INPS totali', y), it = m.ref.get('gettito IRPEF totale', y);

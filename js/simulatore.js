@@ -54,36 +54,54 @@
     return (lo + hi) / 2;
   }
 
-  // quote per anno; per gli anni senza dati si usa l'anno disponibile più vicino
-  function quote() {
+  // Quote per anno. gruppo: 'extra' (cittadini extracomunitari) | 'extra_nat' (+ italiani per acquisizione di origine
+  // extra-UE, ipotesi dichiarata: stessa spesa pro capite degli extracomunitari; stima disponibile dal 2022).
+  function natFactor(o, gruppo) {
+    if (gruppo !== 'extra_nat') return 1;
+    if (!o.natX || !o.popX) return null;
+    return 1 + o.natX / o.popX;
+  }
+  function quote(gruppo) {
     var q = {};
     Object.keys(M.years).forEach(function (y) {
       var o = M.years[y];
       var spt = o.spesaPA || (M.years[+y - 1] && M.years[+y - 1].spesaPA);
+      var f = natFactor(o, gruppo);
       q[y] = {
-        irpef: (o.completa && spt) ? o.spesaTot / spt : null,
-        contrib: (+y >= 2016 && o.spesaINPS && o.inpsExtra) ? o.inpsExtra / o.spesaINPS : null  // 2015: importo NASpI non disponibile
+        irpef: (o.completa && spt && f) ? o.spesaTot * f / spt : null,
+        contrib: (+y >= 2016 && o.spesaINPS && o.inpsExtra && f) ? o.inpsExtra * f / o.spesaINPS : null  // 2015: importo NASpI non disponibile
       };
     });
     return q;
   }
-  function nearest(q, y, k) {
-    var ys = Object.keys(q).map(Number).filter(function (x) { return q[x][k] != null; });
-    if (!ys.length) return null;
-    var best = ys.reduce(function (a, b) { return Math.abs(b - y) < Math.abs(a - y) ? b : a; });
-    return { anno: best, q: q[best][k] };
+  // Dettaglio per voce nell'ultimo anno: IRPEF ripartita su tutte le voci, contributi solo sulle prestazioni INPS
+  function dettaglio(y, c, gruppo) {
+    var o = M.years[y], f = natFactor(o, gruppo);
+    var spt = o.spesaPA || (M.years[y - 1] && M.years[y - 1].spesaPA);
+    if (!f || !spt) return [];
+    var contrib = c.contribLav + c.contribDat;
+    var righe = M.agg.records.filter(function (r) { return r.anno === y && r.paese === 'extra-UE' && r.importo_euro != null; }).map(function (r) {
+      return { voce: r.prestazione, gruppo: r.natura, vi: c.irpef * r.importo_euro * f / spt, vc: o.spesaINPS ? contrib * r.importo_euro * f / o.spesaINPS : null };
+    });
+    M.srv.rows.filter(function (r) { return r.anno === y; }).forEach(function (r) {
+      righe.push({ voce: r.voce, gruppo: 'servizio pubblico', vi: c.irpef * r.importo_euro * f / spt, vc: null });
+    });
+    righe.forEach(function (r) { r.tot = r.vi + (r.vc || 0); });
+    return righe.sort(function (a, b) { return b.tot - a.tot; });
   }
 
   function run(e) {
     if (e) e.preventDefault();
     var eta = Number($('in-eta').value), mese = Number($('in-reddito').value), anni = Number($('in-anni').value);
     var tipo = $('in-tipo').value, mens = Number($('in-mens').value) || 13;
+    var gruppo = $('in-gruppo').value;
+    var chi = gruppo === 'extra_nat' ? 'cittadini extracomunitari e italiani per acquisizione di origine extra-UE' : 'cittadini extracomunitari';
     var out = $('sim-out');
     if (!(eta > 14 && mese > 0 && anni > 0)) { ui.empty(out, 'Inserisci età, reddito mensile e anni di lavoro.'); return; }
     if (anni > eta - 14) { ui.empty(out, 'Gli anni di lavoro non possono superare l’età meno 14.'); return; }
     var lordo = tipo === 'lordo' ? mese * mens : daNetto(mese * mens);
     var c = calcola(lordo);
-    var q = quote();
+    var q = quote(gruppo);
     var ultimo = Math.max.apply(null, Object.keys(M.years).map(Number).filter(function (y) { return q[y].irpef != null; }));
     var righe = [], totI = 0, totC = 0;
     var primo = ultimo - anni + 1, esclusi = [];
@@ -99,13 +117,22 @@
     var annoCorr = righe[righe.length - 1]; annoCorr.vi = annoCorr.vi || 0; annoCorr.vc = annoCorr.vc || 0;
     out.innerHTML =
       '<div class="kpis">' +
-      '<div class="kpi big"><span class="kpi-label">Dal ' + righe[0].anno + ' al ' + ultimo + ', delle tue imposte e dei tuoi contributi sono andati a spesa per cittadini extracomunitari</span><span class="kpi-value">' + ui.euro(totI + totC) + '</span><span class="kpi-sub">da IRPEF ' + ui.euro(totI) + ' + da contributi ' + ui.euro(totC) + '</span></div>' +
+      '<div class="kpi big"><span class="kpi-label">Dal ' + righe[0].anno + ' al ' + ultimo + ', delle tue imposte e dei tuoi contributi sono andati, in proporzione, a spesa per ' + chi + '</span><span class="kpi-value">' + ui.euro(totI + totC) + '</span><span class="kpi-sub">da IRPEF ' + ui.euro(totI) + ' + da contributi ' + ui.euro(totC) + '</span></div>' +
       '<div class="kpi"><span class="kpi-label">Nell’ultimo anno (' + ultimo + ')</span><span class="kpi-value">' + ui.euro(annoCorr.vi + annoCorr.vc) + '</span><span class="kpi-sub">' + ui.euro((annoCorr.vi + annoCorr.vc) / 12) + ' al mese</span></div>' +
       '<div class="kpi"><span class="kpi-label">Il tuo reddito stimato</span><span class="kpi-value">' + ui.euro(c.lordo) + '</span><span class="kpi-sub">lordo annuo; netto stimato ' + ui.euro(c.netto) + ' (' + ui.euro(c.netto / mens) + ' × ' + mens + ' mensilità)</span></div>' +
       '</div>' +
       '<p class="callout" style="margin-top:12px">Le imposte non sono destinate a voci specifiche: è una ripartizione proporzionale.' +
       (esclusi.length ? ' Anni non calcolati (' + esclusi[0] + (esclusi.length > 1 ? '–' + esclusi[esclusi.length - 1] : '') + '): mancano i dati di spesa per cittadini extracomunitari; usare quelli di anni recenti sopravvaluterebbe il risultato.' : '') +
-      ' IRPEF calcolata dal 2019 (primo anno con tutte le voci di spesa), contributi dal 2016.</p>';
+      ' IRPEF calcolata dal 2019 (primo anno con tutte le voci di spesa), contributi dal 2016.' +
+      (gruppo === 'extra_nat' ? ' Naturalizzati: ipotesi dichiarata (stessa spesa pro capite degli extracomunitari), stima disponibile dal 2022; gli anni precedenti non sono calcolati.' : '') + '</p>';
+    var det = dettaglio(ultimo, c, gruppo);
+    ui.table($('sim-voci'), [
+      { label: 'Voce', text: function (r) { return r.voce; } },
+      { label: 'Tipo', text: function (r) { return r.gruppo; } },
+      { label: 'Da IRPEF', num: true, text: function (r) { return ui.euro(r.vi); } },
+      { label: 'Da contributi', num: true, text: function (r) { return r.vc == null ? '–' : ui.euro(r.vc); } },
+      { label: 'Totale', num: true, html: function (r) { return '<strong>' + ui.esc(ui.euro(r.tot)) + '</strong>'; } }
+    ], det, { caption: 'Anno ' + ultimo + ', ' + chi + '. I contributi finanziano solo le prestazioni INPS; sanità, scuola e accoglienza sono finanziate dalla fiscalità generale.' });
     if (false) ui.chart('chart-sim', {
       type: 'bar',
       data: { labels: righe.map(function (r) { return r.anno + ' (' + r.eta + ' anni)'; }), datasets: [

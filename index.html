@@ -21,23 +21,22 @@
       <nav class="site-nav" aria-label="Sezioni del sito">
         <ul>
           <li><a href="index.html" aria-current="page">Home</a></li>
-          <li class="nav-group"><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="sub-1">Economia</button>
+          <li class="nav-group"><span class="nav-split"><a href="economia.html">Economia</a><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="sub-1" aria-label="Sottosezioni di Economia"></button></span>
             <ul class="sub" id="sub-1">
-              <li><a href="economia.html">Panoramica</a></li>
               <li><a href="procapite.html">Pro capite</a></li>
               <li><a href="prestazioni.html">Prestazioni</a></li>
               <li><a href="servizi.html">Servizi pubblici</a></li>
               <li><a href="entrate.html">Entrate</a></li>
-              <li><a href="simulatore.html">Simulatore</a></li>
             </ul>
           </li>
-          <li class="nav-group"><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="sub-2">Sicurezza e giustizia</button>
+          <li class="nav-group"><span class="nav-split"><a href="sicurezza.html">Sicurezza e giustizia</a><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="sub-2" aria-label="Sottosezioni di Sicurezza e giustizia"></button></span>
             <ul class="sub" id="sub-2">
-              <li><a href="sicurezza.html#denunce">Denunce</a></li>
-              <li><a href="sicurezza.html#detenuti">Detenuti</a></li>
-              <li><a href="sicurezza.html#vittime">Vittime</a></li>
+              <li><a href="denunce.html">Denunce</a></li>
+              <li><a href="detenuti.html">Detenuti</a></li>
+              <li><a href="vittime.html">Vittime</a></li>
             </ul>
           </li>
+          <li><a href="simulatore.html">Simulatore</a></li>
           <li><a href="sentenze.html">Sentenze</a></li>
           <li><a href="metodologia.html">Metodologia</a></li>
         </ul>
@@ -51,8 +50,8 @@
         <div class="hero-grid">
           <div>
             <h1 id="h-hero">Quanto spende lo Stato italiano per i cittadini extracomunitari</h1>
-            <p class="page-intro">Prestazioni INPS, pensioni, sanità, istruzione e accoglienza: spesa stimata per i cittadini extracomunitari (anche residenti all’estero) e confronto con contributi e IRPEF versati. Fonti e metodi in ogni tabella e nella pagina <a href="metodologia.html">Metodologia</a>.</p>
-      <aside class="metodo-box" aria-label="Riquadro metodologico"><strong>Come leggere questi numeri</strong><ul><li><strong>Extracomunitario</strong>: cittadino di un paese non UE. <strong>Italiano dalla nascita</strong>: cittadino italiano che non ha acquisito la cittadinanza. I <strong>naturalizzati</strong> (italiani per acquisizione) sono un gruppo a parte.</li><li>Spesa: dati INPS, MEF e Istat; molte voci sono <strong>stime</strong> di questo sito (etichetta “stima”, metodo in ogni tabella). Entrate: solo contributi previdenziali e IRPEF (non IVA, accise o altre imposte).</li><li>Anni con voci mancanti esclusi dal grafico. Tipo di ogni valore (dato contabile, dato statistico, stima) indicato accanto alla fonte.</li></ul></aside>
+            <ul class="lead-list"><li>Prestazioni INPS, pensioni, sanità, istruzione e accoglienza: spesa stimata per i cittadini extracomunitari (anche residenti all’estero) e confronto con contributi e IRPEF versati.</li><li>Fonti e metodi in ogni tabella e nella pagina <a href="metodologia.html">Metodologia</a>.</li></ul>
+      <aside class="metodo-box" aria-label="Riquadro metodologico"><strong>Come leggere questi numeri</strong><ul><li><strong>Extracomunitario</strong>: cittadino di un paese non UE. <strong>Italiano dalla nascita</strong>: cittadino italiano che non ha acquisito la cittadinanza. <strong>Naturalizzato</strong>: italiano per acquisizione, stimato per ipotesi.</li><li>Molte voci sono <strong>stime</strong> (etichetta “stima”, metodo in ogni tabella). Entrate: solo contributi e IRPEF, non IVA né altre imposte.</li></ul><details class="mini"><summary>Dettagli sul metodo</summary><ul><li>Anni con voci mancanti esclusi dal grafico.</li><li>Sanità: spesa nazionale × quota di residenti extracomunitari × correzione per età e sesso (profilo di consumo RGS): uno straniero residente consuma in media circa due terzi di un residente medio, perché è più giovane. Scuola: spesa nazionale × quota di stranieri tra i ragazzi di 5-19 anni.</li><li>Tipo di ogni valore (dato contabile, dato statistico, stima) accanto alla fonte.</li></ul></details></aside>
             <label class="year-pick">Anno <select id="sel-anno-hero"></select></label>
             <div class="kpis" id="kpis">
               <div class="kpi big"><span class="kpi-label" id="kpi-tot-label">Spesa pubblica stimata per cittadini extracomunitari</span><span class="kpi-value" id="kpi-tot">–</span><span class="kpi-sub" id="kpi-tot-sub"></span></div>

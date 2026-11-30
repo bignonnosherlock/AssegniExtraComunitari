@@ -21,23 +21,22 @@
       <nav class="site-nav" aria-label="Sezioni del sito">
         <ul>
           <li><a href="index.html">Home</a></li>
-          <li class="nav-group"><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="sub-1">Economia</button>
+          <li class="nav-group"><span class="nav-split"><a href="economia.html">Economia</a><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="sub-1" aria-label="Sottosezioni di Economia"></button></span>
             <ul class="sub" id="sub-1">
-              <li><a href="economia.html">Panoramica</a></li>
               <li><a href="procapite.html">Pro capite</a></li>
               <li><a href="prestazioni.html">Prestazioni</a></li>
               <li><a href="servizi.html">Servizi pubblici</a></li>
               <li><a href="entrate.html">Entrate</a></li>
-              <li><a href="simulatore.html">Simulatore</a></li>
             </ul>
           </li>
-          <li class="nav-group"><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="sub-2">Sicurezza e giustizia</button>
+          <li class="nav-group"><span class="nav-split"><a href="sicurezza.html">Sicurezza e giustizia</a><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="sub-2" aria-label="Sottosezioni di Sicurezza e giustizia"></button></span>
             <ul class="sub" id="sub-2">
-              <li><a href="sicurezza.html#denunce">Denunce</a></li>
-              <li><a href="sicurezza.html#detenuti">Detenuti</a></li>
-              <li><a href="sicurezza.html#vittime">Vittime</a></li>
+              <li><a href="denunce.html">Denunce</a></li>
+              <li><a href="detenuti.html">Detenuti</a></li>
+              <li><a href="vittime.html">Vittime</a></li>
             </ul>
           </li>
+          <li><a href="simulatore.html">Simulatore</a></li>
           <li><a href="sentenze.html">Sentenze</a></li>
           <li><a href="metodologia.html" aria-current="page">Metodologia</a></li>
         </ul>
@@ -48,7 +47,7 @@
   <main>
     <div class="wrap">
       <h1>Metodologia</h1>
-      <aside class="metodo-box" aria-label="Riquadro metodologico"><strong>Riquadro metodologico</strong><ul><li>Tre tipi di dato: <strong>dato contabile</strong> (bilanci, rendiconti, entrate e uscite pubbliche), <strong>dato statistico</strong> (Istat, archivi amministrativi, DAP, Ministero dell’Interno), <strong>stima</strong> (elaborazione dichiarata, di questo sito o di altri enti).</li><li>Valore non disponibile = “ND” nei CSV, “non disponibile” sul sito, mai 0.</li></ul></aside>
+      <aside class="metodo-box" aria-label="Riquadro metodologico"><strong>In breve</strong><ul><li>Tre tipi di dato: <strong>dato contabile</strong> (bilanci), <strong>dato statistico</strong> (Istat, archivi amministrativi), <strong>stima</strong> (metodo dichiarato).</li><li>Valore non disponibile = “ND” nei CSV, “non disponibile” sul sito, mai 0.</li></ul></aside>
 
       <section class="section prose" aria-labelledby="h-fonti">
         <h2 id="h-fonti">Fonti dei dati</h2>
@@ -85,7 +84,7 @@
           <li><strong>Reddito di cittadinanza e Assegno di inclusione</strong>: quota extra-UE dell’importo erogato nel mese di riferimento (INPS, Osservatori) applicata all’importo totale erogato nell’anno.</li>
           <li><strong>Assegno unico</strong>: INPS non pubblica dati per cittadinanza. Quota stimata come rapporto tra minori non comunitari con permesso di soggiorno (Istat) e figli per cui è pagato l’assegno (INPS), applicata alla spesa totale.</li>
           <li><strong>Pensioni da lavoro (IVS)</strong>: numero di pensioni a cittadini extra-UE (Ministero del Lavoro su dati INPS) per un importo medio di 9.600 euro annui, ricavato dal dato INPS 2016 (192 milioni per poco più di 20.000 pensionati).</li>
-          <li><strong>Sanità e istruzione</strong> (<code>spesa_servizi.csv</code>): spesa pubblica totale (RGS per la sanità; Istat, spesa delle amministrazioni pubbliche per funzione, per la scuola) moltiplicata per la quota di residenti extra-UE (Istat). Non corrette per età.</li>
+          <li><strong>Sanità</strong> (<code>spesa_servizi.csv</code>): spesa sanitaria corrente (RGS) × quota di residenti extra-UE (Istat) × correzione per età e sesso. La correzione è il consumo atteso di uno straniero residente diviso per quello medio, ottenuto applicando il profilo di spesa <em>acute care</em> per età e sesso (RGS, Rapporto n. 27/2026, Figura 3.1.a, valori letti dal grafico per classi di 5 anni) alla popolazione per età e sesso (Istat). Risultato: circa 0,66. Ipotesi: stessa struttura per età tra extracomunitari e stranieri; a parità di età e sesso, stesso consumo. Non misura l’uso effettivo.</li><li><strong>Istruzione</strong>: spesa per istruzione pre-primaria, primaria e secondaria (Istat, COFOG) × quota di stranieri tra i residenti di 5-19 anni (Istat) × quota extra-UE tra gli stranieri. Riscontro: alunni con cittadinanza non italiana 11,2% (Ministero dell’Istruzione, a.s. 2022/23).</li>
           <li><strong>Accoglienza 2019-2025</strong>: presenze di fine anno × 365 × costo medio giornaliero indicato nel DEF 2018 (32,5 euro; 35 euro nel SAI).</li>
           <li><strong>Entrate dei cittadini extra-UE</strong>: contributi = retribuzioni dei lavoratori extra-UE dipendenti privati, domestici e agricoli (Ministero del Lavoro su dati INPS) × aliquota IVS 33%; IRPEF = IRPEF dei contribuenti nati all’estero (Fondazione Leone Moressa) × quota dei cittadini extra-UE tra gli stranieri residenti (Istat).</li>
           <li><strong>Pro capite, viste aggiuntive</strong>: “senza pensioni da lavoro” esclude le pensioni IVS; “solo 15-64 anni” divide NASpI, Cassa integrazione e ANF per i residenti di 15-64 anni (totale da censimento Istat; extra-UE stimati come stranieri 15-64 anni × quota extra-UE tra gli stranieri).</li>
@@ -129,6 +128,7 @@
         <ul>
           <li><strong>Persone segnalate</strong> (Istat, autori di delitto su dati SDI del Ministero dell’Interno): persone denunciate o arrestate dalle forze di polizia. Non sono reati commessi né condanne; una persona può essere segnalata più volte. La maggior parte dei delitti denunciati ha autore ignoto (nel 2024 l’autore è stato identificato nel 20% dei casi).</li>
           <li><strong>Totale delitti 2023-2024: non disponibile.</strong> La tavola Istat pubblica il totale per cittadinanza fino al 2022 e i singoli delitti fino al 2024. Il totale non si ricava sommando i delitti, perché la stessa persona può comparire in più voci.</li>
+          <li><strong>Solo uomini</strong>: persone segnalate di sesso maschile ogni 100.000 uomini residenti della stessa cittadinanza al 1° gennaio (stranieri: Istat; italiani: popolazione maschile del censimento meno stranieri). Toglie l’effetto della diversa quota di maschi; non corregge per età, perché Istat pubblica solo maggiorenni e minorenni. Il rapporto tra i tassi resta simile a quello generale.</li>
           <li><strong>Detenuti</strong> (Ministero della Giustizia, DAP): presenti negli istituti per adulti al 31 dicembre, imputati e condannati. Italiani = totale meno stranieri.</li>
           <li><strong>Tassi</strong>: valore ÷ residenti della stessa cittadinanza × 100.000. Denominatori Istat: per le persone segnalate, media dei residenti al 1° gennaio dell’anno e del successivo; per i detenuti, residenti al 1° gennaio successivo. Sono tassi grezzi: la popolazione straniera è più giovane e più maschile e senza stratificazione per età e sesso il tasso non è un tasso di criminalità. Il numeratore comprende persone non residenti, il denominatore no.</li>
           <li><strong>Nazionalità mostrate</strong>: regola fissata prima di calcolare i tassi, cioè almeno 300 detenuti al 31/12/2024 oppure tra le prime 10 cittadinanze per residenti (Istat, 1° gennaio 2025).</li>

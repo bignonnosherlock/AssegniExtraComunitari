@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sicurezza e giustizia – Dati per cittadinanza</title>
-  <meta name="description" content="Persone segnalate, detenuti e vittime di omicidio per cittadinanza: dati Istat e Ministero della Giustizia, numeri assoluti e tassi per 100.000 residenti.">
+  <meta name="description" content="Persone segnalate, detenuti e vittime di omicidio per cittadinanza: numeri assoluti e tassi per 100.000 residenti.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700&display=swap" rel="stylesheet">
@@ -21,23 +21,22 @@
       <nav class="site-nav" aria-label="Sezioni del sito">
         <ul>
           <li><a href="index.html">Home</a></li>
-          <li class="nav-group"><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="sub-1">Economia</button>
+          <li class="nav-group"><span class="nav-split"><a href="economia.html">Economia</a><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="sub-1" aria-label="Sottosezioni di Economia"></button></span>
             <ul class="sub" id="sub-1">
-              <li><a href="economia.html">Panoramica</a></li>
               <li><a href="procapite.html">Pro capite</a></li>
               <li><a href="prestazioni.html">Prestazioni</a></li>
               <li><a href="servizi.html">Servizi pubblici</a></li>
               <li><a href="entrate.html">Entrate</a></li>
-              <li><a href="simulatore.html">Simulatore</a></li>
             </ul>
           </li>
-          <li class="nav-group current"><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="sub-2">Sicurezza e giustizia</button>
+          <li class="nav-group current"><span class="nav-split"><a href="sicurezza.html" aria-current="page">Sicurezza e giustizia</a><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="sub-2" aria-label="Sottosezioni di Sicurezza e giustizia"></button></span>
             <ul class="sub" id="sub-2">
-              <li><a href="sicurezza.html#denunce">Denunce</a></li>
-              <li><a href="sicurezza.html#detenuti">Detenuti</a></li>
-              <li><a href="sicurezza.html#vittime">Vittime</a></li>
+              <li><a href="denunce.html">Denunce</a></li>
+              <li><a href="detenuti.html">Detenuti</a></li>
+              <li><a href="vittime.html">Vittime</a></li>
             </ul>
           </li>
+          <li><a href="simulatore.html">Simulatore</a></li>
           <li><a href="sentenze.html">Sentenze</a></li>
           <li><a href="metodologia.html">Metodologia</a></li>
         </ul>
@@ -48,74 +47,9 @@
   <main>
     <div class="wrap">
       <h1>Sicurezza e giustizia</h1>
-      <p class="page-intro">Persone denunciate o arrestate, detenuti e vittime di omicidio, per cittadinanza. Dati Istat e Ministero della Giustizia; numeri assoluti e tassi per 100.000 residenti della stessa cittadinanza.</p>
-      <aside class="metodo-box" aria-label="Riquadro metodologico">
-        <strong>Prima di leggere i numeri</strong>
-        <ul>
-          <li><strong>Denunce ≠ condanne ≠ reati commessi.</strong> Le “persone segnalate” sono denunciate o arrestate dalle forze di polizia: non sono condannate. <span id="mb-ignoto">La maggioranza dei delitti denunciati ha autore ignoto.</span></li>
-          <li><strong>Tassi per 100.000 residenti della stessa cittadinanza.</strong> La popolazione straniera è più giovane e più maschile di quella italiana: senza stratificazione per età e sesso il tasso grezzo <strong>non è un tasso di criminalità</strong>.</li>
-          <li><strong>Numeratore più ampio del denominatore.</strong> Segnalati e detenuti stranieri comprendono non residenti (irregolari, persone di passaggio); i residenti Istat no. Il tasso degli stranieri risulta quindi più alto di quello riferito alle persone effettivamente presenti.</li>
-          <li><strong>Stranieri = UE ed extra-UE.</strong> Istat e DAP pubblicano i totali per “stranieri”; la tabella per nazionalità indica quali paesi sono UE.</li>
-          <li><strong>Naturalizzati: non disponibile.</strong> Le fonti classificano per cittadinanza attuale: chi ha acquisito la cittadinanza è contato come italiano.</li>
-          <li>Tutti i valori sono <span class="badge badge-tipo">dato statistico</span> salvo diversa indicazione. Serie storiche reali, senza proiezioni.</li>
-        </ul>
-      </aside>
-      <nav class="tabs" role="tablist" aria-label="Sezioni">
-        <a href="#denunce" role="tab" id="tab-denunce" aria-controls="denunce">Denunce</a>
-        <a href="#detenuti" role="tab" id="tab-detenuti" aria-controls="detenuti">Detenuti</a>
-        <a href="#vittime" role="tab" id="tab-vittime" aria-controls="vittime">Vittime</a>
-      </nav>
-
-      <div class="tab-panel" id="denunce" role="tabpanel" aria-labelledby="tab-denunce">
-        <section class="section reveal" aria-labelledby="h-den">
-          <h2 id="h-den">Persone segnalate per cittadinanza</h2>
-          <p class="section-sub">Persone denunciate o arrestate dalle forze di polizia (Istat su dati SDI del Ministero dell’Interno). Non sono reati commessi né condanne.</p>
-          <div class="filters"><label>Anno <select id="sel-den"></select></label></div>
-          <div id="den-totale"></div>
-          <div id="den-table"></div>
-          <div class="sources" id="den-src"></div>
-        </section>
-        <section class="section reveal" aria-labelledby="h-ign">
-          <h2 id="h-ign">Quanti delitti hanno un autore identificato</h2>
-          <p class="section-sub">Quota di delitti denunciati per cui è stato identificato almeno un autore. Le quote per cittadinanza sopra si riferiscono solo a questa parte.</p>
-          <div id="ign-table"></div>
-          <div class="sources" id="ign-src"></div>
-        </section>
-      </div>
-
-      <div class="tab-panel" id="detenuti" role="tabpanel" aria-labelledby="tab-detenuti" hidden>
-        <section class="section reveal" aria-labelledby="h-det">
-          <h2 id="h-det">Detenuti presenti al 31 dicembre</h2>
-          <p class="section-sub">Istituti per adulti, imputati e condannati (Ministero della Giustizia, DAP). Serie storica reale.</p>
-          <div class="legend-btns" id="lg-det"></div>
-          <div class="chart-box"><canvas id="chart-det" role="img" aria-label="Grafico: detenuti italiani e stranieri per anno"></canvas></div>
-          <div id="det-table"></div>
-          <div class="sources" id="det-src"></div>
-        </section>
-        <section class="section reveal" aria-labelledby="h-naz">
-          <h2 id="h-naz">Detenuti per nazionalità, 31 dicembre 2024</h2>
-          <p class="section-sub" id="naz-sub"></p>
-          <div id="naz-bars"></div>
-          <details class="data-table"><summary>Tabella con denominatori e note</summary><div id="naz-table"></div></details>
-          <div class="sources" id="naz-src"></div>
-        </section>
-        <section class="section reveal" aria-labelledby="h-reato">
-          <h2 id="h-reato">Detenuti per tipo di reato</h2>
-          <p class="section-sub">Ogni detenuto è contato per ciascun tipo di reato che gli è ascritto: le categorie non si sommano.</p>
-          <div class="filters"><label>Anno <select id="sel-reato"></select></label></div>
-          <div id="reato-table"></div>
-          <div class="sources" id="reato-src"></div>
-        </section>
-      </div>
-
-      <div class="tab-panel" id="vittime" role="tabpanel" aria-labelledby="tab-vittime" hidden>
-        <section class="section reveal" aria-labelledby="h-vit">
-          <h2 id="h-vit">Vittime di omicidio, 2024</h2>
-          <p class="section-sub">Prima i numeri assoluti, poi i tassi (Istat, Le vittime di omicidio – Anno 2024).</p>
-          <div id="vit-body"></div>
-          <div class="sources" id="vit-src"></div>
-        </section>
-      </div>
+      <ul class="lead-list"><li>Persone denunciate o arrestate, detenuti e vittime di omicidio, per cittadinanza.</li><li>Fonti: Istat e Ministero della Giustizia.</li><li>Prima i numeri assoluti, poi i tassi per 100.000 residenti della stessa cittadinanza.</li></ul>
+      <aside class="metodo-box" aria-label="Riquadro metodologico"><strong>Prima di leggere i numeri</strong><ul><li><strong>Denunce ≠ condanne ≠ reati commessi.</strong> <span class="mb-ignoto">La maggioranza dei delitti denunciati ha autore ignoto.</span></li><li><strong>Tassi grezzi</strong> per 100.000 residenti della stessa cittadinanza: non sono tassi di criminalità.</li></ul><details class="mini"><summary>Dettagli sul metodo</summary><ul><li>La popolazione straniera è più giovane e più maschile; senza stratificazione per età e sesso il tasso grezzo non è un tasso di criminalità. Dove possibile è mostrato anche il confronto tra soli uomini (Istat non pubblica classi di età dettagliate).</li><li>Segnalati e detenuti stranieri comprendono non residenti (irregolari, persone di passaggio); il denominatore conta solo i residenti.</li><li>Stranieri = cittadini UE ed extra-UE: Istat e DAP pubblicano i totali per “stranieri”.</li><li>Naturalizzati: non disponibile, le fonti classificano per cittadinanza attuale.</li><li>Tutti i valori sono dati statistici, salvo i femminicidi (stima Istat). Serie storiche reali, senza proiezioni.</li></ul></details></aside>
+      <div class="cards-link" id="sic-cards" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))"></div>
       <p class="load-status" id="load-status"></p>
     </div>
   </main>

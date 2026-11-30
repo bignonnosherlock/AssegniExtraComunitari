@@ -15,13 +15,16 @@ Grafica: tema tricolore (verde, bianco, rosso; azzurro per le entrate). Alla pri
 ```
 .
 ├── index.html            Home: quattro numeri principali, spesa vs entrate, tre voci pro capite, link alle due sezioni
-├── economia.html         Indice della sezione Economia
+├── economia.html         Pagina generale Economia: numeri principali, spesa per voce, accesso alle sottopagine
 ├── procapite.html        Confronti pro capite (3 viste) e stima per ipotesi sui naturalizzati
 ├── prestazioni.html      Panoramica annuale e schede filtrabili per prestazione INPS
 ├── servizi.html          Servizi pubblici: sanità, istruzione, accoglienza (presenze, sbarchi, spesa)
 ├── entrate.html          Contributi e IRPEF stimati; altre stime pubblicate
 ├── simulatore.html       Simulatore: quota di IRPEF e contributi personali riferita alla spesa per extracomunitari
-├── sicurezza.html        Sicurezza e giustizia: schede Denunce, Detenuti, Vittime (#denunce, #detenuti, #vittime)
+├── sicurezza.html        Pagina generale Sicurezza e giustizia
+├── denunce.html          Persone segnalate per cittadinanza e delitto (anche solo uomini)
+├── detenuti.html         Detenuti per cittadinanza, nazionalità e reato
+├── vittime.html          Vittime di omicidio e femminicidi
 ├── sentenze.html         Tabella filtrabile delle sentenze + pronunce di riferimento
 ├── metodologia.html      Fonti, definizioni, stime, limiti, quadro normativo
 ├── accoglienza.html      Reindirizza a servizi.html#accoglienza
@@ -39,7 +42,8 @@ Grafica: tema tricolore (verde, bianco, rosso; azzurro per le entrate). Alla pri
 │   ├── simulatore.js
 │   ├── prestazioni.js
 │   ├── sentenze.js
-│   ├── sicurezza.js      Pagina Sicurezza e giustizia
+│   ├── sicurezza.js      Pagine Sicurezza e giustizia
+│   ├── economia.js       Pagina generale Economia
 │   ├── accoglienza.js
 │   └── metodologia.js
 ├── data/
@@ -95,6 +99,7 @@ Una riga contiene una stima quando `tipo_dato` è `stima` oppure i campi `fonte`
 | paese | `extra-UE` per il totale dei cittadini extracomunitari, oppure il nome del singolo paese. `totale` non è ammesso |
 | familiari_estero | `si`, `no` oppure `nd` (non distinto). Se vuoto vale `nd` |
 | n_beneficiari | numero di beneficiari |
+| n_beneficiari_totale | beneficiari di tutte le cittadinanze nello stesso anno (per i tassi ogni 100.000 residenti); vuoto se non pubblicato |
 | importo_euro | spesa annua complessiva del gruppo, in euro interi |
 | spesa_totale_prestazione | spesa annua per tutti i beneficiari della prestazione (serve per la quota %) |
 | periodo_validita | periodo a cui si riferisce il dato (es. `2023-01/2023-12`) |
@@ -175,6 +180,8 @@ La pagina Accoglienza mostra una voce alla volta (voce + unità di misura), con 
 | spesa_totale_voce | spesa totale nazionale della voce (vuoto per l’accoglienza) |
 | fonte, link_fonte, note | come negli altri file; il metodo di stima va nelle note |
 | esempio | `true` / `false` |
+
+Metodo attuale. **Sanità**: spesa sanitaria corrente (RGS) × quota di residenti extra-UE × correzione per età e sesso (profilo di consumo RGS, Rapporto n. 27/2026, Figura 3.1.a, applicato alla popolazione Istat per età e sesso; circa 0,66). **Istruzione**: spesa per istruzione pre-primaria, primaria e secondaria (Istat, COFOG) × quota di stranieri tra i residenti di 5-19 anni × quota extra-UE tra gli stranieri. Sono stime basate sull’età, non sull’uso effettivo.
 
 ### data/riferimenti.csv
 

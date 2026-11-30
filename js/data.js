@@ -23,12 +23,12 @@ window.App = window.App || {};
   var SCHEMAS = {
     spesa_inps: {
       file: 'data/spesa_inps.csv',
-      columns: ['anno', 'prestazione', 'natura', 'paese', 'familiari_estero', 'n_beneficiari',
+      columns: ['anno', 'prestazione', 'natura', 'paese', 'familiari_estero', 'n_beneficiari', 'n_beneficiari_totale',
         'importo_euro', 'spesa_totale_prestazione', 'periodo_validita', 'fonte', 'link_fonte',
         'note', 'tipo_dato', 'esempio'],
       fonteField: 'fonte',
       required: ['anno', 'prestazione', 'natura', 'paese'],
-      numeric: ['anno', 'n_beneficiari', 'importo_euro', 'spesa_totale_prestazione'],
+      numeric: ['anno', 'n_beneficiari', 'n_beneficiari_totale', 'importo_euro', 'spesa_totale_prestazione'],
       enums: {
         natura: ['previdenziale', 'assistenziale'],
         familiari_estero: ['si', 'no', 'nd']
@@ -265,8 +265,11 @@ window.App = window.App || {};
         if (vals.some(function (v) { return v == null; })) return null;
         return vals.reduce(function (a, b) { return a + b; }, 0);
       }
-      var tot = null;
-      used.forEach(function (r) { if (tot == null && r.spesa_totale_prestazione != null) tot = r.spesa_totale_prestazione; });
+      var tot = null, nTot = null;
+      used.forEach(function (r) {
+        if (tot == null && r.spesa_totale_prestazione != null) tot = r.spesa_totale_prestazione;
+        if (nTot == null && r.n_beneficiari_totale != null) nTot = r.n_beneficiari_totale;
+      });
       return {
         anno: g.anno,
         prestazione: g.prestazione,
@@ -275,6 +278,7 @@ window.App = window.App || {};
         n_beneficiari: sum('n_beneficiari'),
         importo_euro: sum('importo_euro'),
         spesa_totale_prestazione: tot,
+        n_beneficiari_totale: nTot,
         fam_estero: g.byFam.si || null,
         sources: used
       };
