@@ -5,12 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Prestazioni – Prestazioni sociali a cittadini extracomunitari</title>
   <meta name="description" content="Dati per prestazione: ANF, Assegno unico, Assegno di inclusione, invalidità civile, assegno sociale, NASpI e ammortizzatori sociali.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#009246">
+  <script>try { if (sessionStorage.getItem('introVista')) document.documentElement.classList.add('no-intro'); } catch (e) {}</script>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body data-charts>
+  <div id="intro" aria-hidden="true" title="Clic per entrare"><span></span><span></span><span></span><div class="intro-title">Spesa pubblica italiana<br>e cittadini extracomunitari</div></div>
   <header class="site-header">
+    <div class="tricolore-bar"></div>
     <div class="wrap">
-      <p class="site-title"><a href="index.html">Prestazioni sociali a cittadini extracomunitari – dati di spesa pubblica</a></p>
+      <p class="site-title"><span class="mini-flag" aria-hidden="true"><i></i><i></i><i></i></span><a href="index.html">Spesa pubblica italiana per cittadini extracomunitari</a></p>
       <nav class="site-nav" aria-label="Sezioni del sito">
         <ul>
           <li><a href="index.html">Home</a></li>
@@ -28,7 +35,7 @@
       <h1>Prestazioni</h1>
       <p class="page-intro">Una scheda per ciascuna prestazione presente in <code>data/spesa_inps.csv</code>. Il grafico di ogni scheda riporta la spesa annua per le righe con paese = “extra-UE”; la tabella elenca tutte le righe che corrispondono ai filtri.</p>
 
-      <div class="section">
+      <div class="section reveal">
         <div class="filters" role="group" aria-label="Filtri">
           <label>Prestazione <select id="f-prestazione"></select></label>
           <label>Natura <select id="f-natura"></select></label>

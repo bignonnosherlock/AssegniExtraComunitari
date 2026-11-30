@@ -5,12 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Metodologia – Prestazioni sociali a cittadini extracomunitari</title>
   <meta name="description" content="Fonti, definizioni, criteri di pubblicazione, limiti e quadro normativo essenziale.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#009246">
+  <script>try { if (sessionStorage.getItem('introVista')) document.documentElement.classList.add('no-intro'); } catch (e) {}</script>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <div id="intro" aria-hidden="true" title="Clic per entrare"><span></span><span></span><span></span><div class="intro-title">Spesa pubblica italiana<br>e cittadini extracomunitari</div></div>
   <header class="site-header">
+    <div class="tricolore-bar"></div>
     <div class="wrap">
-      <p class="site-title"><a href="index.html">Prestazioni sociali a cittadini extracomunitari – dati di spesa pubblica</a></p>
+      <p class="site-title"><span class="mini-flag" aria-hidden="true"><i></i><i></i><i></i></span><a href="index.html">Spesa pubblica italiana per cittadini extracomunitari</a></p>
       <nav class="site-nav" aria-label="Sezioni del sito">
         <ul>
           <li><a href="index.html">Home</a></li>
@@ -61,6 +68,11 @@
           <li><strong>NASpI, Cassa integrazione, ANF, pensioni assistenziali</strong>: quota dei beneficiari extra-UE (Ministero del Lavoro su dati INPS) moltiplicata per la spesa totale della prestazione (INPS, Rapporti annuali). Ipotesi: importo medio uguale per tutti i beneficiari.</li>
           <li><strong>Reddito di cittadinanza e Assegno di inclusione</strong>: quota extra-UE dell’importo erogato nel mese di riferimento (INPS, Osservatori) applicata all’importo totale erogato nell’anno.</li>
           <li><strong>Assegno unico</strong>: INPS non pubblica dati per cittadinanza. Quota stimata come rapporto tra minori non comunitari con permesso di soggiorno (Istat) e figli per cui è pagato l’assegno (INPS), applicata alla spesa totale.</li>
+          <li><strong>Pensioni da lavoro (IVS)</strong>: numero di pensioni a cittadini extra-UE (Ministero del Lavoro su dati INPS) per un importo medio di 9.600 euro annui, ricavato dal dato INPS 2016 (192 milioni per poco più di 20.000 pensionati).</li>
+          <li><strong>Sanità e istruzione</strong> (<code>spesa_servizi.csv</code>): spesa pubblica totale (RGS per la sanità; Istat, spesa delle amministrazioni pubbliche per funzione, per la scuola) moltiplicata per la quota di residenti extra-UE (Istat). Non corrette per età.</li>
+          <li><strong>Accoglienza 2019-2025</strong>: presenze di fine anno × 365 × costo medio giornaliero indicato nel DEF 2018 (32,5 euro; 35 euro nel SAI).</li>
+          <li><strong>Entrate dei cittadini extra-UE</strong>: contributi = retribuzioni dei lavoratori extra-UE dipendenti privati, domestici e agricoli (Ministero del Lavoro su dati INPS) × aliquota IVS 33%; IRPEF = IRPEF dei contribuenti nati all’estero (Fondazione Leone Moressa) × quota dei cittadini extra-UE tra gli stranieri residenti (Istat).</li>
+          <li><strong>Pro capite</strong>: euro per residente extra-UE (Istat, 1° gennaio) confrontati con gli euro per residente del resto della popolazione (spesa o entrata totale meno la quota extra-UE, divisa per i residenti non extra-UE). Totali nazionali in <code>riferimenti.csv</code>.</li>
           <li><strong>Anni mancanti</strong> (in particolare 2021): valore medio tra l’anno precedente e il successivo, oppure quota dell’anno precedente, come indicato nella nota.</li>
         </ul>
       </section>
@@ -96,7 +108,7 @@
         </ul>
       </section>
 
-      <section class="section" aria-labelledby="h-norm">
+      <section class="section reveal" aria-labelledby="h-norm">
         <h2 id="h-norm">Quadro normativo essenziale</h2>
         <p class="section-sub">Da <code>data/normativa.csv</code>. Ogni riferimento rimanda al testo ufficiale (Normattiva, Corte di giustizia UE, Corte costituzionale) o, dove indicato, a una fonte istituzionale.</p>
         <h3>Norme</h3>

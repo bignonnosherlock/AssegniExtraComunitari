@@ -5,12 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sentenze – Prestazioni sociali a cittadini extracomunitari</title>
   <meta name="description" content="Sentenze su prestazioni sociali a cittadini extracomunitari: tabella filtrabile per tribunale, anno, esito e prestazione.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#009246">
+  <script>try { if (sessionStorage.getItem('introVista')) document.documentElement.classList.add('no-intro'); } catch (e) {}</script>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <div id="intro" aria-hidden="true" title="Clic per entrare"><span></span><span></span><span></span><div class="intro-title">Spesa pubblica italiana<br>e cittadini extracomunitari</div></div>
   <header class="site-header">
+    <div class="tricolore-bar"></div>
     <div class="wrap">
-      <p class="site-title"><a href="index.html">Prestazioni sociali a cittadini extracomunitari – dati di spesa pubblica</a></p>
+      <p class="site-title"><span class="mini-flag" aria-hidden="true"><i></i><i></i><i></i></span><a href="index.html">Spesa pubblica italiana per cittadini extracomunitari</a></p>
       <nav class="site-nav" aria-label="Sezioni del sito">
         <ul>
           <li><a href="index.html">Home</a></li>
@@ -28,7 +35,7 @@
       <h1>Sentenze</h1>
       <p class="page-intro">Tutte le sentenze presenti in <code>data/sentenze.csv</code>, accolte, respinte e parziali, elencate con lo stesso formato. Sono evidenziate le pronunce indicate nel CSV come cambio di orientamento. Nessun dato identificativo di persone.</p>
 
-      <section class="section" aria-labelledby="h-sent">
+      <section class="section reveal" aria-labelledby="h-sent">
         <h2 id="h-sent">Sentenze raccolte</h2>
         <div class="filters" role="group" aria-label="Filtri">
           <label>Tribunale / corte <select id="f-tribunale"></select></label>
@@ -44,7 +51,7 @@
         <p class="load-status" id="load-status"></p>
       </section>
 
-      <section class="section" aria-labelledby="h-rif">
+      <section class="section reveal" aria-labelledby="h-rif">
         <h2 id="h-rif">Pronunce di riferimento delle corti superiori</h2>
         <p class="section-sub">Da <code>data/normativa.csv</code> (Corte di giustizia UE e Corte costituzionale). Filtrate per prestazione se selezionata sopra. Non incluse nei conteggi della sezione precedente.</p>
         <div id="table-rif"></div>

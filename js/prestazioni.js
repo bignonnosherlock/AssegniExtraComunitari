@@ -133,14 +133,11 @@
         return b.anno - a.anno || (a.paese === 'extra-UE' ? -1 : b.paese === 'extra-UE' ? 1 : a.paese.localeCompare(b.paese));
       });
     ui.table($('table-' + id), [
-      { key: 'anno', label: 'Anno' },
-      { key: 'paese', label: 'Paese' },
-      { key: 'familiari_estero', label: 'Familiari all’estero' },
-      { key: 'natura', label: 'Natura' },
+      { label: 'Anno / paese', html: function (r) { return ui.esc(r.anno) + '<br><span class="badge">' + ui.esc(r.paese) + '</span>' + (r.familiari_estero !== 'nd' ? ' <span class="badge">familiari all’estero: ' + ui.esc(r.familiari_estero) + '</span>' : ''); } },
       { label: 'Beneficiari', num: true, text: function (r) { return ui.int(r.n_beneficiari); } },
       { label: 'Importo annuo', num: true, text: function (r) { return ui.euro(r.importo_euro); } },
       { label: 'Medio annuo calcolato', num: true, text: function (r) { return ui.euro(ui.mediaAnnua(r.importo_euro, r.n_beneficiari)); } },
-      { label: 'Spesa totale prestazione', num: true, text: function (r) { return ui.euro(r.spesa_totale_prestazione); } },
+      { label: 'Spesa totale (tutti)', num: true, text: function (r) { return ui.euro(r.spesa_totale_prestazione); } },
       { label: 'Quota %', num: true, text: function (r) { return ui.pct(ui.quota(r.importo_euro, r.spesa_totale_prestazione)); } },
       { key: 'periodo_validita', label: 'Periodo' },
       { label: 'Fonte', html: function (r) { return ui.sourceHtml(r); } },

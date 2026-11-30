@@ -7,8 +7,8 @@ window.App = window.App || {};
 (function (App) {
   'use strict';
 
-  var fmtEuroNum = new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
-  var fmtIntNum = new Intl.NumberFormat('it-IT', { maximumFractionDigits: 0 });
+  var fmtEuroNum = new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0, useGrouping: 'always' });
+  var fmtIntNum = new Intl.NumberFormat('it-IT', { maximumFractionDigits: 0, useGrouping: 'always' });
   var fmtPctNum = new Intl.NumberFormat('it-IT', { style: 'percent', minimumFractionDigits: 1, maximumFractionDigits: 2 });
   var NA = 'n.d.';
 
@@ -73,7 +73,9 @@ window.App = window.App || {};
       items.push('<li>' + sourceHtml(r, labelField) + '</li>');
     });
     container.innerHTML = items.length
-      ? '<strong>Fonti dei dati mostrati:</strong><ul>' + items.join('') + '</ul>'
+      ? (items.length > 4
+        ? '<details class="sources-box"><summary>Fonti dei dati mostrati (' + items.length + ')</summary><ul>' + items.join('') + '</ul></details>'
+        : '<strong>Fonti dei dati mostrati:</strong><ul>' + items.join('') + '</ul>')
       : '';
   }
 
@@ -101,24 +103,41 @@ window.App = window.App || {};
   }
 
   /* ---------- Tabelle ----------
-     columns: [{ key, label, num:true, html:fn(row), text:fn(row) }] */
+     columns: [{ key, label, num:true, html:fn(row), text:fn(row) }]
+     Nessuno scorrimento orizzontale: testi lunghi abbreviati con "mostra tutto";
+     su schermi stretti ogni riga diventa una scheda (CSS, attributo data-label). */
+  var LONG = 140;
+  function cellText(v) {
+    var t = String(v == null ? '' : v);
+    if (t.length <= LONG) return esc(t);
+    var cut = t.lastIndexOf(' ', 110); if (cut < 60) cut = 110;
+    return '<details><summary>' + esc(t.slice(0, cut)) + '… <span class="more">mostra tutto</span></summary>' + esc(t.slice(cut)) + '</details>';
+  }
   function table(container, columns, rows, opts) {
     opts = opts || {};
     if (!rows.length) { empty(container, opts.emptyText || 'Nessuna riga corrisponde ai filtri selezionati.'); return; }
-    var h = '<div class="table-scroll"><table>';
-    if (opts.caption) h += '<caption>' + esc(opts.caption) + '</caption>';
-    h += '<thead><tr>' + columns.map(function (c) {
-      return '<th scope="col"' + (c.num ? ' class="num"' : '') + '>' + esc(c.label) + '</th>';
-    }).join('') + '</tr></thead><tbody>';
-    rows.forEach(function (r) {
-      var cls = opts.rowClass ? opts.rowClass(r) : '';
-      h += '<tr' + (cls ? ' class="' + cls + '"' : '') + '>' + columns.map(function (c) {
+    // valori già renderizzati; le colonne vuote in tutte le righe vengono nascoste
+    var cells = rows.map(function (r) {
+      return columns.map(function (c) {
         var v;
         if (c.html) v = c.html(r);
-        else if (c.text) v = esc(c.text(r));
-        else v = esc(r[c.key]);
+        else if (c.text) v = c.num ? esc(c.text(r)) : cellText(c.text(r));
+        else v = c.num ? esc(r[c.key]) : cellText(r[c.key]);
+        return v == null ? '' : String(v);
+      });
+    });
+    var keep = columns.map(function (c, i) { return c.keep || cells.some(function (row) { return row[i] !== ''; }); });
+    var h = '<div class="table-scroll"><table>';
+    if (opts.caption) h += '<caption>' + esc(opts.caption) + '</caption>';
+    h += '<thead><tr>' + columns.map(function (c, i) {
+      return keep[i] ? '<th scope="col"' + (c.num ? ' class="num"' : '') + '>' + esc(c.label) + '</th>' : '';
+    }).join('') + '</tr></thead><tbody>';
+    rows.forEach(function (r, ri) {
+      var cls = opts.rowClass ? opts.rowClass(r) : '';
+      h += '<tr' + (cls ? ' class="' + cls + '"' : '') + '>' + columns.map(function (c, i) {
+        if (!keep[i]) return '';
         var tdCls = c.num ? 'num' : (c.nowrap ? 'nowrap' : '');
-        return '<td' + (tdCls ? ' class="' + tdCls + '"' : '') + '>' + (v === '' ? '' : v) + '</td>';
+        return '<td data-label="' + esc(c.label) + '"' + (tdCls ? ' class="' + tdCls + '"' : '') + '>' + cells[ri][i] + '</td>';
       }).join('') + '</tr>';
     });
     h += '</tbody></table></div>';
@@ -152,11 +171,12 @@ window.App = window.App || {};
   function applyChartDefaults() {
     if (!window.Chart) return;
     Chart.defaults.font.family = cssVar('--font') || 'system-ui, sans-serif';
+    Chart.defaults.plugins.legend.labels.usePointStyle = true;
     Chart.defaults.font.size = 12;
     Chart.defaults.color = cssVar('--text-2');
     Chart.defaults.borderColor = cssVar('--grid');
     Chart.defaults.maintainAspectRatio = false;
-    Chart.defaults.animation = false;
+    Chart.defaults.animation = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? false : { duration: 900, easing: 'easeOutQuart' };
     Chart.defaults.plugins.legend.labels.boxWidth = 12;
     Chart.defaults.plugins.legend.labels.boxHeight = 12;
     Chart.defaults.plugins.legend.labels.color = cssVar('--text');
@@ -247,7 +267,53 @@ window.App = window.App || {};
     else if (mq.addListener) mq.addListener(handler);
   }
 
+  /* ---------- Schermata iniziale (solo alla prima visita della sessione) ---------- */
+  function intro() {
+    var el = document.getElementById('intro');
+    if (!el) return;
+    var seen = false;
+    try { seen = !!sessionStorage.getItem('introVista'); sessionStorage.setItem('introVista', '1'); } catch (e) {}
+    if (seen) { el.remove(); return; }
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var done = false;
+    function out() {
+      if (done) return; done = true;
+      el.classList.add('intro-out');
+      setTimeout(function () { if (el.parentNode) el.remove(); }, 800);
+    }
+    el.addEventListener('click', out);
+    setTimeout(out, reduce ? 600 : 1900);
+  }
+
+  /* ---------- Comparsa delle sezioni allo scorrimento ---------- */
+  function reveal() {
+    var els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('visible'); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('visible'); io.unobserve(en.target); } });
+    }, { threshold: 0.05 });
+    els.forEach(function (e) { io.observe(e); });
+  }
+
+  /* ---------- Contatore animato ---------- */
+  function countUp(el, value, format) {
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (value == null || !isFinite(value)) { el.textContent = 'n.d.'; return; }
+    if (reduce) { el.textContent = format(value); return; }
+    var start = null, dur = 1200;
+    function step(ts) {
+      if (!start) start = ts;
+      var k = Math.min(1, (ts - start) / dur);
+      var e = 1 - Math.pow(1 - k, 3);
+      el.textContent = format(value * e);
+      if (k < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
   function init() {
+    intro();
+    reveal();
     if (window.Chart) {
       Chart.register(markerLinePlugin);
       applyChartDefaults();
@@ -266,7 +332,7 @@ window.App = window.App || {};
     table: table, uniq: uniq, fillSelect: fillSelect,
     cssVar: cssVar, series: series, naturaColor: naturaColor,
     barDataset: barDataset, euroAxis: euroAxis, catAxis: catAxis,
-    chart: chart, onThemeChange: onThemeChange, init: init
+    chart: chart, onThemeChange: onThemeChange, init: init, countUp: countUp, reveal: reveal
   };
 
   document.addEventListener('DOMContentLoaded', init);

@@ -65,6 +65,22 @@ window.App = window.App || {};
       numeric: ['anno', 'valore'],
       enums: {}
     },
+    spesa_servizi: {
+      file: 'data/spesa_servizi.csv',
+      columns: ['anno', 'voce', 'importo_euro', 'spesa_totale_voce', 'fonte', 'link_fonte', 'note', 'esempio'],
+      fonteField: 'fonte',
+      required: ['anno', 'voce', 'importo_euro'],
+      numeric: ['anno', 'importo_euro', 'spesa_totale_voce'],
+      enums: {}
+    },
+    riferimenti: {
+      file: 'data/riferimenti.csv',
+      columns: ['anno', 'indicatore', 'valore', 'fonte', 'link_fonte', 'note', 'esempio'],
+      fonteField: 'fonte',
+      required: ['anno', 'indicatore', 'valore'],
+      numeric: ['anno', 'valore'],
+      enums: {}
+    },
     normativa: {
       file: 'data/normativa.csv',
       columns: ['tipo', 'autorita', 'estremi', 'data', 'oggetto', 'esito', 'prestazione_interessata',

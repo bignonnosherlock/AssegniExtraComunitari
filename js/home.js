@@ -4,7 +4,7 @@
   var ui = App.ui;
   var $ = function (id) { return document.getElementById(id); };
 
-  var state = { spesa: null, entrate: null, agg: null };
+  var state = { spesa: null, entrate: null, agg: null, srv: null, ref: null, years: {} };
 
   function byNum(a, b) { return a - b; }
 
@@ -288,6 +288,177 @@
     ui.renderSources($('src-entrate'), rs);
   }
 
+
+  /* ==========================================================
+     CONFRONTO SPESA / ENTRATE (solo cittadini extracomunitari)
+     ========================================================== */
+  var VOCI = [
+    { k: 'previdenziale', label: 'Prestazioni previdenziali (INPS)', color: '--series-1' },
+    { k: 'assistenziale', label: 'Prestazioni assistenziali (INPS)', color: '--series-2' },
+    { k: 'Sanità', label: 'Sanità', color: '--series-3' },
+    { k: 'Istruzione (scuola)', label: 'Istruzione (scuola)', color: '--series-4' },
+    { k: 'Accoglienza e prima assistenza', label: 'Accoglienza', color: '--series-5' }
+  ];
+  var ENT = [
+    { k: 'contributi', label: 'Contributi previdenziali', color: '--series-6', match: /^contributi previdenziali \(extra-UE/ },
+    { k: 'irpef', label: 'IRPEF', color: '--series-7', match: /^IRPEF \(extra-UE/ }
+  ];
+
+  function ref(ind, anno) {
+    var r = state.ref.rows.find(function (x) { return x.indicatore === ind && x.anno === anno; });
+    return r ? r : null;
+  }
+
+  function buildYears() {
+    var by = {};
+    function get(y) { return by[y] || (by[y] = { anno: y, spesa: {}, tot: {}, ent: {}, src: [] }); }
+    state.agg.records.forEach(function (r) {
+      if (r.paese !== 'extra-UE' || r.importo_euro == null) return;
+      var o = get(r.anno);
+      o.spesa[r.natura] = (o.spesa[r.natura] || 0) + r.importo_euro;
+      if (r.spesa_totale_prestazione != null) o.tot[r.natura] = (o.tot[r.natura] || 0) + r.spesa_totale_prestazione;
+      else o.tot['_mancante_' + r.natura] = true;
+      o.src = o.src.concat(r.sources);
+    });
+    state.srv.rows.forEach(function (r) {
+      var o = get(r.anno);
+      o.spesa[r.voce] = (o.spesa[r.voce] || 0) + r.importo_euro;
+      if (r.spesa_totale_voce != null) o.tot[r.voce] = (o.tot[r.voce] || 0) + r.spesa_totale_voce;
+      o.src.push(r);
+    });
+    state.entrate.rows.forEach(function (r) {
+      ENT.forEach(function (e) {
+        if (e.match.test(r.voce)) { var o = get(r.anno); o.ent[e.k] = (o.ent[e.k] || 0) + r.importo_euro; o.src.push(r); }
+      });
+    });
+    Object.keys(by).forEach(function (y) {
+      var o = by[y];
+      o.spesaTot = VOCI.reduce(function (s, v) { return s + (o.spesa[v.k] || 0); }, 0);
+      o.entTot = ENT.reduce(function (s, e) { return s + (o.ent[e.k] || 0); }, 0);
+      o.completa = VOCI.every(function (v) { return o.spesa[v.k] != null; }) && ENT.every(function (e) { return o.ent[e.k] != null; });
+      o.mancanti = VOCI.filter(function (v) { return o.spesa[v.k] == null; }).map(function (v) { return v.label; })
+        .concat(ENT.filter(function (e) { return o.ent[e.k] == null; }).map(function (e) { return e.label + ' (entrate)'; }));
+      var px = ref('residenti extra-UE', +y), pt = ref('popolazione residente totale', +y);
+      o.popX = px ? px.valore : null; o.popT = pt ? pt.valore : null;
+    });
+    state.years = by;
+  }
+
+  function mld(v) { return v == null ? 'n.d.' : (v / 1e9).toLocaleString('it-IT', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' mld €'; }
+
+  function renderHero() {
+    var y = Number($('sel-anno-hero').value);
+    var o = state.years[y];
+    if (!o) return;
+    ui.countUp($('kpi-tot'), o.spesaTot, mld);
+    var servizi = (o.spesa['Sanità'] || 0) + (o.spesa['Istruzione (scuola)'] || 0) + (o.spesa['Accoglienza e prima assistenza'] || 0);
+    $('kpi-tot-label').textContent = 'Spesa pubblica stimata per cittadini extracomunitari nel ' + y;
+    $('kpi-tot-sub').textContent = 'di cui previdenziale ' + mld(o.spesa.previdenziale || 0) + ' / assistenziale ' + mld(o.spesa.assistenziale || 0) +
+      ' / sanità, istruzione e accoglienza ' + mld(servizi);
+    ui.countUp($('kpi-day'), o.spesaTot / 365, function (v) { return (v / 1e6).toLocaleString('it-IT', { maximumFractionDigits: 1 }) + ' mln €'; });
+    if (o.popX) {
+      ui.countUp($('kpi-pc'), o.spesaTot / o.popX, function (v) { return ui.euro(v); });
+      $('kpi-pc-sub').textContent = ui.int(o.popX) + ' residenti extracomunitari (Istat, 1° gennaio ' + y + ')';
+    } else { $('kpi-pc').textContent = 'n.d.'; $('kpi-pc-sub').textContent = 'residenti per cittadinanza non disponibili per l’anno'; }
+    ui.countUp($('kpi-ent'), o.entTot || null, mld);
+    $('kpi-ent-sub').textContent = 'di cui contributi ' + mld(o.ent.contributi) + ' / IRPEF ' + mld(o.ent.irpef);
+    var saldo = o.entTot - o.spesaTot;
+    $('kpi-saldo').textContent = (saldo >= 0 ? '+' : '−') + mld(Math.abs(saldo));
+    $('kpi-saldo-sub').textContent = saldo >= 0 ? 'le entrate stimate superano la spesa stimata' : 'la spesa stimata supera le entrate stimate';
+    $('kpi-note').innerHTML = (o.completa ? '' : '<strong>Anno con voci mancanti:</strong> ' + ui.esc(o.mancanti.join(', ')) + '. ') +
+      'Valori in gran parte stimati (' + ui.STIMA_BADGE + '): metodi nelle note dei CSV e in <a href="metodologia.html#stime">Metodologia</a>.';
+    renderPC(y);
+  }
+
+  function renderConf() {
+    var all = Object.keys(state.years).map(Number).filter(function (y) { return state.years[y].spesaTot > 0; }).sort(function (a, b) { return a - b; });
+    var years = all.filter(function (y) { return state.years[y].completa; });
+    var esclusi = all.filter(function (y) { return !state.years[y].completa; });
+    var labels = years.map(String);
+    var ds = VOCI.map(function (v) {
+      return ui.barDataset(v.label, years.map(function (y) { var x = state.years[y].spesa[v.k]; return x == null ? null : x; }), ui.cssVar(v.color), { stack: 'spesa' });
+    }).concat(ENT.map(function (e) {
+      return ui.barDataset(e.label + ' (entrate)', years.map(function (y) { var x = state.years[y].ent[e.k]; return x == null ? null : x; }), ui.cssVar(e.color), { stack: 'entrate' });
+    }));
+    ui.chart('chart-conf', {
+      type: 'bar',
+      data: { labels: labels, datasets: ds },
+      options: {
+        interaction: { mode: 'index', intersect: false },
+        scales: { x: Object.assign(ui.catAxis(), { stacked: true }), y: Object.assign(ui.euroAxis(), { stacked: true }) },
+        plugins: {
+          legend: { position: 'top', align: 'start' },
+          tooltip: {
+            filter: function (i) { return i.raw != null; },
+            callbacks: {
+              label: function (c) { return c.dataset.label + ': ' + mld(c.raw); },
+              footer: function (items) {
+                var o = state.years[years[items[0].dataIndex]];
+                return 'Spesa totale: ' + mld(o.spesaTot) + '\nEntrate totali: ' + mld(o.entTot) + '\nEntrate meno spesa: ' + mld(o.entTot - o.spesaTot);
+              }
+            }
+          }
+        }
+      }
+    });
+    $('note-conf').innerHTML = (esclusi.length ? 'Esclusi dal confronto gli anni con voci mancanti: ' + esclusi.map(function (y) { return y + ' (' + ui.esc(state.years[y].mancanti.join(', ')) + ')'; }).join('; ') + '. ' : '') +
+      'Somma spesa = di cui previdenziale / assistenziale / sanità, istruzione e accoglienza, mostrate separatamente nelle barre.';
+    ui.table($('table-conf'), [
+      { key: 'anno', label: 'Anno' },
+      { label: 'Previdenziale', num: true, text: function (o) { return mld(o.spesa.previdenziale); } },
+      { label: 'Assistenziale', num: true, text: function (o) { return mld(o.spesa.assistenziale); } },
+      { label: 'Sanità', num: true, text: function (o) { return mld(o.spesa['Sanità']); } },
+      { label: 'Istruzione', num: true, text: function (o) { return mld(o.spesa['Istruzione (scuola)']); } },
+      { label: 'Accoglienza', num: true, text: function (o) { return mld(o.spesa['Accoglienza e prima assistenza']); } },
+      { label: 'Spesa totale', num: true, text: function (o) { return mld(o.spesaTot); } },
+      { label: 'Contributi', num: true, text: function (o) { return mld(o.ent.contributi); } },
+      { label: 'IRPEF', num: true, text: function (o) { return mld(o.ent.irpef); } },
+      { label: 'Entrate meno spesa', num: true, text: function (o) { return o.entTot ? mld(o.entTot - o.spesaTot) : 'n.d.'; } }
+    ], years.map(function (y) { return state.years[y]; }));
+    var src = [];
+    years.forEach(function (y) { src = src.concat(state.years[y].src); });
+    ui.renderSources($('src-conf'), src);
+  }
+
+  function renderPC(y) {
+    var o = state.years[y];
+    var box = $('table-pc');
+    if (!o || !o.popX || !o.popT) { ui.empty(box, 'Residenti per cittadinanza (Istat) non disponibili per il ' + y + '. Dati pro capite disponibili dal 2019.'); $('note-pc').textContent = ''; return; }
+    var popR = o.popT - o.popX;
+    var rows = [];
+    function add(label, ex, tot, kind, nota) {
+      var exPc = ex == null ? null : ex / o.popX;
+      var rPc = (tot == null || ex == null) ? null : (tot - ex) / popR;
+      rows.push({ label: label, ex: exPc, rest: rPc, kind: kind, nota: nota || '' });
+    }
+    // prestazioni INPS, per voce
+    state.agg.records.filter(function (r) { return r.anno === y && r.paese === 'extra-UE' && r.importo_euro != null; })
+      .sort(function (a, b) { return b.importo_euro - a.importo_euro; })
+      .forEach(function (r) { add(r.prestazione, r.importo_euro, r.spesa_totale_prestazione, 'spesa', r.natura); });
+    state.srv.rows.filter(function (r) { return r.anno === y; }).forEach(function (r) {
+      var nota = /Accoglienza/.test(r.voce) ? 'spesa interamente riferita a migranti' : 'stimata in proporzione ai residenti';
+      add(r.voce, r.importo_euro, /Accoglienza/.test(r.voce) ? r.importo_euro : r.spesa_totale_voce, 'spesa', nota);
+    });
+    var totEx = 0, totAll = 0, ok = true;
+    rows.forEach(function (r) { totEx += r.ex * o.popX; if (r.rest == null) ok = false; else totAll += r.rest * popR + r.ex * o.popX; });
+    rows.push({ label: 'Totale spesa considerata', ex: totEx / o.popX, rest: ok ? (totAll - totEx) / popR : null, kind: 'tot' });
+    var ct = ref('entrate contributive INPS totali', y), it = ref('gettito IRPEF totale', y);
+    if (o.ent.contributi != null) rows.push({ label: 'Contributi previdenziali versati', ex: o.ent.contributi / o.popX, rest: ct ? (ct.valore - o.ent.contributi) / popR : null, kind: 'entrate' });
+    if (o.ent.irpef != null) rows.push({ label: 'IRPEF versata', ex: o.ent.irpef / o.popX, rest: it ? (it.valore - o.ent.irpef) / popR : null, kind: 'entrate' });
+    ui.table(box, [
+      { label: 'Voce', html: function (r) { return (r.kind === 'tot' ? '<strong>' : '') + ui.esc(r.label) + (r.kind === 'tot' ? '</strong>' : '') + (r.kind === 'entrate' ? ' <span class="badge">entrata</span>' : '') + (r.nota ? ' <span class="badge">' + ui.esc(r.nota) + '</span>' : ''); } },
+      { label: 'Per residente extracomunitario', num: true, text: function (r) { return ui.euro(r.ex); } },
+      { label: 'Per residente del resto della popolazione', num: true, text: function (r) { return ui.euro(r.rest); } },
+      { label: 'Rapporto', num: true, html: function (r) {
+        if (r.ex == null || r.rest == null || r.rest === 0) return 'n.d.';
+        var k = r.ex / r.rest;
+        var cls = Math.abs(k - 1) < 0.01 ? '' : ((r.kind === 'entrate' ? k < 1 : k > 1) ? 'up' : 'down');
+        return '<span class="ratio ' + cls + '">× ' + k.toLocaleString('it-IT', { maximumFractionDigits: 2 }) + '</span>';
+      } }
+    ], rows, { caption: 'Anno ' + y + ' – residenti extracomunitari: ' + ui.int(o.popX) + '; resto della popolazione: ' + ui.int(popR) });
+    $('note-pc').innerHTML = 'Rapporto = euro per residente extracomunitario / euro per residente del resto della popolazione (× 2 = il doppio). In rosso: spesa pro capite più alta o entrata pro capite più bassa per i residenti extracomunitari; in verde il contrario. Sanità e istruzione sono stimate in proporzione ai residenti: il loro rapporto è 1 per costruzione. Pensioni e prestazioni del resto della popolazione includono quelle di cittadini italiani e UE residenti. Valori stimati ' + ui.STIMA_BADGE + '.';
+  }
+
   /* ---------- Avvio ---------- */
   function renderYearDependent() {
     var anno = Number($('sel-anno').value);
@@ -315,9 +486,11 @@
   document.addEventListener('DOMContentLoaded', function () {
     paeseBodyHtml = $('paese-body').innerHTML;
     prestBodyHtml = $('prest-body').innerHTML;
-    Promise.all([App.data.load('spesa_inps'), App.data.load('entrate')]).then(function (res) {
+    Promise.all([App.data.load('spesa_inps'), App.data.load('entrate'), App.data.load('spesa_servizi'), App.data.load('riferimenti')]).then(function (res) {
       state.spesa = res[0];
       state.entrate = res[1];
+      state.srv = res[2];
+      state.ref = res[3];
       state.agg = App.data.aggregateSpesa(state.spesa.rows);
       if (state.agg.duplicates.length) {
         var p = document.createElement('p');
@@ -328,13 +501,22 @@
       var anniE = ui.uniq(state.entrate.rows.map(function (r) { return r.anno; })).sort(byNum).reverse();
       ui.fillSelect($('sel-anno-entrate'), anniE.map(String), 'Tutti gli anni');
 
+      state.agg0 = true;
+      buildYears();
+      var hy = Object.keys(state.years).map(Number).filter(function (y) { return state.years[y].spesaTot > 0; }).sort(function (a, b) { return b - a; });
+      ui.fillSelect($('sel-anno-hero'), hy.map(String), null);
+      var def = hy.find(function (y) { return state.years[y].completa; });
+      if (def) $('sel-anno-hero').value = String(def);
+      renderHero();
+      renderConf();
+      $('sel-anno-hero').addEventListener('change', renderHero);
       renderAll();
       ui.loadStatus($('load-status'), res);
 
       $('sel-anno').addEventListener('change', renderYearDependent);
       $('sel-prest-paese').addEventListener('change', function () { renderPaese(Number($('sel-anno').value)); });
       $('sel-anno-entrate').addEventListener('change', renderEntrate);
-      ui.onThemeChange(renderAll);
+      ui.onThemeChange(function () { renderConf(); renderAll(); });
     });
   });
 })(window.App);

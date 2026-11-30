@@ -5,12 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Accoglienza – Prestazioni sociali a cittadini extracomunitari</title>
   <meta name="description" content="Dati aggregati sul sistema di accoglienza e protezione internazionale: spesa di sistema e presenze.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#009246">
+  <script>try { if (sessionStorage.getItem('introVista')) document.documentElement.classList.add('no-intro'); } catch (e) {}</script>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body data-charts>
+  <div id="intro" aria-hidden="true" title="Clic per entrare"><span></span><span></span><span></span><div class="intro-title">Spesa pubblica italiana<br>e cittadini extracomunitari</div></div>
   <header class="site-header">
+    <div class="tricolore-bar"></div>
     <div class="wrap">
-      <p class="site-title"><a href="index.html">Prestazioni sociali a cittadini extracomunitari – dati di spesa pubblica</a></p>
+      <p class="site-title"><span class="mini-flag" aria-hidden="true"><i></i><i></i><i></i></span><a href="index.html">Spesa pubblica italiana per cittadini extracomunitari</a></p>
       <nav class="site-nav" aria-label="Sezioni del sito">
         <ul>
           <li><a href="index.html">Home</a></li>
@@ -26,9 +33,9 @@
   <main>
     <div class="wrap">
       <h1>Accoglienza e protezione internazionale</h1>
-      <p class="callout">Spesa di sistema, non prestazione individuale. Questi dati non sono sommati alla spesa per prestazioni delle altre pagine.</p>
+      <p class="callout">Spesa di sistema, non prestazione individuale. Nella Home la spesa per l’accoglienza è conteggiata nella spesa complessiva come voce separata (dati MEF-RGS fino al 2018; dal 2019 stima da presenze e costi medi giornalieri, file <code>data/spesa_servizi.csv</code>).</p>
 
-      <section class="section" aria-labelledby="h-acc">
+      <section class="section reveal" aria-labelledby="h-acc">
         <h2 id="h-acc">Serie per voce</h2>
         <div class="filters" role="group" aria-label="Filtri">
           <label>Voce (unità di misura) <select id="f-voce"></select></label>

@@ -1,17 +1,20 @@
 # Prestazioni sociali a cittadini extracomunitari – dati di spesa pubblica
 
-Sito statico (HTML/CSS/JS, nessun backend). Mostra la spesa pubblica italiana per le principali prestazioni sociali erogate a cittadini extracomunitari e a titolari di protezione internazionale. I dati vengono letti lato client dai file CSV nella cartella `data/`.
+Sito statico (HTML/CSS/JS, nessun backend). Mostra la spesa pubblica italiana per i cittadini extracomunitari (prestazioni INPS, pensioni, sanità, istruzione, accoglienza), il confronto con contributi e IRPEF versati e i valori pro capite rispetto al resto della popolazione. I dati vengono letti lato client dai file CSV nella cartella `data/`.
 
 Librerie esterne, caricate da CDN con versione fissata:
 
 - [Chart.js 4.4.1](https://www.chartjs.org/) per i grafici;
-- [PapaParse 5.4.1](https://www.papaparse.com/) per la lettura dei CSV.
+- [PapaParse 5.4.1](https://www.papaparse.com/) per la lettura dei CSV;
+- font Titillium Web da Google Fonts.
+
+Grafica: tema tricolore (verde, bianco, rosso; azzurro per le entrate). Alla prima visita di ogni sessione compare la bandiera a schermo intero, che si dissolve in circa 2 secondi (clic per saltarla; ridotta se il sistema chiede meno animazioni). Le tabelle non richiedono scorrimento orizzontale: i testi lunghi si aprono con “mostra tutto” e, sotto i 900 px di larghezza, ogni riga diventa una scheda.
 
 ## 1. Struttura delle cartelle
 
 ```
 .
-├── index.html            Home: spesa per anno, per prestazione, indicatori, paesi, entrate
+├── index.html            Home: numeri principali, spesa vs entrate, pro capite, prestazioni, paesi, stime entrate
 ├── prestazioni.html      Schede filtrabili per prestazione
 ├── sentenze.html         Tabella filtrabile delle sentenze + pronunce di riferimento
 ├── accoglienza.html      Accoglienza / protezione internazionale (spesa di sistema)
@@ -31,6 +34,8 @@ Librerie esterne, caricate da CDN con versione fissata:
 │   ├── sentenze.csv
 │   ├── entrate.csv
 │   ├── accoglienza.csv
+│   ├── spesa_servizi.csv  Sanità, istruzione, accoglienza (stime per extracomunitari)
+│   ├── riferimenti.csv    Popolazione e totali nazionali per il pro capite
 │   └── normativa.csv
 └── README.md
 ```
@@ -144,6 +149,34 @@ Se esistono più stime per la stessa voce e lo stesso anno, inserire una riga pe
 | esempio | `true` / `false` |
 
 La pagina Accoglienza mostra una voce alla volta (voce + unità di misura), con i sistemi affiancati.
+
+### data/spesa_servizi.csv
+
+| Colonna | Contenuto |
+|---|---|
+| anno | anno |
+| voce | `Sanità`, `Istruzione (scuola)`, `Accoglienza e prima assistenza` (nomi usati dalla Home) |
+| importo_euro | spesa attribuita ai cittadini extracomunitari, in euro |
+| spesa_totale_voce | spesa totale nazionale della voce (vuoto per l’accoglienza) |
+| fonte, link_fonte, note | come negli altri file; il metodo di stima va nelle note |
+| esempio | `true` / `false` |
+
+### data/riferimenti.csv
+
+| Colonna | Contenuto |
+|---|---|
+| anno | anno |
+| indicatore | `popolazione residente totale`, `residenti extra-UE`, `extra-UE con permesso di soggiorno`, `entrate contributive INPS totali`, `gettito IRPEF totale` |
+| valore | numero (persone o euro) |
+| fonte, link_fonte, note, esempio | come negli altri file |
+
+La Home usa `residenti extra-UE` e `popolazione residente totale` per il pro capite, e i totali nazionali per calcolare la parte del resto della popolazione.
+
+### Confronto spesa / entrate nella Home
+
+- **Spesa:** righe `extra-UE` di `spesa_inps.csv` più `spesa_servizi.csv`.
+- **Entrate:** le righe di `entrate.csv` la cui voce inizia con `contributi previdenziali (extra-UE` o `IRPEF (extra-UE`.
+- Il grafico mostra solo gli anni in cui tutte le voci sono presenti; gli anni esclusi sono indicati sotto il grafico.
 
 ### data/normativa.csv
 
