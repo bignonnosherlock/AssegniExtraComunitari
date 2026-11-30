@@ -49,11 +49,17 @@ window.App = window.App || {};
   }
 
   // Link alla fonte di una riga (testo da "fonte", URL da "link_fonte").
+  // Riga marcata come stima: "Stima elaborata" nel campo fonte o note.
+  function isStima(row) {
+    return /stima elaborata/i.test(String(row.fonte || '') + ' ' + String(row.note || ''));
+  }
+  var STIMA_BADGE = '<span class="badge badge-stima" title="Valore stimato: metodo indicato nella colonna note">stima</span>';
+
   function sourceHtml(row, labelField) {
     var label = row[labelField || 'fonte'] || row.ente_fonte || 'Fonte';
     var url = safeUrl(row.link_fonte);
-    if (url) return '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(label) + '</a>';
-    return esc(label);
+    var out = url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(label) + '</a>' : esc(label);
+    return out + (isStima(row) ? ' ' + STIMA_BADGE : '');
   }
 
   // Elenco delle fonti (uniche) usate in un grafico o in una sezione.
@@ -255,7 +261,7 @@ window.App = window.App || {};
   App.ui = {
     euro: euro, int: int, pct: pct, compactEuro: compactEuro,
     mediaAnnua: mediaAnnua, quota: quota,
-    esc: esc, safeUrl: safeUrl, sourceHtml: sourceHtml, renderSources: renderSources,
+    esc: esc, safeUrl: safeUrl, isStima: isStima, STIMA_BADGE: STIMA_BADGE, sourceHtml: sourceHtml, renderSources: renderSources,
     empty: empty, emptyMsg: emptyMsg, loadStatus: loadStatus,
     table: table, uniq: uniq, fillSelect: fillSelect,
     cssVar: cssVar, series: series, naturaColor: naturaColor,

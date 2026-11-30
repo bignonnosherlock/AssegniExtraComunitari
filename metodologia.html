@@ -54,6 +54,27 @@
         </ul>
       </section>
 
+      <section class="section prose" id="stime" aria-labelledby="h-stime">
+        <h2 id="h-stime">Stime elaborate</h2>
+        <p>Le righe con “Stima elaborata” nel campo fonte o note sono indicate con l’etichetta <span class="badge badge-stima">stima</span>. Il metodo è riportato riga per riga nella colonna note. Metodi usati:</p>
+        <ul>
+          <li><strong>NASpI, Cassa integrazione, ANF, pensioni assistenziali</strong>: quota dei beneficiari extra-UE (Ministero del Lavoro su dati INPS) moltiplicata per la spesa totale della prestazione (INPS, Rapporti annuali). Ipotesi: importo medio uguale per tutti i beneficiari.</li>
+          <li><strong>Reddito di cittadinanza e Assegno di inclusione</strong>: quota extra-UE dell’importo erogato nel mese di riferimento (INPS, Osservatori) applicata all’importo totale erogato nell’anno.</li>
+          <li><strong>Assegno unico</strong>: INPS non pubblica dati per cittadinanza. Quota stimata come rapporto tra minori non comunitari con permesso di soggiorno (Istat) e figli per cui è pagato l’assegno (INPS), applicata alla spesa totale.</li>
+          <li><strong>Anni mancanti</strong> (in particolare 2021): valore medio tra l’anno precedente e il successivo, oppure quota dell’anno precedente, come indicato nella nota.</li>
+        </ul>
+      </section>
+
+      <section class="section prose" aria-labelledby="h-perim">
+        <h2 id="h-perim">Perimetro dei dati</h2>
+        <ul>
+          <li>Prestazioni (<code>spesa_inps.csv</code>): cittadini extracomunitari secondo le definizioni delle fonti (Ministero del Lavoro su dati INPS; per RdC e ADI, nuclei con richiedente extracomunitario con permesso di soggiorno UE).</li>
+          <li>Entrate (<code>entrate.csv</code>): le stime di Fondazione Leone Moressa e IDOS riguardano contribuenti nati all’estero o immigrati, inclusi i cittadini UE; il dato INPS 2016 riguarda i lavoratori con cittadinanza straniera. Le stime di autori diversi usano metodi diversi e non sono sommabili.</li>
+          <li>Accoglienza (<code>accoglienza.csv</code>): presenze nel sistema di accoglienza e spesa di sistema; la spesa MEF-RGS è disponibile come serie ufficiale fino al 2017 (consuntivo) e 2018 (previsione).</li>
+          <li>Sentenze (<code>sentenze.csv</code>): l’esito è riferito alla posizione della persona straniera ricorrente (accolto = domanda accolta o norma restrittiva ritenuta illegittima o non applicabile; respinto = norma ritenuta legittima o domanda respinta; parziale = accoglimento parziale). Le pronunce di rinvio (alla Corte costituzionale o alla Corte di giustizia) non sono incluse come righe autonome e sono richiamate nelle note.</li>
+        </ul>
+      </section>
+
       <section class="section prose" aria-labelledby="h-pub">
         <h2 id="h-pub">Criteri di pubblicazione delle righe</h2>
         <p>Non sono pubblicate le righe con <code>esempio=true</code>, con fonte vuota o uguale a “DA COMPILARE”, o con valori non ammessi. Le righe escluse sono elencate nella console del browser.</p>
@@ -69,6 +90,9 @@
           <li>I totali annui comprendono solo le prestazioni presenti nei CSV per ciascun anno.</li>
           <li>Le righe per singolo paese possono non coprire tutti i paesi.</li>
           <li>Le stime sulle entrate derivano da metodologie diverse e non sono sommabili tra loro.</li>
+          <li>Le pronunce di merito raccolte provengono in prevalenza dalla banca dati dell’ASGI, che pubblica soprattutto decisioni favorevoli ai ricorrenti; le decisioni di merito sfavorevoli sono quindi sottorappresentate e i conteggi per esito non sono un campione della giurisprudenza.</li>
+          <li>Non sono disponibili dati pubblici sugli ANF pagati per familiari residenti all’estero.</li>
+          <li>Le basi di spesa INPS cambiano tra le edizioni dei Rapporti annuali (ad esempio, fino al 2018 spesa NASpI per prestazioni; dal 2019 voce “Trattamenti di disoccupazione”); la voce usata è indicata nella nota di ogni riga.</li>
         </ul>
       </section>
 

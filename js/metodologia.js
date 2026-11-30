@@ -54,7 +54,7 @@
     var seen = {};
     var items = [];
     results.forEach(function (res) {
-      if (res.name === 'normativa') return;
+      if (res.name === 'normativa' || res.name === 'sentenze') return;
       res.rows.forEach(function (r) {
         var label = r.fonte || r.link_fonte;
         var k = label + '|' + (r.link_fonte || '');

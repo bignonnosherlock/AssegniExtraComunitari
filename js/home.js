@@ -116,7 +116,8 @@
               label: function (c) { return c.dataset.label + ': ' + ui.euro(c.raw); },
               footer: function (items) {
                 var r = recs[items[0].dataIndex];
-                return 'Fonte: ' + r.sources.map(function (s) { return s.fonte; }).join('; ');
+                return 'Fonte: ' + r.sources.map(function (s) { return s.fonte; }).join('; ') +
+                  (r.sources.some(ui.isStima) ? '\n(valore stimato: vedi note)' : '');
               }
             }
           }
@@ -152,6 +153,7 @@
         '<h3>' + ui.esc(r.prestazione) + '</h3>' +
         '<span class="badge"><span class="swatch" style="background:' + ui.naturaColor(r.natura) + '"></span>' + ui.esc(r.natura) + '</span> ' +
         '<span class="badge">' + ui.esc(r.anno) + '</span>' +
+        (r.sources.some(ui.isStima) ? ' ' + ui.STIMA_BADGE : '') +
         '<dl>' +
         '<dt>Beneficiari extracomunitari</dt><dd>' + ui.int(r.n_beneficiari) + '</dd>' +
         '<dt>Importo annuo</dt><dd>' + ui.euro(r.importo_euro) + '</dd>' +
@@ -200,7 +202,10 @@
                 var r = recs[c.dataIndex];
                 return [ui.euro(r.importo_euro), 'Beneficiari: ' + ui.int(r.n_beneficiari)];
               },
-              footer: function (items) { return 'Fonte: ' + recs[items[0].dataIndex].sources.map(function (s) { return s.fonte; }).join('; '); }
+              footer: function (items) {
+                var rr = recs[items[0].dataIndex];
+                return 'Fonte: ' + rr.sources.map(function (s) { return s.fonte; }).join('; ') + (rr.sources.some(ui.isStima) ? '\n(valore stimato: vedi note)' : '');
+              }
             }
           }
         }

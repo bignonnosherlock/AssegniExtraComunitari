@@ -186,6 +186,11 @@ main { padding: 24px 0 48px; }
   color: var(--text-2);
   white-space: nowrap;
 }
+.badge-stima {
+  border-style: dashed;
+  color: var(--text);
+  font-weight: 600;
+}
 .swatch {
   display: inline-block;
   width: 10px;

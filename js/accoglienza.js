@@ -84,6 +84,8 @@
       state.res = res;
       var rows = res.rows;
       ui.fillSelect($('f-voce'), ui.uniq(rows.map(key)).sort(), null);
+      var pref = Array.prototype.find.call($('f-voce').options, function (o) { return /^presenze in accoglienza/.test(o.value); });
+      if (pref) $('f-voce').value = pref.value;
       ui.fillSelect($('f-sistema'), ui.uniq(rows.map(function (r) { return r.sistema; })).sort(), 'Tutti');
       if (!rows.length) { $('f-voce').disabled = true; $('f-sistema').disabled = true; }
       ui.loadStatus($('load-status'), [res]);

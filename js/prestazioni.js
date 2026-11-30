@@ -113,7 +113,8 @@
                   var r = recs[items[0].dataIndex];
                   var srcs = r.sources.slice();
                   if (r.fam_estero && srcs.indexOf(r.fam_estero) === -1) srcs.push(r.fam_estero);
-                  return 'Fonte: ' + srcs.map(function (s) { return s.fonte; }).join('; ');
+                  return 'Fonte: ' + srcs.map(function (s) { return s.fonte; }).join('; ') +
+                    (srcs.some(ui.isStima) ? '\n(valore stimato: vedi note)' : '');
                 }
               }
             }

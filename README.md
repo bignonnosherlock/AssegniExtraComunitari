@@ -57,6 +57,14 @@ Ogni esclusione viene riportata nella console del browser (F12 → Console) con 
 
 Per pubblicare una riga: compilare la fonte e impostare `esempio` a `false`.
 
+### Stime
+
+Una riga contiene una stima quando i campi `fonte` o `note` contengono le parole **“Stima elaborata”**. Il sito mostra in quel caso l’etichetta “stima” accanto alla fonte, nei tooltip e nelle schede. Il metodo di calcolo va sempre scritto nella colonna `note`. I CSV attuali usano questi metodi:
+
+- quota dei beneficiari extra-UE (Ministero del Lavoro su dati INPS) moltiplicata per la spesa totale della prestazione (INPS, Rapporti annuali);
+- quota extra-UE dell’importo mensile erogato (INPS, Osservatori RdC e ADI) applicata al totale annuo;
+- per l’Assegno unico: minori non comunitari (Istat) divisi per i figli per cui l’assegno è pagato (INPS), applicato alla spesa totale.
+
 ### data/spesa_inps.csv
 
 | Colonna | Contenuto |
