@@ -17,9 +17,10 @@
     $('kpi-tot-sub').textContent = 'di cui previdenziale ' + mld(o.spesa.previdenziale || 0) + ' / assistenziale ' + mld(o.spesa.assistenziale || 0) +
       ' / servizi pubblici (sanità, istruzione, accoglienza) ' + mld(servizi);
     ui.countUp($('kpi-day'), o.spesaTot / 365, function (v) { return (v / 1e6).toLocaleString('it-IT', { maximumFractionDigits: 1 }) + ' mln €'; });
-    if (o.popIta) {
-      ui.countUp($('kpi-ita'), o.spesaTot / o.popIta, function (v) { return ui.euro(v); });
-      $('kpi-ita-sub').textContent = 'spesa stimata ÷ ' + ui.int(o.popIta) + ' residenti con cittadinanza italiana. Valore lordo: prima di imposte e contributi versati dagli stessi immigrati.';
+    var den = o.itaNasc || o.popIta;
+    if (den) {
+      ui.countUp($('kpi-ita'), o.spesaTot / den, function (v) { return ui.euro(v); });
+      $('kpi-ita-sub').textContent = 'Spesa lorda, prima delle imposte e dei contributi versati dagli stessi immigrati: spesa stimata ÷ ' + ui.int(den) + (o.itaNasc ? ' italiani dalla nascita' : ' residenti con cittadinanza italiana') + '.';
     } else { $('kpi-ita').textContent = 'n.d.'; $('kpi-ita-sub').textContent = 'popolazione non disponibile per l’anno'; }
     if (o.popX) {
       ui.countUp($('kpi-pc'), o.spesaTot / o.popX, function (v) { return ui.euro(v); });
@@ -89,14 +90,14 @@
   function renderTop(y) {
     var pc = App.model.perCapita(M, y, 'tutti');
     var box = $('pc-top');
-    if (!pc) { ui.empty(box, 'Pro capite disponibile dal 2019.'); return; }
+    if (!pc || pc.motivo) { ui.empty(box, 'Confronto con gli italiani dalla nascita disponibile dal 2022 (dati Istat sui naturalizzati).'); return; }
     var top = pc.rows.filter(function (r) { return r.ratio != null && r.ratio > 1.01; })
       .sort(function (a, b) { return b.ratio - a.ratio; }).slice(0, 3);
     if (!top.length) { ui.empty(box, 'Nessuna voce con spesa pro capite più alta per i residenti extracomunitari nel ' + y + '.'); return; }
     box.innerHTML = top.map(function (r) {
       return '<a class="card-link" href="procapite.html"><span class="sub">' + ui.esc(r.label) + ' – ' + y + '</span>' +
         '<span class="big">' + Math.round(r.ratio * 100).toLocaleString('it-IT') + ' €</span>' +
-        '<span class="sub">spesi per un residente extracomunitario ogni 100 € spesi per un altro residente (' + ui.euro(r.ex) + ' contro ' + ui.euro(r.rest) + ' a testa)</span>' +
+        '<span class="sub">spesi per un extracomunitario ogni 100 € spesi per un italiano dalla nascita (' + ui.euro(r.ex) + ' contro ' + ui.euro(r.rest) + ' a testa)</span>' +
         '<span class="go">Tutti i confronti pro capite →</span></a>';
     }).join('');
   }

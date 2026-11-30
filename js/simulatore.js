@@ -86,22 +86,27 @@
     var q = quote();
     var ultimo = Math.max.apply(null, Object.keys(M.years).map(Number).filter(function (y) { return q[y].irpef != null; }));
     var righe = [], totI = 0, totC = 0;
-    for (var y = ultimo - anni + 1; y <= ultimo; y++) {
-      var qi = q[y] && q[y].irpef != null ? { anno: y, q: q[y].irpef } : nearest(q, y, 'irpef');
-      var qc = q[y] && q[y].contrib != null ? { anno: y, q: q[y].contrib } : nearest(q, y, 'contrib');
-      var vi = c.irpef * qi.q, vc = (c.contribLav + c.contribDat) * qc.q;
-      totI += vi; totC += vc;
+    var primo = ultimo - anni + 1, esclusi = [];
+    for (var y = primo; y <= ultimo; y++) {
+      var qi = q[y] && q[y].irpef != null ? q[y].irpef : null;
+      var qc = q[y] && q[y].contrib != null ? q[y].contrib : null;
+      if (qi == null && qc == null) { esclusi.push(y); continue; }
+      var vi = qi == null ? null : c.irpef * qi, vc = qc == null ? null : (c.contribLav + c.contribDat) * qc;
+      totI += vi || 0; totC += vc || 0;
       righe.push({ anno: y, eta: eta - (ultimo - y), qi: qi, qc: qc, vi: vi, vc: vc });
     }
-    var annoCorr = righe[righe.length - 1];
+    if (!righe.length) { ui.empty(out, 'Nessun anno con dati disponibili nel periodo indicato.'); return; }
+    var annoCorr = righe[righe.length - 1]; annoCorr.vi = annoCorr.vi || 0; annoCorr.vc = annoCorr.vc || 0;
     out.innerHTML =
       '<div class="kpis">' +
-      '<div class="kpi big"><span class="kpi-label">In ' + anni + ' anni di lavoro (' + righe[0].anno + '–' + ultimo + '), delle tue imposte e dei tuoi contributi sono andati a spesa per cittadini extracomunitari</span><span class="kpi-value">' + ui.euro(totI + totC) + '</span><span class="kpi-sub">di cui da IRPEF ' + ui.euro(totI) + ' / da contributi ' + ui.euro(totC) + '</span></div>' +
+      '<div class="kpi big"><span class="kpi-label">Dal ' + righe[0].anno + ' al ' + ultimo + ', delle tue imposte e dei tuoi contributi sono andati a spesa per cittadini extracomunitari</span><span class="kpi-value">' + ui.euro(totI + totC) + '</span><span class="kpi-sub">da IRPEF ' + ui.euro(totI) + ' + da contributi ' + ui.euro(totC) + '</span></div>' +
       '<div class="kpi"><span class="kpi-label">Nell’ultimo anno (' + ultimo + ')</span><span class="kpi-value">' + ui.euro(annoCorr.vi + annoCorr.vc) + '</span><span class="kpi-sub">' + ui.euro((annoCorr.vi + annoCorr.vc) / 12) + ' al mese</span></div>' +
       '<div class="kpi"><span class="kpi-label">Il tuo reddito stimato</span><span class="kpi-value">' + ui.euro(c.lordo) + '</span><span class="kpi-sub">lordo annuo; netto stimato ' + ui.euro(c.netto) + ' (' + ui.euro(c.netto / mens) + ' × ' + mens + ' mensilità)</span></div>' +
       '</div>' +
-      '<div class="chart-box" style="margin-top:16px"><canvas id="chart-sim" role="img" aria-label="Grafico per anno"></canvas></div>';
-    ui.chart('chart-sim', {
+      '<p class="callout" style="margin-top:12px">Le imposte non sono destinate a voci specifiche: è una ripartizione proporzionale.' +
+      (esclusi.length ? ' Anni non calcolati (' + esclusi[0] + (esclusi.length > 1 ? '–' + esclusi[esclusi.length - 1] : '') + '): mancano i dati di spesa per cittadini extracomunitari; usare quelli di anni recenti sopravvaluterebbe il risultato.' : '') +
+      ' IRPEF calcolata dal 2019 (primo anno con tutte le voci di spesa), contributi dal 2016.</p>';
+    if (false) ui.chart('chart-sim', {
       type: 'bar',
       data: { labels: righe.map(function (r) { return r.anno + ' (' + r.eta + ' anni)'; }), datasets: [
         ui.barDataset('Da IRPEF', righe.map(function (r) { return r.vi; }), ui.cssVar('--rosso'), { stack: 's' }),
@@ -113,10 +118,10 @@
     ui.table($('sim-table'), [
       { key: 'anno', label: 'Anno' },
       { label: 'Età', num: true, text: function (r) { return r.eta; } },
-      { label: 'Quota IRPEF', num: true, text: function (r) { return ui.pct(r.qi.q) + (r.qi.anno !== r.anno ? ' (quota ' + r.qi.anno + ')' : ''); } },
-      { label: 'Da IRPEF', num: true, text: function (r) { return ui.euro(r.vi); } },
-      { label: 'Quota contributi', num: true, text: function (r) { return ui.pct(r.qc.q) + (r.qc.anno !== r.anno ? ' (quota ' + r.qc.anno + ')' : ''); } },
-      { label: 'Da contributi', num: true, text: function (r) { return ui.euro(r.vc); } }
+      { label: 'Quota IRPEF', num: true, text: function (r) { return r.qi == null ? 'non disponibile' : ui.pct(r.qi); } },
+      { label: 'Da IRPEF', num: true, text: function (r) { return r.vi == null ? 'non calcolato' : ui.euro(r.vi); } },
+      { label: 'Quota contributi', num: true, text: function (r) { return r.qc == null ? 'non disponibile' : ui.pct(r.qc); } },
+      { label: 'Da contributi', num: true, text: function (r) { return r.vc == null ? 'non calcolato' : ui.euro(r.vc); } }
     ], righe.slice().reverse(), { caption: 'IRPEF annua stimata ' + ui.euro(c.irpef) + '; contributi annui ' + ui.euro(c.contribLav + c.contribDat) + ' (lavoratore ' + ui.euro(c.contribLav) + ', datore di lavoro ' + ui.euro(c.contribDat) + ')' });
   }
 

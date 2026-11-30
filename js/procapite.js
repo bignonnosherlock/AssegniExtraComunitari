@@ -18,15 +18,15 @@
     // tipo: 'spesa' | 'entrata'
     var cls = '', frase;
     if (r.ratio == null) {
-      frase = r.rest === 0 || r.rest == null ? 'Spesa riferita solo a migranti: nessun confronto possibile con il resto della popolazione.' : 'Confronto non disponibile.';
+      frase = r.rest === 0 ? 'Spesa riferita solo a migranti: per un italiano dalla nascita la spesa è zero.' : 'Confronto non disponibile.';
     } else if (Math.abs(r.ratio - 1) < 0.01) {
       frase = '<strong>Uguale</strong> per costruzione: stimata in proporzione ai residenti.';
     } else if (tipo === 'entrata') {
       cls = r.ratio < 1 ? 'piu' : 'meno';
-      frase = 'Ogni 100 € versati da un altro residente, un residente extracomunitario ne versa <strong>' + cento(r.ratio) + ' €</strong>.';
+      frase = 'Ogni 100 € versati da un italiano dalla nascita, un extracomunitario ne versa <strong>' + cento(r.ratio) + ' €</strong>.';
     } else {
       cls = r.ratio > 1 ? 'piu' : 'meno';
-      frase = 'Ogni 100 € spesi per un altro residente, per un residente extracomunitario se ne spendono <strong>' + cento(r.ratio) + ' €</strong>.';
+      frase = 'Ogni 100 € spesi per un italiano dalla nascita, per un extracomunitario se ne spendono <strong>' + cento(r.ratio) + ' €</strong>.';
     }
     var max = Math.max(r.ex || 0, r.rest || 0) || 1;
     function bar(lbl, v, c) {
@@ -36,7 +36,7 @@
     return '<article class="pc-card ' + cls + '">' +
       '<h3>' + ui.esc(r.label) + '</h3><span class="pc-tag">' + (tipo === 'entrata' ? 'entrata' : (r.natura || 'servizio pubblico')) + (stima ? ' · ' + ui.STIMA_BADGE : '') + '</span>' +
       '<p class="pc-sentence">' + frase + '</p>' +
-      bar('Extracomunitario', r.ex, 'x') + bar('Altro residente', r.rest, 'r') +
+      bar('Extracomunitario', r.ex, 'x') + bar('Italiano dalla nascita', r.rest, 'r') +
       (r.nota ? '<p class="pc-note">' + ui.esc(r.nota) + '</p>' : '') +
       '</article>';
   }
@@ -45,21 +45,21 @@
     var y = Number($('sel-anno').value);
     var pc = App.model.perCapita(M, y, vista);
     var box = $('pc-spesa');
-    if (!pc) { ui.empty(box, 'Dati di popolazione non disponibili per questa vista e questo anno.'); $('pc-entrate').innerHTML = ''; $('pc-head').textContent = ''; return; }
+    if (!pc || pc.motivo) { ui.empty(box, pc && pc.motivo ? pc.motivo : 'Dati di popolazione non disponibili per questa vista e questo anno.'); $('pc-entrate').innerHTML = ''; $('pc-totale').innerHTML = ''; $('pc-head').textContent = ''; return; }
     var ordinate = pc.rows.slice().sort(function (a, b) { return (b.ratio == null ? -1 : b.ratio) - (a.ratio == null ? -1 : a.ratio); });
     box.innerHTML = ordinate.map(function (r) { return card(r, 'spesa'); }).join('');
     var tot = { label: 'Totale spesa considerata', ex: pc.totale.ex, rest: pc.totale.rest, ratio: pc.totale.ratio, natura: 'somma delle voci sopra', src: [] };
     $('pc-totale').innerHTML = card(tot, 'spesa');
     $('pc-entrate').innerHTML = pc.entrate.map(function (r) { return card(r, 'entrata'); }).join('') || '<div class="empty">Entrate non disponibili per l’anno.</div>';
-    var den = vista === 'lavoro' ? 'residenti di 15-64 anni' : 'residenti';
-    $('pc-head').innerHTML = 'Anno ' + y + ' · ' + VISTE[vista] + ' · ' + ui.int(pc.px) + ' ' + den + ' extracomunitari, ' + ui.int(pc.pr) + ' altri ' + den + '.';
+    var eta = vista === 'lavoro' ? ' di 15-64 anni' : '';
+    $('pc-head').innerHTML = 'Anno ' + y + ' · ' + VISTE[vista] + ' · ' + ui.int(pc.px) + ' extracomunitari' + eta + ' · ' + ui.int(pc.pr) + ' italiani dalla nascita' + eta + ' (con i cittadini UE, non separabili) · ' + ui.int(pc.nx) + ' naturalizzati di origine extra-UE esclusi dal confronto.';
     renderNat(y);
   }
 
   function renderNat(y) {
     var o = M.years[y], box = $('nat-body');
     var pc = App.model.perCapita(M, y, 'tutti');
-    if (!o || !o.natX || !pc) { ui.empty(box, 'Stima disponibile dal 2022 (dati del censimento permanente Istat).'); return; }
+    if (!o || !o.natX || !pc || pc.motivo) { ui.empty(box, 'Stima disponibile dal 2022 (dati del censimento permanente Istat).'); return; }
     var spesa = o.natX * pc.totale.ex;
     var entPc = pc.entrate.reduce(function (s, e) { return s + (e.ex || 0); }, 0);
     var entr = o.natX * entPc;
@@ -76,7 +76,7 @@
   document.addEventListener('DOMContentLoaded', function () {
     App.model.load().then(function (m) {
       M = m;
-      var anni = Object.keys(m.years).map(Number).filter(function (y) { return m.years[y].popX && m.years[y].spesaTot > 0; }).sort(function (a, b) { return b - a; });
+      var anni = Object.keys(m.years).map(Number).filter(function (y) { return m.years[y].popX && m.years[y].natX && m.years[y].spesaTot > 0; }).sort(function (a, b) { return b - a; });
       ui.fillSelect($('sel-anno'), anni.map(String), null);
       var def = anni.find(function (y) { return m.years[y].completa; });
       if (def) $('sel-anno').value = String(def);

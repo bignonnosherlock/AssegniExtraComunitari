@@ -37,6 +37,14 @@
     <div class="wrap">
       <h1>Pro capite: quanto si spende per ogni residente</h1>
       <p class="page-intro">Confrontare i totali non basta: gli extracomunitari residenti sono circa 4 milioni su 59. Qui ogni voce è divisa per il numero di persone, così da confrontare quanto si spende per un residente extracomunitario e per un altro residente.</p>
+      <section class="callout verde" aria-label="Chi è chi" style="display:block">
+        <strong>Chi è chi in questa pagina</strong>
+        <ul style="margin:6px 0 0;padding-left:18px">
+          <li><strong>Extracomunitario</strong>: residente con cittadinanza di un paese non UE (Istat). È il gruppo per cui esistono i dati di spesa.</li>
+          <li><strong>Naturalizzato di origine extra-UE</strong> (italiano per acquisizione): cittadino italiano che prima aveva una cittadinanza extra-UE. Le statistiche INPS lo contano come italiano; nel confronto è escluso da entrambi i lati e la sua parte di spesa è stimata per ipotesi (stessa spesa pro capite degli extracomunitari).</li>
+          <li><strong>Italiano dalla nascita</strong>: cittadino italiano che non ha acquisito la cittadinanza (censimento Istat). I cittadini UE residenti (circa 2,3%) non sono separabili nei dati di spesa: restano con la spesa media, il che non modifica il valore pro capite.</li>
+        </ul>
+      </section>
       <section class="section reveal" aria-label="Opzioni">
         <div class="filters">
           <label>Anno <select id="sel-anno"></select></label>
@@ -47,7 +55,7 @@
           <button type="button" data-v="lavoro" aria-pressed="false">Solo 15-64 anni (voci legate al lavoro)</button>
         </div>
         <p class="chart-note" id="pc-head"></p>
-        <p class="chart-note">“Senza pensioni da lavoro”: esclude le pensioni pagate con i contributi versati. “Solo 15-64 anni”: confronta persone in età da lavoro, per NASpI, Cassa integrazione e ANF. Rosso = spesa pro capite più alta (o entrata più bassa) per i residenti extracomunitari.</p>
+        <p class="chart-note">“Senza pensioni da lavoro”: esclude le pensioni pagate con i contributi versati. “Solo 15-64 anni”: confronta persone in età da lavoro, per NASpI, Cassa integrazione e ANF. Rosso = spesa pro capite più alta (o entrata più bassa) per gli extracomunitari rispetto agli italiani dalla nascita.</p>
       </section>
       <section class="section rosso reveal" aria-labelledby="h-pcs">
         <h2 id="h-pcs">Spesa per voce</h2>
