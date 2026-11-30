@@ -17,6 +17,7 @@ Grafica: tema tricolore (verde, bianco, rosso; azzurro per le entrate). Alla pri
 ├── index.html            Home: quattro numeri principali, spesa vs entrate, tre voci pro capite, link alle due sezioni
 ├── economia.html         Pagina generale Economia: numeri principali, spesa per voce, accesso alle sottopagine
 ├── procapite.html        Confronti pro capite (3 viste) e stima per ipotesi sui naturalizzati
+├── beneficiari.html      Beneficiari ogni 100.000 residenti: per prestazione, reddito di cittadinanza/ADI, per nazionalità
 ├── prestazioni.html      Panoramica annuale e schede filtrabili per prestazione INPS
 ├── servizi.html          Servizi pubblici: sanità, istruzione, accoglienza (presenze, sbarchi, spesa)
 ├── entrate.html          Contributi e IRPEF stimati; altre stime pubblicate
@@ -44,6 +45,7 @@ Grafica: tema tricolore (verde, bianco, rosso; azzurro per le entrate). Alla pri
 │   ├── sentenze.js
 │   ├── sicurezza.js      Pagine Sicurezza e giustizia
 │   ├── economia.js       Pagina generale Economia
+│   ├── beneficiari.js    Pagina Beneficiari ogni 100.000
 │   ├── accoglienza.js
 │   └── metodologia.js
 ├── data/
@@ -54,6 +56,7 @@ Grafica: tema tricolore (verde, bianco, rosso; azzurro per le entrate). Alla pri
 │   ├── spesa_servizi.csv  Sanità, istruzione, accoglienza (stime per extracomunitari)
 │   ├── riferimenti.csv    Popolazione e totali nazionali per il pro capite
 │   ├── sicurezza.csv      Persone segnalate, detenuti, vittime per cittadinanza
+│   ├── beneficiari.csv    Beneficiari ogni 100.000 residenti (stesso schema di sicurezza.csv)
 │   └── normativa.csv
 └── README.md
 ```
@@ -219,6 +222,10 @@ La Home usa `residenti extra-UE` e `popolazione residente totale` per il pro cap
 | nota_metodologica | definizioni, denominatore, limiti, motivo di un `ND` |
 
 Regole: le persone segnalate non sono reati commessi né condanne; i tassi sono grezzi e non standardizzati per età e sesso; le nazionalità per i detenuti seguono una regola fissa (almeno 300 detenuti oppure tra le prime 10 cittadinanze per residenti). Valori compilati dalle tabelle DAP (giustizia.it) e dai dati Istat (esploradati.istat.it); link per riga.
+
+### data/beneficiari.csv
+
+Stesse colonne di `sicurezza.csv`. Sottosezioni: `reddito minimo` (persone nei nuclei percettori di Reddito/Pensione di cittadinanza e ADI per cittadinanza del richiedente, INPS) e `per nazionalità` (prestazioni con numero o quota per paese nel XVI Rapporto del Ministero del Lavoro). Le righe `italiani dalla nascita` sono stime (tipo_dato `stima`); i valori non pubblicati per paese sono `ND` con il motivo.
 
 ### data/normativa.csv
 

@@ -134,11 +134,12 @@
       });
     ui.table($('table-' + id), [
       { label: 'Anno / paese', html: function (r) { return ui.esc(r.anno) + '<br><span class="badge">' + ui.esc(r.paese) + '</span>' + (r.familiari_estero !== 'nd' ? ' <span class="badge">familiari all’estero: ' + ui.esc(r.familiari_estero) + '</span>' : ''); } },
-      { label: 'Beneficiari', num: true, text: function (r) { return ui.int(r.n_beneficiari); } },
-      { label: 'Importo annuo', num: true, text: function (r) { return ui.euro(r.importo_euro); } },
+      { label: 'Beneficiari del gruppo', num: true, grp: 'x', text: function (r) { return ui.int(r.n_beneficiari); } },
+      { label: 'Spesa per il gruppo', num: true, grp: 'x', text: function (r) { return ui.euro(r.importo_euro); } },
       { label: 'Medio annuo calcolato', num: true, text: function (r) { return ui.euro(ui.mediaAnnua(r.importo_euro, r.n_beneficiari)); } },
-      { label: 'Spesa totale (tutti)', num: true, text: function (r) { return ui.euro(r.spesa_totale_prestazione); } },
-      { label: 'Quota %', num: true, text: function (r) { return ui.pct(ui.quota(r.importo_euro, r.spesa_totale_prestazione)); } },
+      { label: 'Beneficiari di tutte le cittadinanze', num: true, html: function (r) { return r.n_beneficiari_totale != null ? ui.esc(ui.int(r.n_beneficiari_totale)) : (r.paese !== 'extra-UE' ? '<small>vedi riga extra-UE</small>' : ''); } },
+      { label: 'Spesa per tutte le cittadinanze (italiani compresi)', num: true, html: function (r) { return r.spesa_totale_prestazione != null ? ui.esc(ui.euro(r.spesa_totale_prestazione)) : (r.paese !== 'extra-UE' ? '<small>vedi riga extra-UE: il totale nazionale non è pubblicato per paese</small>' : ''); } },
+      { label: 'Quota del gruppo sul totale', num: true, text: function (r) { return ui.pct(ui.quota(r.importo_euro, r.spesa_totale_prestazione)); } },
       { key: 'periodo_validita', label: 'Periodo' },
       { label: 'Fonte', html: function (r) { return ui.sourceHtml(r); } },
       { key: 'note', label: 'Note' }

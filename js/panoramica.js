@@ -126,8 +126,8 @@
     ui.table($('table-prest'), [
       { key: 'prestazione', label: 'Prestazione' },
       { key: 'natura', label: 'Natura' },
-      { label: 'Beneficiari', num: true, text: function (r) { return ui.int(r.n_beneficiari); } },
-      { label: 'Importo annuo', num: true, text: function (r) { return ui.euro(r.importo_euro); } },
+      { label: 'Beneficiari extracomunitari', num: true, grp: 'x', text: function (r) { return ui.int(r.n_beneficiari); } },
+      { label: 'Spesa per extracomunitari', num: true, grp: 'x', text: function (r) { return ui.euro(r.importo_euro); } },
       { label: 'Medio annuo calcolato', num: true, text: function (r) { return ui.euro(ui.mediaAnnua(r.importo_euro, r.n_beneficiari)); } },
       { label: 'Quota % su spesa totale', num: true, text: function (r) { return ui.pct(ui.quota(r.importo_euro, r.spesa_totale_prestazione)); } },
       { label: 'Fonte', html: function (r) { return r.sources.map(function (s) { return ui.sourceHtml(s); }).join('<br>'); } }
@@ -154,7 +154,7 @@
         (r.sources.some(ui.isStima) ? ' ' + ui.STIMA_BADGE : '') +
         '<dl>' +
         '<dt>Beneficiari extracomunitari</dt><dd>' + ui.int(r.n_beneficiari) + '</dd>' +
-        '<dt>Importo annuo</dt><dd>' + ui.euro(r.importo_euro) + '</dd>' +
+        '<dt>Spesa per extracomunitari</dt><dd>' + ui.euro(r.importo_euro) + '</dd>' +
         '<dt>Importo medio annuo calcolato</dt><dd>' + ui.euro(ui.mediaAnnua(r.importo_euro, r.n_beneficiari)) + '</dd>' +
         '<dt>Quota % sulla spesa totale della prestazione</dt><dd>' + ui.pct(ui.quota(r.importo_euro, r.spesa_totale_prestazione)) + '</dd>' +
         famHtml +
@@ -212,8 +212,8 @@
 
     ui.table($('table-paese'), [
       { key: 'paese', label: 'Paese' },
-      { label: 'Beneficiari', num: true, text: function (r) { return ui.int(r.n_beneficiari); } },
-      { label: 'Importo annuo', num: true, text: function (r) { return ui.euro(r.importo_euro); } },
+      { label: 'Beneficiari', num: true, grp: 'x', text: function (r) { return ui.int(r.n_beneficiari); } },
+      { label: 'Spesa per i cittadini del paese', num: true, grp: 'x', text: function (r) { return ui.euro(r.importo_euro); } },
       { label: 'Medio annuo calcolato', num: true, text: function (r) { return ui.euro(ui.mediaAnnua(r.importo_euro, r.n_beneficiari)); } },
       { label: 'Fonte', html: function (r) { return r.sources.map(function (s) { return ui.sourceHtml(s); }).join('<br>'); } }
     ], recs);

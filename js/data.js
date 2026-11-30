@@ -93,6 +93,15 @@ window.App = window.App || {};
       numeric: ['anno', 'valore', 'denominatore', 'valore_pro_capite'],
       enums: { tipo_dato: TIPI }
     },
+    beneficiari: {
+      file: 'data/beneficiari.csv',
+      columns: ['sezione', 'sottosezione', 'voce', 'cittadinanza', 'anno', 'valore', 'unita', 'denominatore',
+        'valore_pro_capite', 'tipo_dato', 'perimetro', 'fonte', 'link_fonte', 'nota_metodologica'],
+      fonteField: 'fonte',
+      required: ['sottosezione', 'voce', 'cittadinanza', 'anno', 'tipo_dato'],
+      numeric: ['anno', 'valore', 'denominatore', 'valore_pro_capite'],
+      enums: { tipo_dato: TIPI }
+    },
     normativa: {
       file: 'data/normativa.csv',
       columns: ['tipo', 'autorita', 'estremi', 'data', 'oggetto', 'esito', 'prestazione_interessata',

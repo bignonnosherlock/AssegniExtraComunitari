@@ -43,6 +43,7 @@
     }
     $('eco-cards').innerHTML =
       card('procapite.html', 'Pro capite', top ? cento(top.ratio) : '–', top ? ui.esc(top.label) + ': spesi per un extracomunitario ogni 100 € per un italiano dalla nascita' : 'confronti a testa') +
+      card('beneficiari.html', 'Beneficiari ogni 100.000', 'Chi riceve cosa', 'quante persone su 100.000, tra extracomunitari e italiani, ricevono ciascuna prestazione; anche per nazionalità') +
       card('prestazioni.html', 'Prestazioni INPS', mld(inps), 'di cui previdenziale ' + mld(o.spesa.previdenziale) + ' / assistenziale ' + mld(o.spesa.assistenziale)) +
       card('servizi.html', 'Servizi pubblici', mld(srv), 'sanità, scuola e accoglienza') +
       card('entrate.html', 'Entrate', mld(o.entTot), 'contributi e IRPEF versati da cittadini extracomunitari') +

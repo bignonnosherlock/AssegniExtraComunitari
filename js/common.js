@@ -137,13 +137,14 @@ window.App = window.App || {};
     var h = '<div class="table-scroll"><table' + (opts.cls ? ' class="' + opts.cls + '"' : '') + '>';
     if (opts.caption) h += '<caption>' + esc(opts.caption) + '</caption>';
     h += '<thead><tr>' + columns.map(function (c, i) {
-      return keep[i] ? '<th scope="col"' + (c.num ? ' class="num"' : '') + '>' + esc(c.label) + '</th>' : '';
+      var thCls = [c.num ? 'num' : '', c.grp ? 'g' + c.grp : ''].join(' ').trim();
+      return keep[i] ? '<th scope="col"' + (thCls ? ' class="' + thCls + '"' : '') + '>' + esc(c.label) + '</th>' : '';
     }).join('') + '</tr></thead><tbody>';
     rows.forEach(function (r, ri) {
       var cls = opts.rowClass ? opts.rowClass(r) : '';
       h += '<tr' + (cls ? ' class="' + cls + '"' : '') + '>' + columns.map(function (c, i) {
         if (!keep[i]) return '';
-        var tdCls = [c.num ? 'num' : (c.nowrap ? 'nowrap' : ''), c.cls || ''].join(' ').trim();
+        var tdCls = [c.num ? 'num' : (c.nowrap ? 'nowrap' : ''), c.cls || '', c.grp ? 'g' + c.grp : ''].join(' ').trim();
         return '<td data-label="' + esc(c.label) + '"' + (tdCls ? ' class="' + tdCls + '"' : '') + '>' + cells[ri][i] + '</td>';
       }).join('') + '</tr>';
     });
@@ -365,8 +366,68 @@ window.App = window.App || {};
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(); });
   }
 
+  /* Descrizioni: a capo dopo ogni frase. Agisce sui nodi di testo dei blocchi descrittivi,
+     anche quando sono riempiti dopo il caricamento dei dati. Non spezza abbreviazioni comuni. */
+  var DESCR = '.section-sub, .chart-note, .page-intro, .kpi-sub, .stat .s, .card-link .sub, .callout, .pc-note, .cmp-note, caption, .metodo-box li, .sources-note';
+  var ABBR = /(?:^|[\s(])(?:es|ecc|n|nn|art|artt|pag|pp|p|cfr|tab|fig|ss|sez|dott|d\.lgs|d\.l|l|a\.s|c|ca|vs|mln|mld|rev)\.$/i;
+  function breakText(node) {
+    var t = node.nodeValue, re = /([.!?;])\s+(?=[A-ZÀ-ÖØ-Ý“"(«])/g, m, cuts = [];
+    while ((m = re.exec(t))) {
+      var before = t.slice(0, m.index + 1);
+      if (ABBR.test(before) || /\b[A-Z]\.$/.test(before) || /\d\.$/.test(before) && /\d/.test(t.charAt(m.index + m[0].length))) continue;
+      if (m[1] === ';') continue;
+      cuts.push([m.index + 1, m.index + m[0].length]);
+    }
+    if (!cuts.length) return;
+    var frag = document.createDocumentFragment(), last = 0;
+    cuts.forEach(function (c) { frag.appendChild(document.createTextNode(t.slice(last, c[0]))); frag.appendChild(document.createElement('br')); last = c[1]; });
+    frag.appendChild(document.createTextNode(t.slice(last)));
+    node.parentNode.replaceChild(frag, node);
+  }
+  function breakIn(el) {
+    var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null), list = [], n;
+    while ((n = w.nextNode())) { if (!n.parentNode.closest('a, code, select, option, button, .n, .badge')) list.push(n); }
+    list.forEach(breakText);
+  }
+  function sentences(root) {
+    var els = (root.matches && root.matches(DESCR)) ? [root] : [];
+    if (root.querySelectorAll) els = els.concat(Array.prototype.slice.call(root.querySelectorAll(DESCR)));
+    els.forEach(breakIn);
+  }
+  function watchSentences() {
+    sentences(document.body);
+    if (!window.MutationObserver) return;
+    var busy = false;
+    new MutationObserver(function (muts) {
+      if (busy) return; busy = true;
+      muts.forEach(function (m) {
+        Array.prototype.forEach.call(m.addedNodes, function (nd) {
+          if (nd.nodeType === 1) { sentences(nd); var p = nd.parentElement && nd.parentElement.closest(DESCR); if (p) breakIn(p); }
+          else if (nd.nodeType === 3 && nd.parentElement && nd.parentElement.closest(DESCR)) breakIn(nd.parentElement.closest(DESCR));
+        });
+      });
+      busy = false;
+    }).observe(document.body, { childList: true, subtree: true });
+  }
+
+  // Confronto grande "ogni 100.000 residenti": gruppo straniero/extracomunitario (rosso) contro italiani (verde)
+  function fmtRate(v) { return v == null ? null : v.toLocaleString('it-IT', { maximumFractionDigits: v < 10 ? 2 : (v < 100 ? 1 : 0), useGrouping: 'always' }); }
+  function cmp(o) {
+    var r = (o.x != null && o.i) ? o.x / o.i : null;
+    var rs = r == null ? '' : r.toLocaleString('it-IT', { maximumFractionDigits: 1 });
+    return '<div class="cmp' + (o.small ? ' small' : '') + '">' +
+      '<p class="cmp-title">' + o.title + '</p>' +
+      '<div class="cmp-row">' +
+      '<div class="cmp-x"><span class="n">' + (o.x == null ? 'n.d.' : fmtRate(o.x)) + '</span><span class="l">' + o.lx + '</span></div>' +
+      '<div class="cmp-vs">contro</div>' +
+      '<div class="cmp-i"><span class="n">' + (o.i == null ? 'n.d.' : fmtRate(o.i)) + '</span><span class="l">' + o.li + '</span></div>' +
+      (r == null ? '' : '<div class="cmp-r' + (r < 1 ? ' meno' : '') + '"><span class="n">' + rs + ' volte</span><span class="l">' + (r >= 1 ? 'il tasso degli italiani' : 'il tasso degli italiani (più basso)') + '</span></div>') +
+      '</div>' + (o.note ? '<p class="cmp-note">' + o.note + '</p>' : '') + '</div>';
+  }
+
   function init() {
     navGroups();
+    watchSentences();
     intro();
     reveal();
     // il font arriva dopo il primo disegno: ridisegna i grafici per riallineare testi e aree cliccabili
@@ -391,7 +452,7 @@ window.App = window.App || {};
     table: table, uniq: uniq, fillSelect: fillSelect,
     cssVar: cssVar, series: series, naturaColor: naturaColor,
     barDataset: barDataset, euroAxis: euroAxis, catAxis: catAxis,
-    chart: chart, legend: legend, charts: charts, onThemeChange: onThemeChange, init: init, countUp: countUp, reveal: reveal
+    chart: chart, legend: legend, sentences: sentences, cmp: cmp, fmtRate: fmtRate, charts: charts, onThemeChange: onThemeChange, init: init, countUp: countUp, reveal: reveal
   };
 
   document.addEventListener('DOMContentLoaded', init);
