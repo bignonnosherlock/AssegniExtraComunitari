@@ -21,11 +21,23 @@
       <nav class="site-nav" aria-label="Sezioni del sito">
         <ul>
           <li><a href="index.html">Home</a></li>
-          <li><a href="procapite.html">Pro capite</a></li>
-          <li><a href="prestazioni.html">Prestazioni</a></li>
-          <li><a href="servizi.html" aria-current="page">Servizi pubblici</a></li>
-          <li><a href="entrate.html">Entrate</a></li>
-          <li><a href="simulatore.html">Simulatore</a></li>
+          <li class="nav-group current"><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="sub-1">Economia</button>
+            <ul class="sub" id="sub-1">
+              <li><a href="economia.html">Panoramica</a></li>
+              <li><a href="procapite.html">Pro capite</a></li>
+              <li><a href="prestazioni.html">Prestazioni</a></li>
+              <li><a href="servizi.html" aria-current="page">Servizi pubblici</a></li>
+              <li><a href="entrate.html">Entrate</a></li>
+              <li><a href="simulatore.html">Simulatore</a></li>
+            </ul>
+          </li>
+          <li class="nav-group"><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="sub-2">Sicurezza e giustizia</button>
+            <ul class="sub" id="sub-2">
+              <li><a href="sicurezza.html#denunce">Denunce</a></li>
+              <li><a href="sicurezza.html#detenuti">Detenuti</a></li>
+              <li><a href="sicurezza.html#vittime">Vittime</a></li>
+            </ul>
+          </li>
           <li><a href="sentenze.html">Sentenze</a></li>
           <li><a href="metodologia.html">Metodologia</a></li>
         </ul>
@@ -37,6 +49,7 @@
     <div class="wrap">
       <h1>Servizi pubblici</h1>
       <p class="page-intro">Servizi forniti direttamente dallo Stato, non pagati come assegni: sanità, scuola, accoglienza. Spesa stimata per i cittadini extracomunitari.</p>
+      <aside class="metodo-box" aria-label="Riquadro metodologico"><strong>Riquadro metodologico</strong><ul><li>Sanità e istruzione: spesa pubblica totale (RGS, Istat COFOG) attribuita in proporzione ai residenti extracomunitari. È una <strong>stima</strong>: non esistono dati ufficiali di spesa per cittadinanza.</li><li>Accoglienza: dati MEF-RGS (2011-2018, stime ufficiali) e stima di questo sito da presenze nel sistema di accoglienza (Ministero dell’Interno) per gli anni successivi.</li></ul></aside>
       <section class="section rosso reveal" id="sanita" aria-labelledby="h-sanita">
         <h2 id="h-sanita">Sanità</h2>
         <p class="section-sub">Spesa sanitaria pubblica corrente (Ragioneria generale dello Stato) attribuita in proporzione ai residenti extracomunitari (Istat).</p>

@@ -51,7 +51,13 @@ window.App = window.App || {};
   // Link alla fonte di una riga (testo da "fonte", URL da "link_fonte").
   // Riga marcata come stima: "Stima elaborata" nel campo fonte o note.
   function isStima(row) {
-    return /stima elaborata/i.test(String(row.fonte || '') + ' ' + String(row.note || ''));
+    return row.tipo_dato === 'stima' || /stima elaborata/i.test(String(row.fonte || '') + ' ' + String(row.note || ''));
+  }
+  // Etichetta del tipo di dato (colonna tipo_dato): dato contabile, dato statistico o stima.
+  function tipoBadge(row) {
+    if (isStima(row)) return STIMA_BADGE;
+    if (!row.tipo_dato) return '';
+    return '<span class="badge badge-tipo" title="Tipo di dato">' + esc(row.tipo_dato) + '</span>';
   }
   var STIMA_BADGE = '<span class="badge badge-stima" title="Valore stimato: metodo indicato nella colonna note">stima</span>';
 
@@ -59,7 +65,8 @@ window.App = window.App || {};
     var label = row[labelField || 'fonte'] || row.ente_fonte || 'Fonte';
     var url = safeUrl(row.link_fonte);
     var out = url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(label) + '</a>' : esc(label);
-    return out + (isStima(row) ? ' ' + STIMA_BADGE : '');
+    var b = tipoBadge(row);
+    return out + (b ? ' ' + b : '');
   }
 
   // Elenco delle fonti (uniche) usate in un grafico o in una sezione.
@@ -334,7 +341,32 @@ window.App = window.App || {};
     requestAnimationFrame(step);
   }
 
+  // Menu a gruppi: apertura con clic/tocco, chiusura con Esc o clic fuori
+  function navGroups() {
+    var groups = document.querySelectorAll('.nav-group');
+    function closeAll(except) {
+      Array.prototype.forEach.call(groups, function (g) {
+        if (g === except) return;
+        g.classList.remove('open');
+        var b = g.querySelector('.nav-toggle'); if (b) b.setAttribute('aria-expanded', 'false');
+      });
+    }
+    Array.prototype.forEach.call(groups, function (g) {
+      var b = g.querySelector('.nav-toggle');
+      b.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var open = !g.classList.contains('open');
+        closeAll(g);
+        g.classList.toggle('open', open);
+        b.setAttribute('aria-expanded', String(open));
+      });
+    });
+    document.addEventListener('click', function (e) { if (!e.target.closest('.nav-group')) closeAll(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(); });
+  }
+
   function init() {
+    navGroups();
     intro();
     reveal();
     // il font arriva dopo il primo disegno: ridisegna i grafici per riallineare testi e aree cliccabili
@@ -354,7 +386,7 @@ window.App = window.App || {};
   App.ui = {
     euro: euro, int: int, pct: pct, compactEuro: compactEuro,
     mediaAnnua: mediaAnnua, quota: quota,
-    esc: esc, safeUrl: safeUrl, isStima: isStima, STIMA_BADGE: STIMA_BADGE, sourceHtml: sourceHtml, renderSources: renderSources,
+    esc: esc, safeUrl: safeUrl, isStima: isStima, tipoBadge: tipoBadge, STIMA_BADGE: STIMA_BADGE, sourceHtml: sourceHtml, renderSources: renderSources,
     empty: empty, emptyMsg: emptyMsg, loadStatus: loadStatus,
     table: table, uniq: uniq, fillSelect: fillSelect,
     cssVar: cssVar, series: series, naturaColor: naturaColor,

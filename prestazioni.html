@@ -21,11 +21,23 @@
       <nav class="site-nav" aria-label="Sezioni del sito">
         <ul>
           <li><a href="index.html">Home</a></li>
-          <li><a href="procapite.html">Pro capite</a></li>
-          <li><a href="prestazioni.html" aria-current="page">Prestazioni</a></li>
-          <li><a href="servizi.html">Servizi pubblici</a></li>
-          <li><a href="entrate.html">Entrate</a></li>
-          <li><a href="simulatore.html">Simulatore</a></li>
+          <li class="nav-group current"><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="sub-1">Economia</button>
+            <ul class="sub" id="sub-1">
+              <li><a href="economia.html">Panoramica</a></li>
+              <li><a href="procapite.html">Pro capite</a></li>
+              <li><a href="prestazioni.html" aria-current="page">Prestazioni</a></li>
+              <li><a href="servizi.html">Servizi pubblici</a></li>
+              <li><a href="entrate.html">Entrate</a></li>
+              <li><a href="simulatore.html">Simulatore</a></li>
+            </ul>
+          </li>
+          <li class="nav-group"><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="sub-2">Sicurezza e giustizia</button>
+            <ul class="sub" id="sub-2">
+              <li><a href="sicurezza.html#denunce">Denunce</a></li>
+              <li><a href="sicurezza.html#detenuti">Detenuti</a></li>
+              <li><a href="sicurezza.html#vittime">Vittime</a></li>
+            </ul>
+          </li>
           <li><a href="sentenze.html">Sentenze</a></li>
           <li><a href="metodologia.html">Metodologia</a></li>
         </ul>
@@ -37,6 +49,7 @@
     <div class="wrap">
       <h1>Prestazioni INPS</h1>
       <p class="page-intro">Una scheda per ciascuna prestazione presente in <code>data/spesa_inps.csv</code>. Il grafico di ogni scheda riporta la spesa annua per le righe con paese = “extra-UE”; la tabella elenca tutte le righe che corrispondono ai filtri.</p>
+      <aside class="metodo-box" aria-label="Riquadro metodologico"><strong>Riquadro metodologico</strong><ul><li>Fonte principale: Ministero del Lavoro, Rapporti annuali sugli stranieri nel mercato del lavoro (dati INPS). Dove il rapporto indica solo i beneficiari, l’importo è stimato (etichetta “stima”, metodo nella colonna note).</li><li>Il totale per anno somma solo le prestazioni presenti nel CSV: non è la spesa INPS complessiva per gli extracomunitari.</li><li>Ogni somma è mostrata come “di cui previdenziale / assistenziale”.</li></ul></aside>
 
       <section class="section reveal" aria-labelledby="h-anno">
         <h2 id="h-anno">Prestazioni INPS per anno, di cui previdenziale / assistenziale</h2>

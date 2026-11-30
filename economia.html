@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Economia – Spesa pubblica e cittadini extracomunitari</title>
+  <meta name="description" content="Spesa pubblica ed entrate relative ai cittadini extracomunitari: pro capite, prestazioni, servizi pubblici, entrate, simulatore.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#009246">
+  <script>try { if (sessionStorage.getItem('introVista')) document.documentElement.classList.add('no-intro'); } catch (e) {}</script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="intro" aria-hidden="true" title="Clic per entrare"><span></span><span></span><span></span><div class="intro-title">Spesa pubblica italiana<br>e cittadini extracomunitari</div></div>
+  <header class="site-header">
+    <div class="tricolore-bar"></div>
+    <div class="wrap">
+      <p class="site-title"><span class="mini-flag" aria-hidden="true"><i></i><i></i><i></i></span><a href="index.html">Spesa pubblica italiana per cittadini extracomunitari</a></p>
+      <nav class="site-nav" aria-label="Sezioni del sito">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li class="nav-group current"><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="sub-1">Economia</button>
+            <ul class="sub" id="sub-1">
+              <li><a href="economia.html" aria-current="page">Panoramica</a></li>
+              <li><a href="procapite.html">Pro capite</a></li>
+              <li><a href="prestazioni.html">Prestazioni</a></li>
+              <li><a href="servizi.html">Servizi pubblici</a></li>
+              <li><a href="entrate.html">Entrate</a></li>
+              <li><a href="simulatore.html">Simulatore</a></li>
+            </ul>
+          </li>
+          <li class="nav-group"><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="sub-2">Sicurezza e giustizia</button>
+            <ul class="sub" id="sub-2">
+              <li><a href="sicurezza.html#denunce">Denunce</a></li>
+              <li><a href="sicurezza.html#detenuti">Detenuti</a></li>
+              <li><a href="sicurezza.html#vittime">Vittime</a></li>
+            </ul>
+          </li>
+          <li><a href="sentenze.html">Sentenze</a></li>
+          <li><a href="metodologia.html">Metodologia</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <h1>Economia</h1>
+      <p class="page-intro">Spesa pubblica per i cittadini extracomunitari ed entrate versate da loro: dati per anno, confronti pro capite, singole prestazioni e un simulatore personale.</p>
+      <aside class="metodo-box" aria-label="Riquadro metodologico"><strong>Riquadro metodologico</strong><ul><li>Ogni valore ha fonte, anno, perimetro e link; il tipo (dato contabile, dato statistico o stima) è indicato accanto alla fonte.</li><li>Le stime di questo sito ripartiscono spese generali (sanità, scuola) in proporzione ai residenti: per quelle voci la spesa pro capite è uguale per costruzione.</li><li>Confronti pro capite: extracomunitari contro italiani dalla nascita; naturalizzati esclusi da entrambi i lati.</li></ul></aside>
+      <section class="section reveal" aria-labelledby="h-eco">
+        <h2 id="h-eco">Pagine della sezione</h2>
+        <div class="cards-link" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+          <a class="card-link" href="procapite.html"><span class="sub">Pro capite</span><span class="big">Per ogni residente</span><span class="sub">extracomunitari contro italiani dalla nascita, voce per voce; stima per ipotesi sui naturalizzati</span><span class="go">Apri →</span></a>
+          <a class="card-link" href="prestazioni.html"><span class="sub">Prestazioni</span><span class="big">INPS</span><span class="sub">NASpI, assegno unico, pensioni, ADI e altre: beneficiari, spesa, paesi</span><span class="go">Apri →</span></a>
+          <a class="card-link" href="servizi.html"><span class="sub">Servizi pubblici</span><span class="big">Sanità, scuola, accoglienza</span><span class="sub">spesa stimata e sistema di accoglienza</span><span class="go">Apri →</span></a>
+          <a class="card-link" href="entrate.html"><span class="sub">Entrate</span><span class="big">Contributi e IRPEF</span><span class="sub">stima di questo sito e altre stime pubblicate</span><span class="go">Apri →</span></a>
+          <a class="card-link" href="simulatore.html"><span class="sub">Simulatore</span><span class="big">Le tue tasse</span><span class="sub">quanta parte di IRPEF e contributi, in proporzione, va a spesa per extracomunitari</span><span class="go">Calcola →</span></a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      Dati caricati dai file CSV della cartella <code>data/</code>; le righe di esempio o senza fonte non sono pubblicate. Valori stimati indicati con l’etichetta “stima”. Fonti e metodi: <a href="metodologia.html">Metodologia</a>.
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+</body>
+</html>

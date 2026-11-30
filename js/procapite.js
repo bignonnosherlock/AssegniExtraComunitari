@@ -54,6 +54,18 @@
     var eta = vista === 'lavoro' ? ' di 15-64 anni' : '';
     $('pc-head').innerHTML = 'Anno ' + y + ' · ' + VISTE[vista] + ' · ' + ui.int(pc.px) + ' extracomunitari' + eta + ' · ' + ui.int(pc.pr) + ' italiani dalla nascita' + eta + ' (con i cittadini UE, non separabili) · ' + ui.int(pc.nx) + ' naturalizzati di origine extra-UE esclusi dal confronto.';
     renderNat(y);
+    renderMedie(y);
+  }
+
+  // Spesa complessiva divisa per giorni e per residenti extracomunitari (spostati dalla Home)
+  function renderMedie(y) {
+    var o = M.years[y];
+    $('kpi-day-label').textContent = 'Al giorno, nel ' + y;
+    $('kpi-day').textContent = (o.spesaTot / 365 / 1e6).toLocaleString('it-IT', { maximumFractionDigits: 1 }) + ' mln €';
+    if (o.popX) {
+      $('kpi-pc').textContent = ui.euro(o.spesaTot / o.popX);
+      $('kpi-pc-sub').textContent = 'spesa stimata ÷ ' + ui.int(o.popX) + ' residenti extracomunitari (Istat, 1° gennaio ' + y + '). Comprende la spesa per pensioni pagate all’estero.';
+    } else { $('kpi-pc').textContent = 'non disponibile'; $('kpi-pc-sub').textContent = 'residenti per cittadinanza disponibili dal 2019'; }
   }
 
   function renderNat(y) {

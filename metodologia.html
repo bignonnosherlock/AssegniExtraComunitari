@@ -21,11 +21,23 @@
       <nav class="site-nav" aria-label="Sezioni del sito">
         <ul>
           <li><a href="index.html">Home</a></li>
-          <li><a href="procapite.html">Pro capite</a></li>
-          <li><a href="prestazioni.html">Prestazioni</a></li>
-          <li><a href="servizi.html">Servizi pubblici</a></li>
-          <li><a href="entrate.html">Entrate</a></li>
-          <li><a href="simulatore.html">Simulatore</a></li>
+          <li class="nav-group"><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="sub-1">Economia</button>
+            <ul class="sub" id="sub-1">
+              <li><a href="economia.html">Panoramica</a></li>
+              <li><a href="procapite.html">Pro capite</a></li>
+              <li><a href="prestazioni.html">Prestazioni</a></li>
+              <li><a href="servizi.html">Servizi pubblici</a></li>
+              <li><a href="entrate.html">Entrate</a></li>
+              <li><a href="simulatore.html">Simulatore</a></li>
+            </ul>
+          </li>
+          <li class="nav-group"><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="sub-2">Sicurezza e giustizia</button>
+            <ul class="sub" id="sub-2">
+              <li><a href="sicurezza.html#denunce">Denunce</a></li>
+              <li><a href="sicurezza.html#detenuti">Detenuti</a></li>
+              <li><a href="sicurezza.html#vittime">Vittime</a></li>
+            </ul>
+          </li>
           <li><a href="sentenze.html">Sentenze</a></li>
           <li><a href="metodologia.html" aria-current="page">Metodologia</a></li>
         </ul>
@@ -36,6 +48,7 @@
   <main>
     <div class="wrap">
       <h1>Metodologia</h1>
+      <aside class="metodo-box" aria-label="Riquadro metodologico"><strong>Riquadro metodologico</strong><ul><li>Tre tipi di dato: <strong>dato contabile</strong> (bilanci, rendiconti, entrate e uscite pubbliche), <strong>dato statistico</strong> (Istat, archivi amministrativi, DAP, Ministero dell’Interno), <strong>stima</strong> (elaborazione dichiarata, di questo sito o di altri enti).</li><li>Valore non disponibile = “ND” nei CSV, “non disponibile” sul sito, mai 0.</li></ul></aside>
 
       <section class="section prose" aria-labelledby="h-fonti">
         <h2 id="h-fonti">Fonti dei dati</h2>
@@ -98,6 +111,31 @@
         <h2 id="h-pub">Criteri di pubblicazione delle righe</h2>
         <p>Non sono pubblicate le righe con <code>esempio=true</code>, con fonte vuota o uguale a “DA COMPILARE”, o con valori non ammessi. Le righe escluse sono elencate nella console del browser.</p>
         <div id="esclusioni"></div>
+      </section>
+
+      <section class="section prose" id="tipi" aria-labelledby="h-tipi">
+        <h2 id="h-tipi">Tipi di dato</h2>
+        <p>Ogni riga dei CSV ha una colonna <code>tipo_dato</code>, mostrata accanto alla fonte:</p>
+        <ul>
+          <li><strong>dato contabile</strong>: valore di bilancio o rendiconto (INPS Rapporto annuale, uscite delle amministrazioni pubbliche Istat, Bollettino delle entrate tributarie MEF, accrediti UE nel DEF);</li>
+          <li><strong>dato statistico</strong>: conteggio o rilevazione ufficiale (popolazione Istat, beneficiari INPS, presenze nell’accoglienza, detenuti DAP, persone segnalate Istat);</li>
+          <li><strong>stima</strong>: elaborazione con metodo dichiarato, di questo sito o di altri enti (MEF-RGS per la crisi migranti, Fondazione Leone Moressa, IDOS, Istat per i femminicidi).</li>
+        </ul>
+        <p>Un valore non disponibile è scritto “ND” nel CSV e “non disponibile” sul sito, mai 0, con il motivo nella nota.</p>
+      </section>
+
+      <section class="section prose" id="sicurezza" aria-labelledby="h-sic">
+        <h2 id="h-sic">Sicurezza e giustizia</h2>
+        <ul>
+          <li><strong>Persone segnalate</strong> (Istat, autori di delitto su dati SDI del Ministero dell’Interno): persone denunciate o arrestate dalle forze di polizia. Non sono reati commessi né condanne; una persona può essere segnalata più volte. La maggior parte dei delitti denunciati ha autore ignoto (nel 2024 l’autore è stato identificato nel 20% dei casi).</li>
+          <li><strong>Totale delitti 2023-2024: non disponibile.</strong> La tavola Istat pubblica il totale per cittadinanza fino al 2022 e i singoli delitti fino al 2024. Il totale non si ricava sommando i delitti, perché la stessa persona può comparire in più voci.</li>
+          <li><strong>Detenuti</strong> (Ministero della Giustizia, DAP): presenti negli istituti per adulti al 31 dicembre, imputati e condannati. Italiani = totale meno stranieri.</li>
+          <li><strong>Tassi</strong>: valore ÷ residenti della stessa cittadinanza × 100.000. Denominatori Istat: per le persone segnalate, media dei residenti al 1° gennaio dell’anno e del successivo; per i detenuti, residenti al 1° gennaio successivo. Sono tassi grezzi: la popolazione straniera è più giovane e più maschile e senza stratificazione per età e sesso il tasso non è un tasso di criminalità. Il numeratore comprende persone non residenti, il denominatore no.</li>
+          <li><strong>Nazionalità mostrate</strong>: regola fissata prima di calcolare i tassi, cioè almeno 300 detenuti al 31/12/2024 oppure tra le prime 10 cittadinanze per residenti (Istat, 1° gennaio 2025).</li>
+          <li><strong>Vittime</strong>: Istat, “Le vittime di omicidio – Anno 2024”. Prima i numeri assoluti; i tassi sono quelli calcolati da Istat. La quota di autori italiani e stranieri dei femminicidi (73,8% / 18,2%) non compare nel report consultato e non è inserita.</li>
+          <li><strong>Naturalizzati</strong>: non disponibile. Istat e DAP classificano per cittadinanza attuale.</li>
+          <li>Non sono usate categorie religiose. Le serie storiche sono riportate come sono, senza proiezioni.</li>
+        </ul>
       </section>
 
       <section class="section prose" aria-labelledby="h-lim">

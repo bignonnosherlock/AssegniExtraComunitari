@@ -4,7 +4,7 @@
   var ui = App.ui;
   var $ = function (id) { return document.getElementById(id); };
 
-  var FILES = ['spesa_inps', 'sentenze', 'entrate', 'accoglienza', 'normativa'];
+  var FILES = ['spesa_inps', 'sentenze', 'entrate', 'accoglienza', 'normativa', 'spesa_servizi', 'riferimenti', 'sicurezza'];
 
   function linkEstremi(r) {
     var u = ui.safeUrl(r.link_fonte);

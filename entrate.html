@@ -21,11 +21,23 @@
       <nav class="site-nav" aria-label="Sezioni del sito">
         <ul>
           <li><a href="index.html">Home</a></li>
-          <li><a href="procapite.html">Pro capite</a></li>
-          <li><a href="prestazioni.html">Prestazioni</a></li>
-          <li><a href="servizi.html">Servizi pubblici</a></li>
-          <li><a href="entrate.html" aria-current="page">Entrate</a></li>
-          <li><a href="simulatore.html">Simulatore</a></li>
+          <li class="nav-group current"><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="sub-1">Economia</button>
+            <ul class="sub" id="sub-1">
+              <li><a href="economia.html">Panoramica</a></li>
+              <li><a href="procapite.html">Pro capite</a></li>
+              <li><a href="prestazioni.html">Prestazioni</a></li>
+              <li><a href="servizi.html">Servizi pubblici</a></li>
+              <li><a href="entrate.html" aria-current="page">Entrate</a></li>
+              <li><a href="simulatore.html">Simulatore</a></li>
+            </ul>
+          </li>
+          <li class="nav-group"><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="sub-2">Sicurezza e giustizia</button>
+            <ul class="sub" id="sub-2">
+              <li><a href="sicurezza.html#denunce">Denunce</a></li>
+              <li><a href="sicurezza.html#detenuti">Detenuti</a></li>
+              <li><a href="sicurezza.html#vittime">Vittime</a></li>
+            </ul>
+          </li>
           <li><a href="sentenze.html">Sentenze</a></li>
           <li><a href="metodologia.html">Metodologia</a></li>
         </ul>
@@ -37,6 +49,7 @@
     <div class="wrap">
       <h1>Entrate: contributi e IRPEF</h1>
       <p class="page-intro">Quanto versano i cittadini extracomunitari in contributi previdenziali e IRPEF: stima di questo sito, con metodo indicato riga per riga.</p>
+      <aside class="metodo-box" aria-label="Riquadro metodologico"><strong>Riquadro metodologico</strong><ul><li>Entrate considerate: contributi previdenziali e IRPEF. Non sono incluse IVA, accise e altre imposte, per le quali non esistono dati per cittadinanza.</li><li>Valori di questo sito = <strong>stime</strong> (metodo riga per riga). Le stime di INPS, Fondazione Leone Moressa e IDOS hanno perimetri diversi (nati all’estero, cittadini UE) e non sono sommabili.</li></ul></aside>
       <section class="section azzurro reveal" aria-labelledby="h-ent">
         <h2 id="h-ent">Contributi e IRPEF versati da cittadini extracomunitari</h2>
         <div class="legend-btns" id="lg-ent"></div>

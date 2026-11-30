@@ -21,11 +21,23 @@
       <nav class="site-nav" aria-label="Sezioni del sito">
         <ul>
           <li><a href="index.html">Home</a></li>
-          <li><a href="procapite.html" aria-current="page">Pro capite</a></li>
-          <li><a href="prestazioni.html">Prestazioni</a></li>
-          <li><a href="servizi.html">Servizi pubblici</a></li>
-          <li><a href="entrate.html">Entrate</a></li>
-          <li><a href="simulatore.html">Simulatore</a></li>
+          <li class="nav-group current"><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="sub-1">Economia</button>
+            <ul class="sub" id="sub-1">
+              <li><a href="economia.html">Panoramica</a></li>
+              <li><a href="procapite.html" aria-current="page">Pro capite</a></li>
+              <li><a href="prestazioni.html">Prestazioni</a></li>
+              <li><a href="servizi.html">Servizi pubblici</a></li>
+              <li><a href="entrate.html">Entrate</a></li>
+              <li><a href="simulatore.html">Simulatore</a></li>
+            </ul>
+          </li>
+          <li class="nav-group"><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="sub-2">Sicurezza e giustizia</button>
+            <ul class="sub" id="sub-2">
+              <li><a href="sicurezza.html#denunce">Denunce</a></li>
+              <li><a href="sicurezza.html#detenuti">Detenuti</a></li>
+              <li><a href="sicurezza.html#vittime">Vittime</a></li>
+            </ul>
+          </li>
           <li><a href="sentenze.html">Sentenze</a></li>
           <li><a href="metodologia.html">Metodologia</a></li>
         </ul>
@@ -37,6 +49,7 @@
     <div class="wrap">
       <h1>Pro capite: quanto si spende per ogni residente</h1>
       <p class="page-intro">Confrontare i totali non basta: gli extracomunitari residenti sono circa 4 milioni su 59. Qui ogni voce è divisa per il numero di persone, così da confrontare quanto si spende per un residente extracomunitario e per un altro residente.</p>
+      <aside class="metodo-box" aria-label="Riquadro metodologico"><strong>Riquadro metodologico</strong><ul><li>Pro capite = spesa della voce ÷ persone dello stesso gruppo nello stesso anno (Istat, 1° gennaio). Numeratore e denominatore riguardano lo stesso gruppo.</li><li>Sanità e scuola sono stimate in proporzione ai residenti: il valore pro capite è uguale per costruzione e non misura un uso diverso del servizio.</li><li>Alcune prestazioni sono pagate anche a residenti all’estero (pensioni): il denominatore conta solo i residenti in Italia. Vista “15-64” per le voci legate al lavoro.</li></ul></aside>
       <section class="callout verde" aria-label="Chi è chi" style="display:block">
         <strong>Chi è chi in questa pagina</strong>
         <ul style="margin:6px 0 0;padding-left:18px">
@@ -56,6 +69,13 @@
         </div>
         <p class="chart-note" id="pc-head"></p>
         <p class="chart-note">“Senza pensioni da lavoro”: esclude le pensioni pagate con i contributi versati. “Solo 15-64 anni”: confronta persone in età da lavoro, per NASpI, Cassa integrazione e ANF. Rosso = spesa pro capite più alta (o entrata più bassa) per gli extracomunitari rispetto agli italiani dalla nascita.</p>
+      </section>
+      <section class="section rosso reveal" aria-labelledby="h-medie">
+        <h2 id="h-medie">Spesa complessiva divisa per giorni e per residenti</h2>
+        <div class="kpis">
+          <div class="kpi"><span class="kpi-label" id="kpi-day-label">Al giorno</span><span class="kpi-value" id="kpi-day">–</span><span class="kpi-sub">spesa stimata per cittadini extracomunitari ÷ 365</span></div>
+          <div class="kpi"><span class="kpi-label">Per residente extracomunitario</span><span class="kpi-value" id="kpi-pc">–</span><span class="kpi-sub" id="kpi-pc-sub"></span></div>
+        </div>
       </section>
       <section class="section rosso reveal" aria-labelledby="h-pcs">
         <h2 id="h-pcs">Spesa per voce</h2>

@@ -14,12 +14,14 @@ Grafica: tema tricolore (verde, bianco, rosso; azzurro per le entrate). Alla pri
 
 ```
 .
-├── index.html            Home: numeri principali, spesa vs entrate, pro capite in evidenza, servizi pubblici
+├── index.html            Home: quattro numeri principali, spesa vs entrate, tre voci pro capite, link alle due sezioni
+├── economia.html         Indice della sezione Economia
 ├── procapite.html        Confronti pro capite (3 viste) e stima per ipotesi sui naturalizzati
 ├── prestazioni.html      Panoramica annuale e schede filtrabili per prestazione INPS
 ├── servizi.html          Servizi pubblici: sanità, istruzione, accoglienza (presenze, sbarchi, spesa)
 ├── entrate.html          Contributi e IRPEF stimati; altre stime pubblicate
 ├── simulatore.html       Simulatore: quota di IRPEF e contributi personali riferita alla spesa per extracomunitari
+├── sicurezza.html        Sicurezza e giustizia: schede Denunce, Detenuti, Vittime (#denunce, #detenuti, #vittime)
 ├── sentenze.html         Tabella filtrabile delle sentenze + pronunce di riferimento
 ├── metodologia.html      Fonti, definizioni, stime, limiti, quadro normativo
 ├── accoglienza.html      Reindirizza a servizi.html#accoglienza
@@ -37,6 +39,7 @@ Grafica: tema tricolore (verde, bianco, rosso; azzurro per le entrate). Alla pri
 │   ├── simulatore.js
 │   ├── prestazioni.js
 │   ├── sentenze.js
+│   ├── sicurezza.js      Pagina Sicurezza e giustizia
 │   ├── accoglienza.js
 │   └── metodologia.js
 ├── data/
@@ -46,6 +49,7 @@ Grafica: tema tricolore (verde, bianco, rosso; azzurro per le entrate). Alla pri
 │   ├── accoglienza.csv
 │   ├── spesa_servizi.csv  Sanità, istruzione, accoglienza (stime per extracomunitari)
 │   ├── riferimenti.csv    Popolazione e totali nazionali per il pro capite
+│   ├── sicurezza.csv      Persone segnalate, detenuti, vittime per cittadinanza
 │   └── normativa.csv
 └── README.md
 ```
@@ -57,7 +61,8 @@ Grafica: tema tricolore (verde, bianco, rosso; azzurro per le entrate). Alla pri
 - Separatore: virgola. Codifica: UTF-8. La prima riga contiene le intestazioni, che non vanno modificate.
 - Un campo che contiene una virgola va racchiuso tra virgolette doppie: `"Tribunale di X, sez. lavoro"`.
 - **Numeri**: solo cifre, senza separatore delle migliaia; per i decimali si usa il punto. Esempio: `1234567` oppure `1234567.50`, non `1.234.567` né `1234567,50`.
-- Campo numerico vuoto = dato non disponibile (il sito mostra “n.d.”).
+- Campo numerico vuoto oppure `ND` = dato non disponibile (mai 0). In `sicurezza.csv` si usa `ND`, con il motivo in `nota_metodologica`.
+- `tipo_dato` (tutti i file di dati): `dato contabile`, `dato statistico` o `stima`. Il sito lo mostra accanto alla fonte.
 - `link_fonte`: URL completo che inizia con `http://` o `https://`.
 
 ### Righe che il sito non pubblica
@@ -74,7 +79,7 @@ Per pubblicare una riga: compilare la fonte e impostare `esempio` a `false`.
 
 ### Stime
 
-Una riga contiene una stima quando i campi `fonte` o `note` contengono le parole **“Stima elaborata”**. Il sito mostra in quel caso l’etichetta “stima” accanto alla fonte, nei tooltip e nelle schede. Il metodo di calcolo va sempre scritto nella colonna `note`. I CSV attuali usano questi metodi:
+Una riga contiene una stima quando `tipo_dato` è `stima` oppure i campi `fonte` o `note` contengono le parole **“Stima elaborata”**. Il sito mostra in quel caso l’etichetta “stima” accanto alla fonte, nei tooltip e nelle schede. Il metodo di calcolo va sempre scritto nella colonna `note`. I CSV attuali usano questi metodi:
 
 - quota dei beneficiari extra-UE (Ministero del Lavoro su dati INPS) moltiplicata per la spesa totale della prestazione (INPS, Rapporti annuali);
 - quota extra-UE dell’importo mensile erogato (INPS, Osservatori RdC e ADI) applicata al totale annuo;
@@ -187,6 +192,26 @@ La Home usa `residenti extra-UE` e `popolazione residente totale` per il pro cap
 - **Spesa:** righe `extra-UE` di `spesa_inps.csv` più `spesa_servizi.csv`.
 - **Entrate:** le righe di `entrate.csv` la cui voce inizia con `contributi previdenziali (extra-UE` o `IRPEF (extra-UE`.
 - Il grafico mostra solo gli anni in cui tutte le voci sono presenti; gli anni esclusi sono indicati sotto il grafico.
+
+### data/sicurezza.csv
+
+| Colonna | Contenuto |
+|---|---|
+| sezione | `sicurezza` |
+| sottosezione | `denunce`, `detenuti`, `vittime` |
+| voce | es. `persone segnalate - furti`, `detenuti presenti`, `detenuti presenti per cittadinanza`, `detenuti per reato - contro la persona`, `vittime di omicidio` |
+| cittadinanza | `stranieri`, `italiani`, `totale`, nome del paese, ecc. |
+| anno | anno di riferimento |
+| valore | numero; `ND` se non disponibile |
+| unita | `persone`, `vittime`, `%` |
+| denominatore | residenti della stessa cittadinanza usati per il tasso (Istat); `ND` se non applicabile |
+| valore_pro_capite | tasso per 100.000 residenti; `ND` se non calcolabile |
+| tipo_dato | `dato contabile`, `dato statistico`, `stima` |
+| perimetro | cosa conta il valore (data, istituti, definizione) |
+| fonte, link_fonte | ente e URL |
+| nota_metodologica | definizioni, denominatore, limiti, motivo di un `ND` |
+
+Regole: le persone segnalate non sono reati commessi né condanne; i tassi sono grezzi e non standardizzati per età e sesso; le nazionalità per i detenuti seguono una regola fissa (almeno 300 detenuti oppure tra le prime 10 cittadinanze per residenti). Valori compilati dalle tabelle DAP (giustizia.it) e dai dati Istat (esploradati.istat.it); link per riga.
 
 ### data/normativa.csv
 

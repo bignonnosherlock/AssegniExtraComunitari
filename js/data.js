@@ -17,12 +17,15 @@ window.App = window.App || {};
   // required:   colonne che devono essere valorizzate.
   // numeric:    colonne numeriche (vuoto = dato non disponibile).
   // enums:      valori ammessi (confronto senza distinzione maiuscole/minuscole).
+  // Tipo di dato (colonna tipo_dato): valori ammessi.
+  var TIPI = ['dato contabile', 'dato statistico', 'stima'];
+
   var SCHEMAS = {
     spesa_inps: {
       file: 'data/spesa_inps.csv',
       columns: ['anno', 'prestazione', 'natura', 'paese', 'familiari_estero', 'n_beneficiari',
         'importo_euro', 'spesa_totale_prestazione', 'periodo_validita', 'fonte', 'link_fonte',
-        'note', 'esempio'],
+        'note', 'tipo_dato', 'esempio'],
       fonteField: 'fonte',
       required: ['anno', 'prestazione', 'natura', 'paese'],
       numeric: ['anno', 'n_beneficiari', 'importo_euro', 'spesa_totale_prestazione'],
@@ -50,7 +53,7 @@ window.App = window.App || {};
     entrate: {
       file: 'data/entrate.csv',
       columns: ['anno', 'voce', 'importo_euro', 'ente_o_autore_stima', 'metodologia', 'fonte',
-        'link_fonte', 'esempio'],
+        'link_fonte', 'tipo_dato', 'esempio'],
       fonteField: 'fonte',
       required: ['anno', 'voce', 'importo_euro', 'ente_o_autore_stima'],
       numeric: ['anno', 'importo_euro'],
@@ -59,7 +62,7 @@ window.App = window.App || {};
     accoglienza: {
       file: 'data/accoglienza.csv',
       columns: ['anno', 'voce', 'sistema', 'unita', 'valore', 'ente_fonte', 'fonte', 'link_fonte',
-        'note', 'esempio'],
+        'note', 'tipo_dato', 'esempio'],
       fonteField: 'fonte',
       required: ['anno', 'voce', 'unita', 'valore'],
       numeric: ['anno', 'valore'],
@@ -67,7 +70,7 @@ window.App = window.App || {};
     },
     spesa_servizi: {
       file: 'data/spesa_servizi.csv',
-      columns: ['anno', 'voce', 'importo_euro', 'spesa_totale_voce', 'fonte', 'link_fonte', 'note', 'esempio'],
+      columns: ['anno', 'voce', 'importo_euro', 'spesa_totale_voce', 'fonte', 'link_fonte', 'note', 'tipo_dato', 'esempio'],
       fonteField: 'fonte',
       required: ['anno', 'voce', 'importo_euro'],
       numeric: ['anno', 'importo_euro', 'spesa_totale_voce'],
@@ -75,11 +78,20 @@ window.App = window.App || {};
     },
     riferimenti: {
       file: 'data/riferimenti.csv',
-      columns: ['anno', 'indicatore', 'valore', 'fonte', 'link_fonte', 'note', 'esempio'],
+      columns: ['anno', 'indicatore', 'valore', 'fonte', 'link_fonte', 'note', 'tipo_dato', 'esempio'],
       fonteField: 'fonte',
       required: ['anno', 'indicatore', 'valore'],
       numeric: ['anno', 'valore'],
       enums: {}
+    },
+    sicurezza: {
+      file: 'data/sicurezza.csv',
+      columns: ['sezione', 'sottosezione', 'voce', 'cittadinanza', 'anno', 'valore', 'unita', 'denominatore',
+        'valore_pro_capite', 'tipo_dato', 'perimetro', 'fonte', 'link_fonte', 'nota_metodologica'],
+      fonteField: 'fonte',
+      required: ['sottosezione', 'voce', 'cittadinanza', 'anno', 'tipo_dato'],
+      numeric: ['anno', 'valore', 'denominatore', 'valore_pro_capite'],
+      enums: { tipo_dato: TIPI }
     },
     normativa: {
       file: 'data/normativa.csv',
@@ -92,6 +104,8 @@ window.App = window.App || {};
     }
   };
 
+  ['spesa_inps', 'entrate', 'accoglienza', 'spesa_servizi', 'riferimenti'].forEach(function (n) { SCHEMAS[n].enums.tipo_dato = TIPI; });
+
   function isTrue(v) {
     return String(v || '').trim().toLowerCase() === 'true';
   }
@@ -102,9 +116,10 @@ window.App = window.App || {};
   }
 
   // Numeri: senza separatore delle migliaia, punto come separatore decimale.
+  // "ND" = dato non disponibile (mai 0): letto come null.
   function parseNumber(v) {
     var s = String(v == null ? '' : v).trim();
-    if (s === '') return null;
+    if (s === '' || s.toUpperCase() === 'ND') return null;
     if (!/^-?\d+(\.\d+)?$/.test(s)) return NaN;
     return Number(s);
   }
@@ -282,6 +297,7 @@ window.App = window.App || {};
     load: load,
     aggregateSpesa: aggregateSpesa,
     isAnf: isAnf,
-    parseNumber: parseNumber
+    parseNumber: parseNumber,
+    TIPI: TIPI
   };
 })(window.App);

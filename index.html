@@ -21,11 +21,23 @@
       <nav class="site-nav" aria-label="Sezioni del sito">
         <ul>
           <li><a href="index.html" aria-current="page">Home</a></li>
-          <li><a href="procapite.html">Pro capite</a></li>
-          <li><a href="prestazioni.html">Prestazioni</a></li>
-          <li><a href="servizi.html">Servizi pubblici</a></li>
-          <li><a href="entrate.html">Entrate</a></li>
-          <li><a href="simulatore.html">Simulatore</a></li>
+          <li class="nav-group"><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="sub-1">Economia</button>
+            <ul class="sub" id="sub-1">
+              <li><a href="economia.html">Panoramica</a></li>
+              <li><a href="procapite.html">Pro capite</a></li>
+              <li><a href="prestazioni.html">Prestazioni</a></li>
+              <li><a href="servizi.html">Servizi pubblici</a></li>
+              <li><a href="entrate.html">Entrate</a></li>
+              <li><a href="simulatore.html">Simulatore</a></li>
+            </ul>
+          </li>
+          <li class="nav-group"><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="sub-2">Sicurezza e giustizia</button>
+            <ul class="sub" id="sub-2">
+              <li><a href="sicurezza.html#denunce">Denunce</a></li>
+              <li><a href="sicurezza.html#detenuti">Detenuti</a></li>
+              <li><a href="sicurezza.html#vittime">Vittime</a></li>
+            </ul>
+          </li>
           <li><a href="sentenze.html">Sentenze</a></li>
           <li><a href="metodologia.html">Metodologia</a></li>
         </ul>
@@ -40,12 +52,11 @@
           <div>
             <h1 id="h-hero">Quanto spende lo Stato italiano per i cittadini extracomunitari</h1>
             <p class="page-intro">Prestazioni INPS, pensioni, sanità, istruzione e accoglienza: spesa stimata per i cittadini extracomunitari (anche residenti all’estero) e confronto con contributi e IRPEF versati. Fonti e metodi in ogni tabella e nella pagina <a href="metodologia.html">Metodologia</a>.</p>
+      <aside class="metodo-box" aria-label="Riquadro metodologico"><strong>Come leggere questi numeri</strong><ul><li><strong>Extracomunitario</strong>: cittadino di un paese non UE. <strong>Italiano dalla nascita</strong>: cittadino italiano che non ha acquisito la cittadinanza. I <strong>naturalizzati</strong> (italiani per acquisizione) sono un gruppo a parte.</li><li>Spesa: dati INPS, MEF e Istat; molte voci sono <strong>stime</strong> di questo sito (etichetta “stima”, metodo in ogni tabella). Entrate: solo contributi previdenziali e IRPEF (non IVA, accise o altre imposte).</li><li>Anni con voci mancanti esclusi dal grafico. Tipo di ogni valore (dato contabile, dato statistico, stima) indicato accanto alla fonte.</li></ul></aside>
             <label class="year-pick">Anno <select id="sel-anno-hero"></select></label>
             <div class="kpis" id="kpis">
               <div class="kpi big"><span class="kpi-label" id="kpi-tot-label">Spesa pubblica stimata per cittadini extracomunitari</span><span class="kpi-value" id="kpi-tot">–</span><span class="kpi-sub" id="kpi-tot-sub"></span></div>
-              <div class="kpi"><span class="kpi-label">Al giorno</span><span class="kpi-value" id="kpi-day">–</span><span class="kpi-sub">spesa stimata / 365</span></div>
               <div class="kpi"><span class="kpi-label">Spesa lorda per ogni italiano dalla nascita</span><span class="kpi-value" id="kpi-ita">–</span><span class="kpi-sub" id="kpi-ita-sub"></span></div>
-              <div class="kpi"><span class="kpi-label">Per residente extracomunitario</span><span class="kpi-value" id="kpi-pc">–</span><span class="kpi-sub" id="kpi-pc-sub"></span></div>
               <div class="kpi entrate"><span class="kpi-label">Contributi e IRPEF stimati versati da cittadini extracomunitari</span><span class="kpi-value" id="kpi-ent">–</span><span class="kpi-sub" id="kpi-ent-sub"></span></div>
               <div class="kpi saldo"><span class="kpi-label">Entrate meno spesa</span><span class="kpi-value" id="kpi-saldo">–</span><span class="kpi-sub" id="kpi-saldo-sub"></span></div>
             </div>
@@ -83,18 +94,11 @@
         <p class="chart-note"><a class="btn" href="procapite.html">Tutti i confronti pro capite</a></p>
       </section>
 
-      <section class="section reveal" aria-labelledby="h-srv">
-        <h2 id="h-srv">Servizi pubblici: sanità, istruzione, accoglienza</h2>
-        <p class="section-sub">Spesa stimata per i cittadini extracomunitari nell’anno selezionato in alto.</p>
-        <div class="cards-link" id="srv-cards"></div>
-      </section>
-
-      <section class="section reveal" aria-labelledby="h-altro">
-        <h2 id="h-altro">Approfondimenti</h2>
-        <div class="cards-link">
-          <a class="card-link" href="prestazioni.html"><span class="sub">Prestazioni INPS</span><span class="big">NASpI, AUU, ADI…</span><span class="sub">schede per prestazione, beneficiari, paesi</span><span class="go">Apri →</span></a>
-          <a class="card-link" href="simulatore.html"><span class="sub">Simulatore</span><span class="big">Le tue tasse</span><span class="sub">quanta parte di IRPEF e contributi va a spesa per extracomunitari</span><span class="go">Calcola →</span></a>
-          <a class="card-link" href="sentenze.html"><span class="sub">Sentenze</span><span class="big">76 pronunce</span><span class="sub">CGUE, Corte costituzionale, Cassazione, tribunali</span><span class="go">Apri →</span></a>
+      <section class="section reveal" aria-labelledby="h-macro">
+        <h2 id="h-macro">Le due sezioni del sito</h2>
+        <div class="cards-link" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
+          <a class="card-link" href="economia.html"><span class="sub">Economia</span><span class="big">Spesa ed entrate</span><span class="sub">pro capite, prestazioni INPS, sanità, scuola, accoglienza, contributi e IRPEF, simulatore</span><span class="go">Apri →</span></a>
+          <a class="card-link" href="sicurezza.html"><span class="sub">Sicurezza e giustizia</span><span class="big">Denunce, detenuti, vittime</span><span class="sub">dati Istat e Ministero della Giustizia per cittadinanza, con tassi per 100.000 residenti</span><span class="go">Apri →</span></a>
         </div>
       </section>
 

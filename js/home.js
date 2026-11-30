@@ -1,4 +1,4 @@
-/* home.js – Home: numeri principali, spesa vs entrate, pro capite in evidenza, servizi pubblici */
+/* home.js – Home: quattro numeri principali, spesa vs entrate, tre voci pro capite, link alle sezioni */
 (function (App) {
   'use strict';
   var ui = App.ui;
@@ -16,16 +16,11 @@
     ui.countUp($('kpi-tot'), o.spesaTot, mld);
     $('kpi-tot-sub').textContent = 'di cui previdenziale ' + mld(o.spesa.previdenziale || 0) + ' / assistenziale ' + mld(o.spesa.assistenziale || 0) +
       ' / servizi pubblici (sanità, istruzione, accoglienza) ' + mld(servizi);
-    ui.countUp($('kpi-day'), o.spesaTot / 365, function (v) { return (v / 1e6).toLocaleString('it-IT', { maximumFractionDigits: 1 }) + ' mln €'; });
     var den = o.itaNasc || o.popIta;
     if (den) {
       ui.countUp($('kpi-ita'), o.spesaTot / den, function (v) { return ui.euro(v); });
       $('kpi-ita-sub').textContent = 'Spesa lorda, prima delle imposte e dei contributi versati dagli stessi immigrati: spesa stimata ÷ ' + ui.int(den) + (o.itaNasc ? ' italiani dalla nascita' : ' residenti con cittadinanza italiana') + '.';
     } else { $('kpi-ita').textContent = 'n.d.'; $('kpi-ita-sub').textContent = 'popolazione non disponibile per l’anno'; }
-    if (o.popX) {
-      ui.countUp($('kpi-pc'), o.spesaTot / o.popX, function (v) { return ui.euro(v); });
-      $('kpi-pc-sub').textContent = ui.int(o.popX) + ' residenti extracomunitari (Istat, 1° gennaio ' + y + ')';
-    } else { $('kpi-pc').textContent = 'n.d.'; $('kpi-pc-sub').textContent = 'residenti per cittadinanza disponibili dal 2019'; }
     ui.countUp($('kpi-ent'), o.entTot || null, mld);
     $('kpi-ent-sub').textContent = 'di cui contributi ' + mld(o.ent.contributi) + ' / IRPEF ' + mld(o.ent.irpef);
     var saldo = o.entTot - o.spesaTot;
@@ -34,7 +29,6 @@
     $('kpi-note').innerHTML = (o.completa ? '' : '<strong>Anno con voci mancanti:</strong> ' + ui.esc(o.mancanti.join(', ')) + '. ') +
       'Valori in gran parte stimati (' + ui.STIMA_BADGE + '): metodi nelle note dei CSV e in <a href="metodologia.html#stime">Metodologia</a>.';
     renderTop(y);
-    renderServizi(y);
   }
 
   function renderConf() {
@@ -99,19 +93,6 @@
         '<span class="big">' + Math.round(r.ratio * 100).toLocaleString('it-IT') + ' €</span>' +
         '<span class="sub">spesi per un extracomunitario ogni 100 € spesi per un italiano dalla nascita (' + ui.euro(r.ex) + ' contro ' + ui.euro(r.rest) + ' a testa)</span>' +
         '<span class="go">Tutti i confronti pro capite →</span></a>';
-    }).join('');
-  }
-
-  function renderServizi(y) {
-    var o = M.years[y];
-    var box = $('srv-cards');
-    var voci = [['Sanità', 'Sanità'], ['Istruzione (scuola)', 'Istruzione (scuola)'], ['Accoglienza e prima assistenza', 'Accoglienza']];
-    box.innerHTML = voci.map(function (v) {
-      var val = o.spesa[v[0]];
-      return '<a class="card-link" href="servizi.html#' + (v[1] === 'Accoglienza' ? 'accoglienza' : v[1] === 'Sanità' ? 'sanita' : 'istruzione') + '">' +
-        '<span class="sub">' + ui.esc(v[1]) + ' – ' + y + '</span><span class="big">' + mld(val) + '</span>' +
-        '<span class="sub">' + (val != null && o.popX ? ui.euro(val / o.popX) + ' per residente extracomunitario' : 'stima non disponibile per l’anno') + '</span>' +
-        '<span class="go">Dettagli →</span></a>';
     }).join('');
   }
 

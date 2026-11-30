@@ -21,11 +21,23 @@
       <nav class="site-nav" aria-label="Sezioni del sito">
         <ul>
           <li><a href="index.html">Home</a></li>
-          <li><a href="procapite.html">Pro capite</a></li>
-          <li><a href="prestazioni.html">Prestazioni</a></li>
-          <li><a href="servizi.html">Servizi pubblici</a></li>
-          <li><a href="entrate.html">Entrate</a></li>
-          <li><a href="simulatore.html" aria-current="page">Simulatore</a></li>
+          <li class="nav-group current"><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="sub-1">Economia</button>
+            <ul class="sub" id="sub-1">
+              <li><a href="economia.html">Panoramica</a></li>
+              <li><a href="procapite.html">Pro capite</a></li>
+              <li><a href="prestazioni.html">Prestazioni</a></li>
+              <li><a href="servizi.html">Servizi pubblici</a></li>
+              <li><a href="entrate.html">Entrate</a></li>
+              <li><a href="simulatore.html" aria-current="page">Simulatore</a></li>
+            </ul>
+          </li>
+          <li class="nav-group"><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="sub-2">Sicurezza e giustizia</button>
+            <ul class="sub" id="sub-2">
+              <li><a href="sicurezza.html#denunce">Denunce</a></li>
+              <li><a href="sicurezza.html#detenuti">Detenuti</a></li>
+              <li><a href="sicurezza.html#vittime">Vittime</a></li>
+            </ul>
+          </li>
           <li><a href="sentenze.html">Sentenze</a></li>
           <li><a href="metodologia.html">Metodologia</a></li>
         </ul>
@@ -37,6 +49,7 @@
     <div class="wrap">
       <h1>Simulatore: le tue tasse e la spesa per i cittadini extracomunitari</h1>
       <p class="page-intro">Inserisci età, reddito mensile e anni di lavoro. Il simulatore stima IRPEF e contributi pagati e ne calcola la parte che, in proporzione, è andata a spesa per cittadini extracomunitari.</p>
+      <aside class="metodo-box" aria-label="Riquadro metodologico"><strong>Riquadro metodologico</strong><ul><li>Le imposte non sono destinate a voci specifiche: il risultato è una <strong>ripartizione proporzionale</strong>, non un trasferimento reale.</li><li>IRPEF ripartita sulla spesa pubblica totale; contributi sulla spesa INPS per prestazioni. Regole fiscali 2025 applicate a tutti gli anni, reddito costante.</li></ul></aside>
       <section class="section rosso reveal" aria-labelledby="h-sim">
         <h2 id="h-sim">I tuoi dati</h2>
         <form id="sim-form" class="sim-form">
